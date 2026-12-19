@@ -393,7 +393,16 @@
       "min_mph": 0,
       "gust_mph": 20,
       "aloft_max_kt": 20,
-      "routes": [],
+      "routes": [
+        {
+          "to": 35,
+          "text": "north-east along the Taconics toward the Berkshires"
+        },
+        {
+          "to": 125,
+          "text": "south-east into Connecticut"
+        }
+      ],
       "experimental": true,
       "id": "brace",
       "name": "Brace Mountain",
@@ -432,11 +441,11 @@
       ],
       "window": [
         11,
-        16
+        17
       ],
       "ok_ft": 3500,
-      "xc_top_ft": 4500,
-      "xc_span_ft": 1000,
+      "xc_top_ft": 4200,
+      "xc_span_ft": 600,
       "season_months": [
         3,
         4,
@@ -515,7 +524,16 @@
       "min_mph": 0,
       "gust_mph": 20,
       "aloft_max_kt": 20,
-      "routes": [],
+      "routes": [
+        {
+          "to": 60,
+          "text": "north-east along the Shawangunk ridge toward New Paltz and Kingston"
+        },
+        {
+          "to": 100,
+          "text": "east toward the Hudson"
+        }
+      ],
       "experimental": true,
       "id": "ellenville",
       "name": "Ellenville",
@@ -557,7 +575,7 @@
         17
       ],
       "ok_ft": 2700,
-      "xc_top_ft": 3700,
+      "xc_top_ft": 4000,
       "xc_span_ft": 1000,
       "note": "Shawangunk ridge above Ellenville, NY. West-facing launch at about 1,360 ft; wind WSW through N (about 250-020\u00b0, from the site listing's dial). Wind speeds and the ideal range are estimates. Can be rough, more so in northerly wind.",
       "launches": [

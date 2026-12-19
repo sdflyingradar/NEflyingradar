@@ -36,7 +36,7 @@ Facts from the NEPHC site pages (Mt. Tom and Cannon updated 12/10/2026, Wellflee
 
 **Not a site guide:** no LZs, parking, logistics or hazard lists on the pages (Jerome, 12/18/2026). `lz_ft` stays in `sites.json` only as the valley ground thermals start from.
 
-**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace, Ellenville and Greylock heights are first guesses (ok ≈ launch + 1,000–1,350 ft, XC ≈ +2,000–2,350), to tune with IGCs.
+**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace (19 flights, 2017–2026): XC 4,200, a 5 from 4,800; XC goes NE (15–66°) or SE (120–130°). Ellenville (15 flights, 2009–2026): XC 4,000, a 5 from 5,000; XC goes NE (49–72°) or E (95–109°). Both: HRRR top ~800–1,000 ft under pilots' climb tops, as at Mt. Tom. Greylock heights are still first guesses.
 
 **Maps:** `scripts/maps/make_maps.py <ids>` draws the area and close-up terrain maps; `--points <ids>` suggests height points by the rule below.
 
