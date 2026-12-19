@@ -294,6 +294,8 @@ function draw(s, M, R, near) {
     (R.points || []).forEach((p) => { const x = X(p.lon), y = Y(p.lat); if (x < 0 || x > W || y < 0 || y > H) return;
       if ((s.launches || []).some((L) => Math.hypot(X(L.lon) - x, Y(L.lat) - y) < 60) || (y > H - 110 && x < 330)) return;   // the launch itself, or under the scale bar
       const crowd = (s.height_points || []).some((q) => Math.hypot(X(q.lon) - x, Y(q.lat) - y) < 130);
+      boxes.push([x - 14, y - 14, x + 14, y + 14]);
+      if (!crowd) { const [lx, an] = tx(x, 18), lw = p.name.length * 17, ly = y - 14 + (y > H * 0.86 ? -24 : 0); boxes.push(an === "end" ? [lx - lw, ly - 32, lx, ly + 6] : [lx, ly - 32, lx + lw, ly + 6]); }
       o.push(`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#2f6f9a" stroke-width="5"/>${crowd ? "" : `<text x="${tx(x, 18)[0]}" y="${y - 14}" text-anchor="${tx(x, 18)[1]}" class="lb pr" dy="${y > H * 0.86 ? -24 : 0}">${esc(p.name)}</text>`}`); });
   }
   /* height points (not the launch itself, which the launch mark covers) */
