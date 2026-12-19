@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balloon soundings – NE Flying Radar</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
+*{box-sizing:border-box}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:16px 12px 32px}
+header{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
+.tl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 8px}.tlnote{padding:9px 12px;font-size:13px;line-height:1.4;color:var(--muted)}.tlnote b{color:var(--ink)}
+.tl svg{width:100%;height:auto;display:block}
+#plot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);padding:4px}
+#plot svg{width:100%;height:auto;display:block}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 10px}
+.seg button{font:inherit;font-size:13px;border:0;background:none;padding:6px 14px;border-radius:999px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:8px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:10.5px;color:var(--muted);line-height:1.25}
+.stat b{display:block;font-size:13px;color:var(--ink);margin-top:1px;font-weight:650}
+.note{font-size:11px;color:var(--muted);line-height:1.4;margin:6px 2px}
+a{color:#2563eb}
+.hb{display:flex;gap:8px;align-items:center}
+.seg.stn{margin:0 0 10px}
+.seg.stn a{font-size:13px;padding:5px 12px;border-radius:999px;color:var(--muted);text-decoration:none}
+.seg.stn a[aria-current="page"]{background:var(--ink);color:#fff}
+.seg.stn{max-width:100%;flex-wrap:wrap}
+@media (max-width:520px){.seg.stn a{font-size:12px;padding:5px 8px}}
+@media (max-width:380px){.seg.stn a{font-size:11px;padding:5px 6px}}
+.pathbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 0}
+.pathbox .ph{font-size:13px;font-weight:700;margin:0 2px 6px}
+.pathbox svg{width:100%;height:auto;display:block;border-radius:10px}
+.stalebox { margin: 8px 0 10px; padding: 9px 12px; border: 1px solid #f1b5b5; background: #fdecec; color: #9b1c1c; border-radius: 10px; font-size: .9rem; line-height: 1.35; }
+</style><script>if (/[?&]embed\b/.test(location.search)) { document.documentElement.classList.add("embed"); document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target || /^#/.test(a.getAttribute("href"))) return; const u = new URL(a.href, location.href); if (u.origin === location.origin && /(sounding|lax-dag)\.html$/.test(u.pathname)) { u.searchParams.set("embed", "1"); a.href = u.href; } else a.target = "_top"; }); }</script>
+<style>html.embed header { display: none; } html.embed body { padding: 0 !important; margin: 0 !important; background: #fff !important; } html.embed .wrap, html.embed main { padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; }</style>
+</head><body><div class="wrap">
+<header><h1 id="h1">Albany sounding</h1><a class="back" href="./">← Radar</a></header>
+<div class="seg stn" id="stn"><a href="sounding.html" data-s="aly">Albany</a><a href="sounding.html?stn=gyx" data-s="gyx">Gray</a><a href="sounding.html?stn=okx" data-s="okx">Upton</a></div>
+<div id="stale" class="stalebox" hidden></div>
+<div id="tl" class="tl"></div>
+<div id="plot">Loading…</div>
+<div class="stats" id="stats"></div>
+<p class="note" id="src"></p>
+<div id="pathbox" class="pathbox" hidden><div class="ph" id="ph">Balloon path</div><div id="path"></div><p class="note" id="pnote"></p></div>
+
+<p class="note">Cloudbase = surface dewpoint lifted at constant mixing ratio until it meets the temperature curve. Orange lines = dry adiabats (5.4 °F/1000 ft) from the surface every 5 °F, ending at the thermal top for that surface temperature. Zoomed to the flyable range. Blue bands = inversions. Dashed grey lines = launch heights of the nearby sites. Updated each morning after the 12Z launch.</p>
+</div>
+<script src="scripts/sounding/core.js?v=202611162033"></script>
+<script src="scripts/ui/basemap.js?v=202611121251"></script>
+<script src="scripts/sounding/pathmap.js?v=202611121251"></script>
+
+<script>
+(async () => {
+  try {
+    const STN = ((location.search.match(/[?&]stn=(gyx|okx)\b/) || [])[1]) || 'aly';
+    const INFO = { aly: { file: 'data/sounding/stations/ALY_latest.txt', fc: 'surface_forecast_aly.json', name: 'Albany', lat: 42.69, lon: -73.83, h1: 'Albany sounding', track: 'data/sounding/stations/ALY_track.csv', near: 'the nearest balloon to Mt. Tom (about 100 km west)' },
+                   gyx: { file: 'data/sounding/stations/GYX_latest.txt', fc: 'surface_forecast_gyx.json', name: 'Gray', lat: 43.89, lon: -70.26, h1: 'Gray sounding', track: 'data/sounding/stations/GYX_track.csv', near: 'the nearest balloon to Cannon (about 120 km east)' },
+                   okx: { file: 'data/sounding/stations/OKX_latest.txt', fc: 'surface_forecast_okx.json', name: 'Upton', lat: 40.87, lon: -72.86, h1: 'Upton sounding', track: 'data/sounding/stations/OKX_track.csv', near: 'the nearest coastal balloon (Long Island; Wellfleet is about 260 km east)' } }[STN];
+    document.querySelectorAll('#stn a').forEach(a => { if (a.dataset.s === STN) a.setAttribute('aria-current', 'page'); });
+    document.getElementById('h1').textContent = INFO.h1;
+    document.title = INFO.h1 + ' – NE Flying Radar';
+    const res = await fetch(INFO.file + '?' + Date.now());
+    if (!res.ok) throw new Error(`no ${INFO.name} launch on file yet (NWS has skipped some Albany and Gray launches since 2025 for lack of staff)`);
+    const txt = await res.text();
+    let forecast = null;
+    try { forecast = await (await fetch('data/sounding/' + INFO.fc + '?' + Date.now())).json(); } catch (e) {}
+    const snd = parseSounding(txt);
+    // which launch this chart shows (nominal 00Z/12Z), for the balloon timeline
+    const tm = snd.title.match(/_(\d\d)00Z_(\d\d)_(\w{3})_(\d{4})$/);
+    const shown = tm ? new Date(Date.UTC(+tm[4], ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(tm[3]), +tm[2], +tm[1])) : null;
+    // a red note on top when the balloon is more than 24 h old (two flights missed or not posted)
+    if (shown) {
+      const h = (Date.now() - shown) / 3.6e6;
+      if (h > 24) {
+        const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', month: 'short', day: 'numeric' }).format(shown);
+        const el = document.getElementById('stale');
+        el.innerHTML = `<b>Old balloon:</b> no new ${INFO.name} flight since ${when} (${h > 72 ? Math.round(h / 24) + " days" : Math.round(h) + " h"} ago). The chart shows that flight.`;
+        el.hidden = false;
+      }
+    }
+    { const tl = document.getElementById('tl'), w = shown ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', month: 'short', day: 'numeric' }).format(shown) : '–';
+      tl.innerHTML = `<div class="tlnote"><b>${INFO.name}</b>: ${INFO.near}. The morning balloon goes up about 7 am Eastern (12Z) when staffed. This chart: the ${w} flight.</div>`; }
+    // launches within ~70 mi of the balloon, for the quiet height lines
+    let launches = [];
+    try {
+      const all = (await (await fetch('sites.json?' + Date.now())).json()).sites.flatMap(p => [p].map(l => ({ name: l.short || l.name || p.name, lat: l.lat ?? p.lat, lon: l.lon ?? p.lon, ft: l.launch_ft ?? p.launch_ft })));
+      const km = l => Math.hypot((l.lon - INFO.lon) * 111.2 * Math.cos(INFO.lat * Math.PI / 180), (l.lat - INFO.lat) * 111.2);
+      const SPLIT = {};
+      launches = all.filter(l => isFinite(l.lat) && isFinite(l.ft) && km(l) <= 170)
+        .flatMap(l => SPLIT[l.name] ? SPLIT[l.name].map(([name, up]) => ({ ...l, name, ft: l.ft + up })) : [l]);
+    } catch (e) {}
+    const r = renderSVG(snd, { forecast, launches }), A = r.analysis, s = snd.levels[0];
+    document.getElementById('plot').innerHTML = r.svg;
+    const st = [['Surface', `${Math.round(s.z*1000)} ft · ${Math.round(s.t)}°F / Td ${isFinite(s.td)?Math.round(s.td):'–'}°F`]];
+    if (A.cb) st.push(['Cloudbase', `${(Math.round(A.cb.z*10)*100).toLocaleString()} ft MSL`], ['Trigger temp', `~${Math.round(A.cb.trigger)}°F`]);
+    else st.push(['Cloudbase', 'none below 18k']);
+    if (A.forecastTops) st.unshift([`Forecast high (${forecast.label})`, `${Math.round(forecast.median_f)}°F → ~${A.forecastTops.median_ft.toLocaleString()} ft`],
+      ['Likely range', `${Math.round(forecast.p10_f)}–${Math.round(forecast.p90_f)}°F → ${A.forecastTops.low_ft.toLocaleString()}–${A.forecastTops.high_ft.toLocaleString()} ft`]);
+    st.push(['Thermal tops', A.thermals.slice(0,4).map(t => `${t.ts}°→${(Math.round(t.top*10)/10)}k`).join(' · ')]);
+    document.getElementById('stats').innerHTML = st.map(([a,b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('');
+    const src = (txt.match(/^# source: (.*)$/m)||[])[1], fe = (txt.match(/^# fetched: (.*)$/m)||[])[1];
+    if (src) document.getElementById('src').innerHTML = `Data: <a href="${src}">${new URL(src).hostname}</a> · fetched ${fe}`;
+    // the balloon's path: published track if the data has positions, else reconstructed from the winds
+    try {
+      let tr = null, how = '';
+      try {
+        const r2 = await fetch(INFO.track + '?' + Date.now());
+        if (r2.ok) {
+          const csv = await r2.text(), t0 = (csv.split(/\r?\n/)[1] || '').split(',')[0];
+          const at = Date.parse(t0.replace(' ', 'T') + 'Z');
+          // only when the track is this balloon's (a track left over from an earlier flight would show the wrong path)
+          if (shown && isFinite(at) && Math.abs(at - shown) < 3 * 3.6e6) { tr = trackFromCSV(csv); how = 'published track'; }
+        }
+      } catch (e) {}
+      if (!tr) { tr = trackFromWinds(snd.levels, INFO.lat, INFO.lon); how = 'reconstructed from the winds, assuming the usual ~1,000 ft/min climb'; }
+      // the last 5 earlier flights from the archive, as grey lines with a tiny local date/time
+      const past = [];
+      try {
+        const ix = await (await fetch('data/sounding/archive/index.json?' + Date.now())).json();
+        const shownT = shown ? shown.toISOString().slice(0, 13) + 'Z' : '';
+        for (const e of (ix[STN.toUpperCase()] || []).filter(e => e.t !== shownT).slice(0, 5)) {
+          let pt = null;
+          try { if (e.track) { const rr = await fetch('data/sounding/' + e.track); if (rr.ok) pt = trackFromCSV(await rr.text()); } } catch (er) {}
+          if (!pt) { try { const rr = await fetch('data/sounding/' + e.txt); if (rr.ok) pt = trackFromWinds(parseSounding(await rr.text()).levels, INFO.lat, INFO.lon); } catch (er) {} }
+          const d = new Date(e.t.slice(0, 13) + ':00:00Z');
+          const label = d.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', hour: 'numeric' }).replace(', ', ' ').replace(' AM', 'a').replace(' PM', 'p');
+          if (pt) past.push({ track: pt, label });
+        }
+      } catch (e) {}
+      const svg = tr ? balloonPathSVG(tr, { lat: INFO.lat, lon: INFO.lon, name: INFO.name }, { top_ft: 30000, past }) : '';
+      if (svg) {
+        document.getElementById('path').innerHTML = svg;
+        const end = tr.filter(p => p.z_ft <= 30000).pop();
+        const km = Math.hypot((end.lon - INFO.lon) * 111.2 * Math.cos(INFO.lat * Math.PI / 180), (end.lat - INFO.lat) * 111.2);
+        document.getElementById('ph').textContent = `Balloon path to 30,000 ft · drifted ~${Math.round(km / 1.609)} mi`;
+        document.getElementById('pnote').textContent = `Path ${how}. Dots mark 5k, 10k, 20k and 30k ft; grey lines are the last few launches. The balloon keeps rising to ~100k ft before it bursts.`;
+        document.getElementById('pathbox').hidden = false;
+      }
+    } catch (e) {}
+  } catch (e) { document.getElementById('plot').textContent = 'Could not load sounding: ' + e.message; }
+})();
+</script></body></html>

@@ -1,0 +1,97 @@
+name: Update forecast
+
+on:
+  # GitHub's own timer (UTC; it can run late). Eastern time in winter (UTC-5): full runs ~5:50 am and 5 pm,
+  # light runs (HRRR / RRFS only, global models reused) 7:30, 9, 11:30 am and 2 pm. Shift an hour in summer if wanted.
+  schedule:
+    - cron: "50 10 * * *"    # 5:50 am ET full
+    - cron: "0 22 * * *"     # 5 pm ET full
+    - cron: "30 12 * * *"    # 7:30 am ET light
+    - cron: "0 14 * * *"     # 9 am ET light
+    - cron: "30 16 * * *"    # 11:30 am ET light
+    - cron: "0 19 * * *"     # 2 pm ET light
+  workflow_dispatch:
+    inputs:
+      light:
+        description: "HRRR / RRFS only (reuse the global models)"
+        type: boolean
+        default: false
+      rescore:
+        description: "Score again from the stored model runs, no new data (after a rule change)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Restore last good model runs
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: om-${{ github.run_id }}
+          restore-keys: om-
+      - name: Light run?
+        id: mode
+        run: |
+          light=0
+          case "${{ github.event.schedule }}" in "50 10 * * *"|"0 22 * * *"|"") ;; *) light=1 ;; esac
+          [ "${{ inputs.light }}" = "true" ] && light=1
+          echo "light=$light" >> "$GITHUB_OUTPUT"
+      - name: Build forecast
+        run: |
+          if [ "${{ steps.mode.outputs.light }}" = "1" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
+          if [ "${{ inputs.rescore }}" = "true" ]; then export RESCORE=1; fi   # no Open-Meteo calls at all
+          python -u scripts/build_forecast.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: Claude summary of the NWS discussion
+      - name: Sample SkyGram terrain (only when the areas or points change)
+        if: inputs.rescore != true
+        continue-on-error: true
+        run: |
+          pip install -q pillow
+          python -u scripts/region/terrain.py
+      - name: Build the SkyGram
+        if: inputs.rescore != true
+        continue-on-error: true    # a SkyGram failure never costs the radar its update
+        env:
+          SHARED_CACHE: cache
+        run: |
+          if [ "${{ steps.mode.outputs.light }}" = "1" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
+          python -u scripts/region/build_region.py
+      - name: Keep model runs for next time
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: om-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Commit data
+        run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/forecast.json 2>/dev/null || true
+          for f in data/history data/trend.json data/archive data/modellog data/dayscore.json data/region; do
+            [ -e "$f" ] && git add "$f"
+          done
+          git diff --cached --quiet && exit 0
+          python3 scripts/runlog.py forecast && git add data/runs
+          git commit -m "Forecast update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

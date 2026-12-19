@@ -1,0 +1,456 @@
+{
+  "_note": "Site data from the New England Paragliding and Hang Gliding Club (NEPHC) site pages (Mt. Tom and Cannon updated 12/10/2026, Wellfleet 2/20/2026): launch and LZ positions, heights, wind directions (ideal / OK), paraglider wind speeds and gust limits, seasons. Checked against the terrain model (AWS Terrarium tiles): Mt. Tom launch ~1,170-1,190 ft (club: 1,150), LZ 207 ft (200), White Crest launch 66 ft (~70), Cannon summit 4,067 ft (4,080), Cannon main LZ 2,008 ft. ESTIMATES still to confirm: Mt. Tom and Cannon local / XC / great-XC heights (ok_ft, xc_top_ft, xc_top_ft+xc_span_ft), Mt. Tom's evening glass-off (the club's 'wonder wind'), Cannon's launch position (the summit point of the Profile run, from the terrain model), the over-the-back sectors, wind-aloft limits, ceilings and flying windows (hours). Directions are where the wind blows FROM (degrees); launch wind in mph, wind aloft in knots. Field meanings as in scripts/build_forecast.py. Height points: the highest ground within 3 km of points 10 km N/E/S/W of launch (Mt. Tom, Cannon), and the dune crest 2 and 4 km north and south of launch (Wellfleet), from the terrain model. Plus the two highest summits within 12 km reached on good days: Mt. Holyoke and the Holyoke Range (Mt. Tom), Mt. Lafayette and Kinsman Ridge (Cannon); heights from the terrain model.",
+  "sites": [
+    {
+      "id": "mttom",
+      "name": "Mount Tom",
+      "short": "Mt. Tom",
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "lat": 42.242079,
+      "lon": -72.647993,
+      "launch_ft": 1150,
+      "lz_ft": 200,
+      "dir": [
+        270,
+        330
+      ],
+      "cross": [
+        [
+          255,
+          270,
+          "cross-WSW"
+        ],
+        [
+          330,
+          345,
+          "cross-N"
+        ]
+      ],
+      "otb_from": [
+        30,
+        160
+      ],
+      "wind_mph": [
+        6,
+        15
+      ],
+      "min_mph": 6,
+      "gust_mph": 20,
+      "aloft_max_kt": 20,
+      "aloft_bad": [
+        30,
+        160
+      ],
+      "window": [
+        11,
+        17
+      ],
+      "xc_top_ft": 3500,
+      "xc_span_ft": 1500,
+      "routes": [
+        {
+          "to": 20,
+          "text": "north up the valley toward Hadley (stay west of the Westover airspace)"
+        }
+      ],
+      "blocked": [
+        {
+          "from": 40,
+          "to": 160,
+          "why": "Westover Class D airspace (surface to 2,700 ft) east of the ridge"
+        }
+      ],
+      "note": "NEPHC site, H4/P4 (P3 by exception, with the club's Observer Protocol); members only. Cliff launches: Launch 1 WNW (ideal 290-310\u00b0, OK 270-330\u00b0), Launch 2 WSW (ideal 270-280\u00b0), takeoff 1,150 ft, LZ 200 ft (950 ft vertical). Ridge and thermals with XC potential; flyable when other sites are blown out, but gusty when the upper-level winds are higher (check 3,000-6,000 ft). PG wind 6-8 mph minimum, 10 ideal, 15 maximum, +5 gusting. Westover Class D airspace begins right behind (east of) launch. Katabatic east wind possible at the end of the day.",
+      "experimental": true,
+      "launches": [
+        {
+          "name": "Launch 1 (WNW)",
+          "lat": 42.242079,
+          "lon": -72.647993,
+          "dir": [
+            270,
+            330
+          ],
+          "ideal": [
+            290,
+            310
+          ]
+        },
+        {
+          "name": "Launch 2 (WSW)",
+          "lat": 42.242403,
+          "lon": -72.648304,
+          "dir": [
+            270,
+            280
+          ],
+          "ideal": [
+            270,
+            280
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Mt. Tom launch",
+          "lat": 42.242079,
+          "lon": -72.647993
+        },
+        {
+          "name": "N high ground",
+          "lat": 42.31314,
+          "lon": -72.67373,
+          "elev_ft": 316
+        },
+        {
+          "name": "E high ground",
+          "lat": 42.24705,
+          "lon": -72.49257,
+          "elev_ft": 382
+        },
+        {
+          "name": "S high ground",
+          "lat": 42.16896,
+          "lon": -72.67366,
+          "elev_ft": 487
+        },
+        {
+          "name": "W high ground",
+          "lat": 42.25984,
+          "lon": -72.74837,
+          "elev_ft": 1161
+        },
+        {
+          "name": "Mt Holyoke",
+          "lat": 42.30093,
+          "lon": -72.58701,
+          "elev_ft": 936
+        },
+        {
+          "name": "Holyoke Range",
+          "lat": 42.30366,
+          "lon": -72.53139,
+          "elev_ft": 1011
+        }
+      ],
+      "map": {
+        "lz": [
+          {
+            "name": "Main LZ",
+            "lat": 42.249534,
+            "lon": -72.654258,
+            "ft": 200
+          },
+          {
+            "name": "Bail-out LZ (private, Hendrick St)",
+            "lat": 42.244455,
+            "lon": -72.654888
+          }
+        ],
+        "parking": [
+          {
+            "name": "Parking (Log Cabin, hike up)",
+            "lat": 42.236676,
+            "lon": -72.651627
+          }
+        ],
+        "notes": [
+          "Westover AFB Class D (surface to 2,700 ft MSL) begins right behind (east of) launch",
+          "TV / microwave towers south of launch",
+          "power lines at the east end of the LZ"
+        ],
+        "airspace_side": "E",
+        "glide": "~1.1:1 to the LZ"
+      },
+      "ok_ft": 2500,
+      "glass_off": true
+    },
+    {
+      "id": "wellfleet",
+      "name": "Wellfleet / White Crest Beach",
+      "short": "Wellfleet",
+      "tier": "coast",
+      "kind": "ridge",
+      "style": "ridge",
+      "lat": 41.934225,
+      "lon": -69.979792,
+      "launch_ft": 70,
+      "lz_ft": 0,
+      "dir": [
+        50,
+        110
+      ],
+      "cross": [
+        [
+          35,
+          50,
+          "cross-N"
+        ],
+        [
+          110,
+          125,
+          "cross-SE"
+        ]
+      ],
+      "otb_from": [
+        200,
+        340
+      ],
+      "wind_mph": [
+        8,
+        15
+      ],
+      "min_mph": 8,
+      "gust_mph": 18,
+      "aloft_max_kt": 30,
+      "aloft_bad": [
+        200,
+        340
+      ],
+      "window": [
+        9,
+        17
+      ],
+      "xc_top_ft": 1000,
+      "xc_span_ft": 500,
+      "season_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "routes": [
+        {
+          "to": 340,
+          "text": "north along the dunes (the ridge runs nearly 20 miles, lighthouse to lighthouse)"
+        },
+        {
+          "to": 165,
+          "text": "south along the dunes"
+        }
+      ],
+      "blocked": [
+        {
+          "from": 20,
+          "to": 160,
+          "why": "the ocean"
+        }
+      ],
+      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Town of Wellfleet: flying only October 2 to April 14. High tide can shrink the beach LZ to a narrow strip (tides not modeled: check the tide table). NOT managed by NEPHC, and the club recommends USHPA members not fly it (heavy non-USHPA use, no agreed protocols). H3/P3, H2/P2 with mentor.",
+      "experimental": true,
+      "season_hard": true,
+      "launches": [
+        {
+          "name": "White Crest launch",
+          "lat": 41.934225,
+          "lon": -69.979792,
+          "dir": [
+            50,
+            110
+          ],
+          "ideal": [
+            70,
+            90
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "White Crest launch",
+          "lat": 41.934225,
+          "lon": -69.979792
+        },
+        {
+          "name": "dune 2 km N",
+          "lat": 41.95224,
+          "lon": -69.99226
+        },
+        {
+          "name": "dune 4 km N",
+          "lat": 41.97026,
+          "lon": -70.00073
+        },
+        {
+          "name": "dune 2 km S",
+          "lat": 41.91621,
+          "lon": -69.97372
+        },
+        {
+          "name": "dune 4 km S",
+          "lat": 41.89819,
+          "lon": -69.96705
+        }
+      ],
+      "map": {
+        "lz": [],
+        "parking": [
+          {
+            "name": "Parking (740 Ocean View Dr)",
+            "lat": 41.934225,
+            "lon": -69.979792
+          }
+        ],
+        "notes": [
+          "beach LZ below and downwind of launch (land at least 100 ft from anyone on the beach)",
+          "high tide can shrink the beach LZ to a narrow strip",
+          "power lines at the rear of the parking area",
+          "do not land, walk or climb on the dunes"
+        ],
+        "glide": "1.7:1",
+        "beach_lz": {
+          "offset_m": 115,
+          "half_m": 300,
+          "shore_deg": 342,
+          "approx": true
+        }
+      }
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon Mountain",
+      "short": "Cannon",
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "lat": 44.1565,
+      "lon": -71.699,
+      "launch_ft": 4080,
+      "lz_ft": 2000,
+      "dir": [
+        330,
+        20
+      ],
+      "cross": [
+        [
+          315,
+          330,
+          "cross-NW"
+        ],
+        [
+          20,
+          35,
+          "cross-NE"
+        ]
+      ],
+      "otb_from": [
+        120,
+        270
+      ],
+      "wind_mph": [
+        0,
+        15
+      ],
+      "min_mph": 0,
+      "gust_mph": 20,
+      "aloft_max_kt": 20,
+      "aloft_bad": [
+        120,
+        270
+      ],
+      "window": [
+        11,
+        16
+      ],
+      "xc_top_ft": 6000,
+      "xc_span_ft": 1500,
+      "season_months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "routes": [],
+      "note": "NEPHC site, P3 (mountain qualified); paragliders and mini wings only; members only, sign in at the base lodge, tram ticket reservations required. Launch on the Profile ski run at the 4,080 ft summit; wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Main LZ 2.6:1 glide; alternate LZ Franconia Airport (1B5). No flying from the last ski day to May 27, and only while the tram runs; no top landing. Valley winds can build during the day. Launch position here is the summit point (estimate).",
+      "experimental": true,
+      "season_hard": true,
+      "launches": [
+        {
+          "name": "Profile run (summit, estimate)",
+          "lat": 44.1565,
+          "lon": -71.699,
+          "dir": [
+            330,
+            20
+          ],
+          "ideal": [
+            340,
+            10
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Cannon launch",
+          "lat": 44.1565,
+          "lon": -71.699
+        },
+        {
+          "name": "N high ground",
+          "lat": 44.25956,
+          "lon": -71.66972,
+          "elev_ft": 2341
+        },
+        {
+          "name": "E high ground",
+          "lat": 44.17747,
+          "lon": -71.55535,
+          "elev_ft": 4529
+        },
+        {
+          "name": "S high ground",
+          "lat": 44.07538,
+          "lon": -71.73105,
+          "elev_ft": 2764
+        },
+        {
+          "name": "W high ground",
+          "lat": 44.16547,
+          "lon": -71.81206,
+          "elev_ft": 2539
+        },
+        {
+          "name": "Mt Lafayette",
+          "lat": 44.16066,
+          "lon": -71.64451,
+          "elev_ft": 5251
+        },
+        {
+          "name": "Kinsman Ridge",
+          "lat": 44.12204,
+          "lon": -71.73875,
+          "elev_ft": 4338
+        }
+      ],
+      "map": {
+        "lz": [
+          {
+            "name": "Main LZ",
+            "lat": 44.171286,
+            "lon": -71.691545,
+            "ft": 2000
+          },
+          {
+            "name": "Franconia Airport (1B5), alternate",
+            "lat": 44.194641,
+            "lon": -71.751672
+          }
+        ],
+        "parking": [],
+        "notes": [
+          "stay 500 ft above and 1,000 ft away from the tram on the east side",
+          "chairlift cables right of launch",
+          "Yankee MOA 1 and 2 overhead; gliders and tow planes from Franconia Airport"
+        ],
+        "glide": "2.6:1 to the main LZ"
+      },
+      "ok_ft": 5000
+    }
+  ]
+}

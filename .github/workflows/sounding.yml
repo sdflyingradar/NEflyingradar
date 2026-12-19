@@ -1,0 +1,39 @@
+name: Update sounding
+
+on:
+  schedule:
+    # the morning (12Z, about 7 am Eastern) balloons are posted about 1.5-2 h later; a second try 45 min after
+    - cron: "20,59 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sounding
+  cancel-in-progress: false
+
+jobs:
+  sounding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the Albany, Gray and Upton balloons
+        run: python -u scripts/sounding/fetch_stations.py
+      - name: Commit data
+        run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/sounding
+          git diff --cached --quiet && exit 0
+          python3 scripts/runlog.py balloon && git add data/runs
+          git commit -m "Sounding update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

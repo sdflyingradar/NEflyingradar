@@ -1,0 +1,29 @@
+{
+ "ALY": {
+  "name": "Albany NY",
+  "lat": 42.69,
+  "lon": -73.83,
+  "obs": "2026-12-18T12:00Z",
+  "file": "stations/ALY_latest.txt",
+  "levels": 6778,
+  "v": 2
+ },
+ "GYX": {
+  "name": "Gray ME",
+  "lat": 43.89,
+  "lon": -70.26,
+  "obs": "2026-12-18T12:00Z",
+  "file": "stations/GYX_latest.txt",
+  "levels": 5474,
+  "v": 2
+ },
+ "OKX": {
+  "name": "Upton NY",
+  "lat": 40.87,
+  "lon": -72.86,
+  "obs": "2026-12-18T12:00Z",
+  "file": "stations/OKX_latest.txt",
+  "levels": 5414,
+  "v": 2
+ }
+}

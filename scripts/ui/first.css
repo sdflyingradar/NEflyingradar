@@ -1,0 +1,298 @@
+/* First layer: phone = three columns (day | signals + patterns | sites); computer = every day open with the site tiles */
+/* Phone: closed day in three columns: day | signals + patterns | the sites */
+@media (max-width: 640px) {
+html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 150px minmax(0, 1fr) minmax(240px, 400px) !important; grid-template-rows: auto !important;
+  column-gap: 16px !important; align-items: start !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+html body details.day:not(#story):not([open]) > summary.hd .band { grid-column: 1 !important; grid-row: 1 !important; }
+html body details.day:not(#story):not([open]) > summary.hd .band .mods { white-space: normal !important; }
+html body details.day:not(#story):not([open]) > summary.hd .notes { grid-column: 2 !important; grid-row: 1 !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; margin: 0 !important; min-width: 0; }
+html body details.day:not(#story):not([open]) > summary.hd .notes .sig { flex-wrap: wrap !important; gap: 4px !important; width: auto !important; }
+html body details.day:not(#story):not([open]) > summary.hd .notes .rx { max-width: 100%; }
+html body details.day:not(#story):not([open]) > summary.hd .sum { grid-column: 3 !important; grid-row: 1 !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 5px !important; margin: 0 !important; }
+html body details.day:not(#story):not([open]) > summary.hd .sum .sgrp { margin: 2px 0 0 !important; }
+html body details.day:not(#story):not([open]) > summary.hd .sum .sgrp:first-child { margin-top: 0 !important; }
+html body details.day:not(#story):not([open]) > summary.hd .sum .sc { width: 100%; box-sizing: border-box; justify-content: flex-start !important; text-align: left !important; min-height: 0 !important; padding: 6px 12px !important; }
+html body details.day:not(#story):not([open]) > summary.hd .sum .sc .sc-t { justify-content: flex-start !important; width: 100%; }
+
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 74px 106px minmax(0, 1fr) !important; column-gap: 8px !important; padding-left: 14px !important; padding-right: 30px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dn { font-size: 1.25rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .band .mods { font-size: .55rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig { display: grid !important; grid-template-columns: repeat(4, 22px); gap: 4px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig .sig-gap { display: none !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig .g { width: 22px !important; height: 22px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .rx { font-size: .5rem !important; padding: 3px 5px !important; height: auto !important; min-height: 20px; white-space: normal !important; line-height: 1.2 !important; letter-spacing: .02em !important; flex-wrap: wrap !important; width: 100% !important; box-sizing: border-box; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .rx .rq { margin-left: 0 !important; }
+  /* most general first: the day's pattern (switch day, Santa Ana), then the weather signals */
+  html body details.day:not(#story):not([open]) > summary.hd .notes .rx { order: 0; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig { order: 1; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .rx > .ic, html body details.day:not(#story):not([open]) > summary.hd .notes .rx > svg { display: none !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dword { white-space: nowrap !important; font-size: .82rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc, html body details.day:not(#story):not([open]) > summary.hd .sum .sc b { font-size: .8rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc { padding: 4px 8px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sgrp { font-size: .5rem !important; letter-spacing: .06em !important; }
+}
+details.day > summary.hd .sum .sc[hidden] { display: none !important; }
+
+/* computer: no second step. Every day is open: the day and its pattern + signals on the left (like the phone),
+   all the site tiles to the right; a tile opens its detail full width under its row. */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) { position: relative; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { position: absolute !important; left: 0; top: 0; width: 330px; box-sizing: border-box;
+    display: grid !important; grid-template-columns: 112px minmax(0, 1fr) !important; grid-template-rows: auto !important; column-gap: 14px !important;
+    align-items: start !important; padding: 14px 12px 14px 18px !important; background: none !important; border: 0 !important; cursor: default; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band { grid-column: 1 !important; grid-row: 1 !important; display: block !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dn { font-size: 1.5rem !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods { display: block !important; margin-top: 10px !important; white-space: normal !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .exp, html[data-lay] body details.day[data-date]:not(#story) > summary.hd .sum { display: none !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes { grid-column: 2 !important; grid-row: 1 !important; display: flex !important; flex-direction: column !important;
+    align-items: flex-start !important; gap: 8px !important; margin: 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .rx { order: 0; max-width: 100%; white-space: normal !important; height: auto !important; min-height: 22px; flex-wrap: wrap; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .sig { order: 1; display: grid !important; grid-template-columns: repeat(4, 26px); justify-content: start; gap: 5px !important; width: auto !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .sig .sig-gap { display: none !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list { margin-left: 330px !important; min-height: 190px; padding-top: 12px !important; border-left: 1px solid #eef0f3; padding-left: 14px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .mods-b { display: none !important; }
+}
+
+/* the middle column: the day's pattern without its percentage, then the signals as two rows,
+   the three good ones (XC, glass-off, up) over the four bad ones (lid, wind, rain, cloud) */
+html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .rx .rq { display: none !important; }
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; width: 100px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig .sig-gap { display: block !important; flex: 0 0 100% !important; height: 0 !important; width: 100% !important; margin: 0 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .rx { width: auto !important; white-space: nowrap !important; font-size: .54rem !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .sig { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; width: 124px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .sig .sig-gap { display: block !important; flex: 0 0 100% !important; height: 0 !important; width: 100% !important; margin: 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .rx { white-space: nowrap !important; }
+}
+/* phone: site pills small enough for "Santa Barbara XC" or "Laguna/Horse/Fuzz" */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc, html body details.day:not(#story):not([open]) > summary.hd .sum .sc b { font-size: .62rem !important; letter-spacing: -.01em; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc { padding: 3px 4px 3px 7px !important; border-radius: 7px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc .sc-t { gap: 4px !important; flex-wrap: nowrap !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc b { white-space: nowrap; overflow: visible !important; text-overflow: clip !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc .xcmark { font-size: .46rem !important; padding: 1px 2px !important; flex: none; }
+}
+@media (max-width: 375px) { html body details.day:not(#story):not([open]) > summary.hd .sum .sc, html body details.day:not(#story):not([open]) > summary.hd .sum .sc b { font-size: .58rem !important; } html body details.day:not(#story):not([open]) > summary.hd { column-gap: 6px !important; } }
+/* phone: the same thin grey line between the patterns/signals and the sites as between the day and them */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd .notes { align-self: stretch !important; flex-wrap: nowrap !important; box-shadow: inset -1px 0 0 #eef0f3; padding-right: 5px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes .sig { flex: none !important; align-content: flex-start !important; }
+  html body details.day:not(#story):not([open]) > summary.hd { align-items: stretch !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum { align-self: start !important; }
+}
+@media (max-width: 375px) {
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 68px 110px minmax(0, 1fr) !important; padding-right: 26px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc .xcmark { display: none !important; }
+}
+/* the signals always on top (fixed place), the day's patterns under them, however many there are */
+html body details.day[data-date]:not(#story) > summary.hd .notes .sig { order: 0 !important; }
+html body details.day[data-date]:not(#story) > summary.hd .notes .rx { order: 1 !important; }
+
+
+/* computer: a slimmer left side and four site tiles to a row; Torrey a tile like the others with a mini wind timeline */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { width: 262px !important; grid-template-columns: 92px minmax(0, 1fr) !important; column-gap: 12px !important; padding: 14px 10px 14px 18px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list { margin-left: 262px !important; padding-left: 12px !important; padding-right: 12px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow { padding: 8px 9px 16px 12px !important; gap: 4px !important; }
+  html[data-lay] body details.day:not(#story) .list .srow .nm { font-size: .86rem !important; }
+  html[data-lay] body details.day:not(#story) .list .srow .facts { font-size: .68rem !important; }
+  /* Torrey: same tile, pills under the name, then the average wind hour by hour (arrow + speed) under its score colours */
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] { grid-column: auto !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .nmrow { display: flex !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] > .spills { margin: 0 !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab { display: block !important; margin-top: auto; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt { grid-template-columns: 0 repeat(10, minmax(0, 1fr)) !important; column-gap: 1px !important; row-gap: 1px !important; max-width: none !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .ml { visibility: hidden; overflow: hidden; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .hh { font-size: .5rem !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .hh:nth-of-type(odd) { visibility: hidden; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .hc { height: 5px !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .wc { padding: 2px 0 !important; min-width: 0; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b { font-size: .58rem !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b small { display: none !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt .wc i { width: 8px !important; height: 9px !important; }
+}
+
+/* computer: Torrey sits in the second SD row next to Laguna/Horse, a little wider (two columns), with a thin
+   vertical line labelled COAST in front of it; trips follow. Three rows of tiles in all. It flows with the grid
+   (no fixed row), so an open site's detail always sits right under its own row. */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .sgrp.coast { display: none !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] { grid-column: span 2 !important; margin-left: 26px !important; width: auto !important; min-width: 0 !important; overflow: visible !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] > .coastlbl { display: flex !important; }
+}
+.srow > .coastlbl { display: none; position: absolute; left: -25px; top: 0; bottom: 0; width: 16px; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg); border-left: 1px solid #d5dbe2; font-size: .55rem; font-weight: 700; letter-spacing: .14em; color: #98a2b3; pointer-events: none; }
+/* computer: Torrey's name, verdict and warnings on one top line, so the wind timeline gets the room */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 10px !important; row-gap: 8px !important; align-items: center !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .nmrow { display: contents !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .nmw { grid-column: 1 !important; grid-row: 1 !important; flex-direction: row !important; align-items: baseline !important; gap: 8px !important; white-space: nowrap; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] > .spills { grid-column: 2 !important; grid-row: 1 !important; align-self: center !important; justify-content: flex-start !important; margin: 2px 0 0 !important; flex-wrap: wrap !important; row-gap: 4px !important; overflow: visible !important; }  /* several warnings: wrap, the tile grows */
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] > .spills .rx { height: 16px !important; font-size: .5rem !important; padding: 0 4px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .dscore { grid-column: 3 !important; grid-row: 1 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .hh { font-size: .58rem !important; visibility: visible !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .hc { height: 7px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc { padding: 3px 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b { font-size: .7rem !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b small { display: inline !important; font-size: .52rem !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc i { width: 10px !important; height: 12px !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab, html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt { width: 100% !important; max-width: none !important; }
+}
+@media (min-width: 900px) { html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] { padding-right: 12px !important; } }
+
+/* computer: tighter tiles. Name and verdict on one line; height, launch wind and wind aloft on one line ("5.5k ft");
+   Torrey on the same lines, with a compact hourly strip, so a row of tiles is short */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { width: 240px !important; grid-template-columns: 86px minmax(0, 1fr) !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list { margin-left: 240px !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; flex-wrap: nowrap !important; white-space: nowrap; min-width: 0; overflow: hidden; }
+  /* the site's name stays whole; the launch ("at Nuthouse") gives way first */
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .nm { flex: 0 0 auto !important; overflow: visible !important; text-overflow: clip !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .lnch { flex: 0 1 auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  html[data-lay] body details.day:not(#story) .list .srow .tx .facts { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 9px !important; white-space: nowrap; }
+  html[data-lay] body details.day:not(#story) .list .srow .facts .sep { display: none !important; }
+  html[data-lay] body details.day:not(#story) .list .srow .facts .wa { order: 0; } html[data-lay] body details.day:not(#story) .list .srow .facts .fl { order: 1; } html[data-lay] body details.day:not(#story) .list .srow .facts .fa { order: 2; }
+  html[data-lay] body details.day:not(#story) .list .srow .facts .hl { display: none; } html[data-lay] body details.day:not(#story) .list .srow .facts .hk { display: inline; }
+  html[data-lay] body details.day:not(#story) .list .srow .facts small { display: none; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow { padding-bottom: 15px !important; }
+  /* Torrey: name + verdict + warnings on the first line like the others, then a compact strip */
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] { row-gap: 5px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt { row-gap: 1px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .hh { font-size: .5rem !important; line-height: 1 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .hc { height: 5px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc { padding: 1px 0 !important; flex-direction: row !important; gap: 2px; justify-content: center; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b { font-size: .64rem !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc i { width: 8px !important; height: 10px !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .nm { white-space: nowrap !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc b small { display: none !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list > .srow.srow[data-site="wellfleet"] .wtab .hwt .wc { gap: 1px !important; overflow: hidden; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
+  html[data-lay] body details.day:not(#story) .list .srow .spills .rx { font-size: .5rem !important; padding: 0 4px !important; }
+  html[data-lay] body details.day:not(#story) .list .srow .tx .facts { gap: 6px !important; }
+}
+
+/* the day column holds only the day (big, with the date and "today" under it); the verdict and the tiny model line
+   move to the top of the middle column, over the signals */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 58px 112px minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important; row-gap: 2px !important;
+    background: linear-gradient(#e7eaee, #e7eaee) no-repeat calc(14px + 58px + 4px) 12px / 1px calc(100% - 24px) !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .band, html body details.day:not(#story):not([open]) > summary.hd .when { display: contents !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dn { grid-column: 1; grid-row: 1; font-size: 1.55rem !important; line-height: 1 !important; letter-spacing: -.02em; }
+  html body details.day:not(#story):not([open]) > summary.hd .when small:not(.rel) { grid-column: 1; grid-row: 2; font-size: .78rem !important; color: #6b7280; margin-top: 3px; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .rel { grid-column: 1; grid-row: 3; align-self: start; justify-self: start; margin-top: 6px !important; font-size: .56rem !important; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: #fff !important; background: var(--dc, #64748b); padding: 2px 6px; border-radius: 999px; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .rel { font-size: 0 !important; } 
+  html body details.day:not(#story):not([open]) > summary.hd .when .rel::after { content: "today"; font-size: .56rem; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dword { grid-column: 2; grid-row: 1; padding-left: 8px; margin: 0 !important; font-size: .95rem !important; line-height: 1.1 !important; white-space: nowrap; }
+  html body details.day:not(#story):not([open]) > summary.hd .band .mods { grid-column: 2; grid-row: 2; padding-left: 8px; margin: 0 0 4px !important; font-size: .54rem !important; line-height: 1.25; white-space: nowrap; }
+  html body details.day:not(#story):not([open]) > summary.hd .band .mods br { display: none; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes { grid-column: 2 !important; grid-row: 3 !important; padding-left: 8px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum { grid-column: 3 !important; grid-row: 1 / span 3 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes { box-shadow: none !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum { box-shadow: inset 1px 0 0 #e7eaee; padding-left: 8px !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { grid-template-columns: 74px minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important; row-gap: 2px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band, html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when { display: contents !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dn { grid-column: 1; grid-row: 1; font-size: 1.8rem !important; line-height: 1 !important; letter-spacing: -.02em; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when small:not(.rel) { grid-column: 1; grid-row: 2; font-size: .85rem !important; color: #6b7280; margin-top: 4px; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .rel { grid-column: 1; grid-row: 3; align-self: start; justify-self: start; margin-top: 8px !important; font-size: 0 !important;
+    background: var(--dc, #64748b); color: #fff !important; padding: 2px 7px; border-radius: 999px; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .rel::after { content: "today"; font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dword { grid-column: 2; grid-row: 1; margin: 0 !important; font-size: 1.1rem !important; line-height: 1.1 !important; white-space: nowrap; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods { grid-column: 2; grid-row: 2; margin: 0 0 6px !important; font-size: .6rem !important; white-space: nowrap; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods br { display: none; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes { grid-row: 3 !important; }
+}
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd .notes { align-self: start !important; margin-top: 2px !important; padding-top: 0 !important; }
+}
+/* a little more air between the signals and the pattern pills under them */
+html body details.day[data-date]:not(#story) > summary.hd .notes .sig { margin-bottom: 6px !important; }
+/* the model line goes to the bottom of the middle column */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-rows: auto 1fr auto !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes { grid-row: 2 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .band .mods { grid-row: 3 !important; margin: 6px 0 0 !important; align-self: end; }
+  html body details.day:not(#story):not([open]) > summary.hd .when small:not(.rel) { grid-row: 2; align-self: start; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .rel { grid-row: 2; margin-top: 24px !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { grid-template-rows: auto auto auto !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes { grid-row: 2 !important; margin-top: 8px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods { grid-row: 3 !important; margin: 10px 0 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when small:not(.rel) { grid-row: 2; align-self: start; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .rel { grid-row: 2; margin-top: 28px !important; }
+}
+/* the day in the day's verdict colour (a darker tone of it), no background */
+html body details.day[data-date]:not(#story) > summary.hd .when .dn { color: color-mix(in srgb, var(--dc) 72%, #4a2a00) !important; font-weight: 800 !important; }
+html body details.day[data-date]:not(#story) > summary.hd .when small:not(.rel) { color: color-mix(in srgb, var(--dc) 60%, #6b7280) !important; font-weight: 600 !important; }
+/* the middle column starts level with the day name, not above it */
+@media (max-width: 640px) { html body details.day:not(#story):not([open]) > summary.hd .when .dword { margin-top: 7px !important; } }
+@media (min-width: 900px) { html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dword { margin-top: 8px !important; } }
+
+/* the verdict back in the day column, under the date (in its colour); the middle column is signals, patterns,
+   and the model line at the bottom */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 70px 106px minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto !important;
+    background-position: calc(14px + 70px + 4px) 12px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dn { grid-row: 1 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when small:not(.rel) { grid-row: 2 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dword { grid-column: 1 !important; grid-row: 3 !important; padding-left: 0 !important; margin: 8px 0 0 !important; font-size: .9rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .rel { grid-row: 4 !important; margin-top: 8px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .notes { grid-row: 1 / span 4 !important; margin-top: 4px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .band .mods { grid-row: 5 !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum { grid-row: 1 / -1 !important; }
+}
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { grid-template-columns: 88px minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dn { grid-row: 1 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when small:not(.rel) { grid-row: 2 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dword { grid-column: 1 !important; grid-row: 3 !important; margin: 10px 0 0 !important; font-size: 1rem !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .rel { grid-row: 4 !important; margin-top: 10px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes { grid-row: 1 / span 4 !important; margin-top: 6px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods { grid-row: 5 !important; }
+}
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd { grid-template-columns: 64px 104px minmax(0, 1fr) !important; background-position: calc(14px + 64px + 4px) 12px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dword { font-size: .84rem !important; }
+}
+/* no TODAY tag */
+html body details.day[data-date]:not(#story) > summary.hd .when .rel { display: none !important; }
+/* the verdict as a soft pill: pale tint of the day's colour, dark text in the same hue */
+html body details.day[data-date]:not(#story) > summary.hd .when .dword { justify-self: start; align-self: start; display: inline-block !important; width: auto !important;
+  background: color-mix(in srgb, var(--dc) 20%, #fff) !important; color: color-mix(in srgb, var(--dc) 70%, #4a2a00) !important;
+  font-weight: 800 !important; padding: 3px 8px !important; border-radius: 999px !important; line-height: 1.15 !important; }
+@media (max-width: 640px) { html body details.day:not(#story):not([open]) > summary.hd .when .dword { font-size: .7rem !important; padding: 3px 7px !important; } }
+@media (min-width: 900px) { html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dword { font-size: .8rem !important; } }
+
+/* computer: one left column (day, date, verdict; signals; patterns; models at the bottom), more room for the tiles */
+@media (min-width: 900px) {
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd { width: 168px !important; grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto auto 1fr auto !important; padding: 14px 10px 14px 18px !important; bottom: 0; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dn { grid-column: 1 !important; grid-row: 1 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when small:not(.rel) { grid-column: 1 !important; grid-row: 2 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .when .dword { grid-column: 1 !important; grid-row: 3 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes { grid-column: 1 !important; grid-row: 4 / span 2 !important; margin-top: 14px !important; gap: 0 !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .sig { margin-bottom: 12px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .notes .rx { margin-bottom: 6px !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > summary.hd .band .mods { grid-column: 1 !important; grid-row: 7 !important; margin: 12px 0 0 !important; white-space: normal !important; }
+  html[data-lay] body details.day[data-date]:not(#story) > .list { margin-left: 168px !important; padding-left: 16px !important; padding-right: 16px !important; gap: 10px !important; }
+}
+/* phone, closed day: slimmer site pills, smaller text, smaller group labels, so the day cards get slimmer */
+@media (max-width: 640px) {
+  html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum .sc.sc.sc { min-height: 18px !important; padding: 0 4px 0 7px !important; line-height: 1.05 !important; border-radius: 6px !important; }
+  html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum .sc.sc.sc, html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum .sc.sc.sc b { font-size: .66rem !important; }
+  html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum { gap: 4px !important; }
+  html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum .sgrp.sgrp { font-size: .44rem !important; letter-spacing: .07em !important; }
+}

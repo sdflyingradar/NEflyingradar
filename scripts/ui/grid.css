@@ -1,0 +1,268 @@
+/* Opened day as a grid of site tiles (html[data-lay=grid]); the lab can switch back to the list (data-lay=list). */
+html[data-lay="grid"] body details.day:not(#story) .list, html[data-lay="tiles"] body details.day:not(#story) .list {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; align-items: stretch; }
+html[data-lay="tiles"] body details.day:not(#story) .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
+@media (min-width: 700px) {
+  html[data-lay="grid"] body details.day:not(#story) .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; }
+  html[data-lay="tiles"] body details.day:not(#story) .list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px !important; }
+}
+html[data-lay] body details.day:not(#story) .list .sgrp { grid-column: 1 / -1; margin: 6px 0 -2px !important; }
+html[data-lay] body details.day:not(#story) .list .sgrp:first-child { margin-top: 0 !important; }
+/* the tile */
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow {
+  margin: 0 !important; padding: 9px 10px 10px 13px !important; display: flex !important; flex-direction: column; align-items: stretch; gap: 5px;
+  border-radius: 10px !important; min-width: 0; text-align: left; transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+html[data-lay] body details.day:not(#story) .list .srow.srow .exp { display: none !important; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .nmrow, html[data-lay="tiles"] body details.day:not(#story) .list .srow .nmrow { align-items: flex-start; gap: 6px; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .nmw, html[data-lay="tiles"] body details.day:not(#story) .list .srow .nmw { flex-direction: column; align-items: flex-start; gap: 1px; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .nm, html[data-lay="tiles"] body details.day:not(#story) .list .srow .nm { font-size: .9rem; line-height: 1.15; white-space: normal; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .lab, html[data-lay="tiles"] body details.day:not(#story) .list .srow .lab { font-size: .7rem !important; }
+html[data-lay] body details.day:not(#story) .list .srow .dscore .dsl { display: none; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .tx { display: block; font-size: .7rem; line-height: 1.35; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .tx .facts { font-size: .8rem; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .mstrip { max-width: none; margin-top: auto; padding-top: 10px; }
+/* two chips fit a grid card: good news first, then the worst warnings (the chips are sorted good news first, worst last) */
+html[data-lay="grid"] body details.day:not(#story) .list .srow .spills .rx:not(.ok):not(.lnchip):nth-last-child(n+3) { display: none; }
+/* good news (glass-off, the switch) always shows: then only the worst warning next to it */
+html[data-lay="grid"] body details.day:not(#story) .list .srow .spills:has(.rx.ok) .rx:not(.ok):not(.lnchip):nth-last-child(n+2) { display: none; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .wtab { display: none; }
+/* Torrey takes the whole row in the grid and keeps its wind table */
+html[data-lay="grid"] body details.day:not(#story) .list .srow[data-site="wellfleet"] { grid-column: 1 / -1; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow[data-site="wellfleet"] .wtab { display: block; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow[data-site="wellfleet"][aria-expanded="true"] .wtab { display: none; }
+/* tiles: name, verdict and score only, like the first layer */
+html[data-lay="tiles"] body details.day:not(#story) .list .srow .tx, html[data-lay="tiles"] body details.day:not(#story) .list .srow .spills,
+html[data-lay="tiles"] body details.day:not(#story) .list .srow .mstrip, html[data-lay="tiles"] body details.day:not(#story) .list .srow .wtab { display: none !important; }
+html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow { padding: 8px 8px 8px 11px !important; min-height: 58px; justify-content: center; }
+html[data-lay="tiles"] body details.day:not(#story) .list .srow .nm { font-size: .82rem; }
+html[data-lay="tiles"] body details.day:not(#story) .list .srow .nmrow { flex-direction: column-reverse; align-items: flex-start; }
+html[data-lay="tiles"] body details.day:not(#story) .list .srow .warn-dot { display: inline-block; }
+/* the open tile: lifted, with a ring in its own colour */
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow[aria-expanded="true"], html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow[aria-expanded="true"] {
+  border-radius: 10px !important; box-shadow: inset 5px 0 0 var(--rc), 0 0 0 2px var(--rc), 0 6px 16px -8px rgba(0,0,0,.35) !important; transform: translateY(-1px); }
+html[data-lay] body details.day:not(#story) .list:has(.srow[aria-expanded="true"]) .srow.srow:not([aria-expanded="true"]) { opacity: .45; filter: saturate(.7); transition: opacity .2s ease, filter .2s ease; }
+/* the third level: full width under the row, with a little notch pointing at the open tile */
+html[data-lay="grid"] body details.day:not(#story) .list .det.det, html[data-lay="tiles"] body details.day:not(#story) .list .det.det {
+  grid-column: 1 / -1; margin: 4px 0 4px !important; border-radius: 12px !important; position: relative;
+  box-shadow: inset 5px 0 0 var(--rc), 0 0 0 1px #dfe3e8, 0 10px 24px -14px rgba(0,0,0,.35) !important; }
+html[data-lay="grid"] body details.day:not(#story) .list .det.det::before, html[data-lay="tiles"] body details.day:not(#story) .list .det.det::before {
+  content: ""; position: absolute; top: -7px; left: calc(var(--ax, 40px) - 7px); width: 14px; height: 14px; transform: rotate(45deg);
+  background: inherit; box-shadow: -1px -1px 0 #dfe3e8; border-radius: 2px 0 0 0; }
+html[data-lay] body details.day:not(#story) .list .det.lab-in { animation: labIn .28s cubic-bezier(.2,.8,.2,1); transform-origin: var(--ax, 50%) 0; }
+@keyframes labIn { from { opacity: 0; transform: translateY(-6px) scaleY(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-lay] body details.day:not(#story) .list .det.lab-in { animation: none; } }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .nmw, html[data-lay="tiles"] body details.day:not(#story) .list .srow .nmw { flex: 1 1 0; min-width: 0; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .nmw .nm, html[data-lay="tiles"] body details.day:not(#story) .list .srow .nmw .nm { overflow-wrap: break-word; flex: 0 1 auto; max-width: 100%; }
+html[data-lay] body details.day:not(#story) .list .srow .dscore { flex: none; }
+/* on a computer too: thermal panel full width, the score steps below it (kept to a readable width) */
+@media (min-width: 900px) { html[data-lay] body details.day:not(#story) .list .det .lg, html[data-lay] body details.day:not(#story) .list .det .lg-agree { max-width: 640px; } }
+/* grid and tiles: an opened day drops the first-layer site pills (the tiles below replace them) */
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .sum, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .sum { display: none !important; }
+/* the little hour strip on the tiles is gone: the thermal panel in the third level shows the day hour by hour */
+html[data-lay] body details.day:not(#story) .list .srow .mstrip { display: none !important; }
+/* an opened day's header folds into one compact band: "Mon Nov 9 · Site fly", then the signals and the day-type pill.
+   The models and run time stay only at the bottom of the card. */
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd {
+  grid-template-columns: auto minmax(0, 1fr) !important; grid-template-rows: auto !important; align-items: center !important; row-gap: 8px !important; column-gap: 18px !important;
+  padding: 10px 46px 10px 14px !important; min-height: 0 !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .band, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .band {
+  grid-row: 1 !important; grid-column: 1 !important; border: 0 !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; background: none !important; box-shadow: none !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .band::after, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .band::after { display: none !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .when, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .when {
+  flex-direction: row !important; align-items: baseline !important; gap: 8px !important; flex-wrap: nowrap !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .when .dn, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .when .dn { font-size: 1.35rem !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .when .dword, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .when .dword { margin: 0 0 0 2px !important; font-size: 1rem !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .band .mods, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .band .mods { display: none !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes {
+  grid-row: 1 !important; grid-column: 2 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; flex-wrap: wrap; align-items: center; gap: 6px 10px !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes .sig, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes .sig { width: auto !important; flex: 0 0 auto; }
+@media (max-width: 700px) {
+  html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes { grid-row: 2 !important; grid-column: 1 !important; }
+}
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes { flex-direction: row !important; display: flex !important; }
+html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes > *, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes > * { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; }
+@media (max-width: 700px) {
+  html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes { gap: 6px !important; flex-wrap: wrap !important; }
+  html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes .sig, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes .sig { gap: 3px !important; }
+  html[data-lay="grid"] body details.day[open]:not(#story) > summary.hd .notes .rx, html[data-lay="tiles"] body details.day[open]:not(#story) > summary.hd .notes .rx { flex: 0 0 auto !important; }
+}
+
+/* Torrey in the lab layouts: same as the main page (pills up top, no launch-wind line) */
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 14px !important; row-gap: 6px !important; align-items: start !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .nmrow { display: contents !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .nmw { grid-column: 1 !important; grid-row: 1 !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] > .spills { grid-column: 2 !important; grid-row: 1 !important; align-self: center !important; margin: 0 !important; display: flex !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .dscore { grid-column: 3 !important; grid-row: 1 !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .tx { display: none !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .spills .rx:nth-child(n) { display: inline-flex !important; }
+
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .nmw { flex-direction: column !important; align-items: flex-start !important; gap: 1px !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] > .spills { flex-wrap: wrap !important; min-width: 0 !important; }
+html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab .hwt { grid-template-columns: 46px repeat(10, minmax(0, 1fr)) !important; max-width: 660px !important; }
+/* grid tiles: facts as tidy lines (height, launch, aloft), no dots */
+html[data-lay="grid"] body details.day:not(#story) .list .srow .facts { display: flex; flex-direction: column; gap: 1px; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow .facts .sep { display: none; }
+/* "more" tab: a small tab in the tile's own colour on the bottom rim, chevron down; up while the site is open */
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow { position: relative; padding-bottom: 18px !important; overflow: hidden; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow::after, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 40px; height: 13px; transform: translateX(-50%); border-radius: 8px 8px 0 0;
+  background: var(--rc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.8 6 6 10.5 1.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center 3px / 11px 7px no-repeat;
+  transition: height .15s ease, width .15s ease; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow:hover::after, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow:hover::after { height: 15px; width: 46px; }
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow[aria-expanded="true"]::after, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow[aria-expanded="true"]::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 6.2 6 2 10.5 6.2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* a soft rim along the bottom in the same colour, so the tab reads as part of the card's edge */
+html[data-lay="grid"] body details.day:not(#story) .list .srow.srow::before, html[data-lay="tiles"] body details.day:not(#story) .list .srow.srow::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rc); opacity: .55; }
+/* score ledger */
+.lg-list { display: grid; gap: 2px; }
+.lg-row { display: grid; grid-template-columns: 16px 84px minmax(0, 1fr) 46px; column-gap: 8px; align-items: baseline; padding: 4px 0; font-size: .8rem; }
+.lg-row + .lg-row { border-top: 1px solid rgba(38,48,58,.08); }
+.lg-ic { font-weight: 800; text-align: center; }
+.lg-k { font-weight: 600; color: #26303a; }
+.lg-v { color: #26303a; font-variant-numeric: tabular-nums; min-width: 0; }
+.lg-v small { display: block; color: #6b7280; font-size: .72rem; margin-top: 1px; }
+.lg-p { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.lg-p em { font-style: normal; font-weight: 500; font-size: .68rem; color: #9aa1aa; }
+.lg-good .lg-ic { color: #2f8f4a; } .lg-good .lg-k, .lg-good .lg-v { color: #3d4650; }
+.lg-soft .lg-ic { color: #c78a14; }
+.lg-bad .lg-ic, .lg-bad .lg-p { color: #b42f2f; }
+.lg-bad .lg-v small { color: #8f3a3a; }
+.lg-mods { color: #6b7280; font-size: .74rem; }
+.lg-base .lg-p b, .lg-total .lg-p b { font-size: 1rem; color: #1f2328; }
+.lg-total { border-top: 1.5px solid rgba(38,48,58,.35) !important; margin-top: 2px; padding-top: 6px; }
+.lg-total .lg-ic, .lg-total .lg-k { font-size: .9rem; }
+.lg-tr { grid-column: 2 / -1; position: relative; height: 6px; margin-top: 5px; border-radius: 3px; background: rgba(38,48,58,.08); overflow: hidden; }
+.lg-tr i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; }
+.lg-tr .lg-lost { background: repeating-linear-gradient(135deg, #e7a0a0 0 3px, #f5d3d3 3px 6px); border-radius: 0 3px 3px 0; }
+.lg-bad .lg-tr .lg-keep { opacity: .55; }
+.lg-plus .lg-ic, .lg-plus .lg-p { color: #2f8f4a; }
+/* full-screen thermal panel */
+.det .therm svg { cursor: zoom-in; }
+#thfull { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; }
+#thfull .thf-in { width: 100vw; height: 100vh; padding: 14px 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+#thfull .thf-in svg { width: 100%; height: 100%; }
+#thfull .thf-x { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: #1f2937; color: #fff; font: 600 26px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 12px -4px rgba(0,0,0,.4); }
+/* phone held upright: turn the panel sideways so it fills the screen like landscape */
+@media (orientation: portrait) {
+  #thfull .thf-in { position: absolute; left: 50%; top: 50%; width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); padding: 10px 56px 10px 10px; }
+  @supports (height: 100dvh) { #thfull .thf-in { width: 100dvh; } }
+}
+#thfull .thf-in { flex-direction: column; align-items: stretch; gap: 8px; }
+#thfull .thf-hd { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 12px; flex: none; }
+#thfull .thf-hd .thf-t { grid-column: 2; }
+#thfull .thf-hd .thf-x { grid-column: 3; }
+#thfull .thf-t { text-align: center; line-height: 1.15; }
+#thfull .thf-t b { display: block; font-size: 1.45rem; font-weight: 700; color: #111827; }
+#thfull .thf-t b span { font-weight: 500; color: #6b7280; font-size: 1.05rem; margin-left: 4px; }
+#thfull .thf-t small { display: block; font-size: 1rem; font-weight: 600; color: #9a5418; margin-top: 2px; }
+#thfull .thf-nav { border: 1px solid #d5dbe2; background: #fff; border-radius: 999px; padding: 9px 16px; font: 600 1rem/1 system-ui, sans-serif; color: #1f2937; cursor: pointer; white-space: nowrap; }
+#thfull .thf-nav[disabled] { opacity: .3; cursor: default; }
+#thfull .thf-svg { flex: 1 1 auto; min-height: 0; display: flex; }
+#thfull .thf-svg svg { width: 100%; height: 100%; }
+@media (orientation: portrait) { #thfull .thf-in { padding: 10px 14px 10px 14px; } #thfull .thf-hd { padding-right: 0; padding-left: 0; } }
+
+#thfull .thf-hd .thf-x { position: static; flex: none; }
+/* tighter ledger */
+.lg-list { gap: 0; }
+.lg-row { grid-template-columns: 14px minmax(0, 1fr) 40px !important; column-gap: 8px !important; padding: 5px 0 !important; align-items: baseline !important; font-size: .82rem; }
+.lg-t { min-width: 0; line-height: 1.35; }
+.lg-t b { font-weight: 600; color: #1f2328; }
+.lg-v { color: #3d4650; font-variant-numeric: tabular-nums; }
+.lg-w { color: #8a6a5a; font-size: .74rem; }
+.lg-bad .lg-w { color: #a14646; }
+.lg-good .lg-v { color: #3d6b4a; }
+.lg-bad .lg-ic, .lg-bad .lg-p { color: #b42f2f; font-weight: 800; }
+.lg-plus .lg-ic, .lg-plus .lg-p { color: #2f8f4a; font-weight: 800; }
+.lg-soft .lg-ic { color: #c78a14; font-weight: 800; }
+.lg > .lg-tr { display: block; margin: 6px 0 0 22px; height: 5px; position: relative; border-radius: 3px; background: rgba(38,48,58,.08); overflow: hidden; }
+.lg > .lg-tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+
+/* full screen: big day buttons left and right of the chart */
+#thfull .thf-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; align-items: stretch; }
+#thfull .thf-body .thf-nav { border: 0; border-radius: 14px; padding: 0; background: #f1f3f6; color: #1f2937; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: 600 .9rem/1 system-ui, sans-serif; }
+#thfull .thf-body .thf-nav i { font-style: normal; font-size: 2.6rem; line-height: .8; font-weight: 400; }
+#thfull .thf-body .thf-nav:active { background: #e3e7ec; }
+#thfull .thf-body .thf-nav[disabled] { opacity: .25; }
+#thfull .thf-body .thf-svg { min-width: 0; }
+
+/* the weather overview: a small tile next to Sounding and LAX-DAG, opening a bubble */
+#story.story { display: none !important; }
+#assets .asset.wx { font: inherit; cursor: pointer; text-align: left; }
+#assets .asset.wx svg { width: 26px; height: 26px; }
+#wxpop { position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,.35); display: flex; align-items: flex-start; justify-content: center; padding: max(56px, 8vh) 12px 12px; overflow-y: auto; animation: wxIn .18s ease-out; }
+@keyframes wxIn { from { opacity: 0; } }
+#wxpop .wxp-card { position: relative; width: 100%; max-width: 560px; background: #fff; margin-bottom: 24px; border-radius: 16px; padding: 14px 16px 16px;
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,.35); }
+#wxpop .wxp-card::before { content: ""; position: absolute; top: -8px; left: calc(var(--nx, 34px) - 8px); width: 16px; height: 16px; background: #fff; transform: rotate(45deg); border-radius: 3px 0 0 0; }
+#wxpop .wxp-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#wxpop .wxp-hd svg { width: 30px; height: 30px; }
+#wxpop .wxp-hd b { flex: 1; font-size: 1.05rem; }
+#wxpop .wxp-x { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #1f2937; color: #fff; font: 600 22px/1 system-ui, sans-serif; cursor: pointer; }
+#wxpop .wxp-line { font-size: .82rem; color: #475467; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eef0f3; }
+#wxpop .wsec { font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9aa1aa; margin: 10px 0 4px; }
+#wxpop .wrow { font-size: .88rem; line-height: 1.4; padding: 3px 0; color: #26303a; }
+#wxpop .wlink { margin-top: 10px; font-size: .8rem; }
+#wxpop.nonotch .wxp-card::before { display: none; }
+/* the three tiles share the full width, a third each, and look alike (the weather one is a button) */
+#assets { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; justify-content: stretch; margin: -10px 0 4px !important; }
+#assets .asset { min-width: 0; width: 100%; box-sizing: border-box; }
+#assets .asset.wx { font: inherit; line-height: 1.1; color: #26303a; margin: 0; }
+#assets .asset > span { min-width: 0; }
+#assets .asset b, #assets .asset small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  #assets { gap: 6px; }
+  #assets .asset { gap: 6px; padding: 5px 7px 5px 5px; }
+  #assets .asset svg { width: 22px !important; height: 22px !important; }
+  #assets .asset b { font-size: .74rem; } #assets .asset small { font-size: .66rem; }
+}
+/* every close button: white, a thin edge, the × centred */
+#thfull .thf-x, #wxpop .wxp-x { display: inline-flex !important; align-items: center; justify-content: center; padding: 0 !important; line-height: 1 !important;
+  background: #fff !important; color: #26303a !important; border: 1px solid #d5dbe2 !important; box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+#thfull .thf-x::before, #wxpop .wxp-x::before { content: ""; }
+#wxpop .wxp-hd .wxp-x svg, #thfull .thf-x svg { width: 14px !important; height: 14px !important; }
+
+/* the close tab on an open detail's upper rim (the tile's bottom tab, upside down), in place of the little notch */
+html[data-lay] body details.day:not(#story) .list .det.det::before { display: none !important; }
+html[data-lay] body details.day:not(#story) .list .det.det { padding-top: 22px !important; }
+.det > .detx { position: absolute; top: 0; left: clamp(8px, calc(var(--ax, 50%) - 23px), calc(100% - 54px)); width: 46px; height: 15px; padding: 0; border: 0;
+  border-radius: 0 0 9px 9px; background: var(--rc, #94a3b8); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2;
+  transition: height .15s ease, width .15s ease; }
+.det > .detx:hover { height: 17px; }
+.det > .detx svg { width: 11px; height: 7px; }
+html body details.day .det > button.detx { width: 46px !important; height: 15px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+html body details.day .det > button.detx:hover { height: 17px !important; }
+html body details.day .det > button.detx svg { width: 11px !important; height: 7px !important; max-width: none; }
+@media (min-width: 900px) { #assets { margin: -22px 0 -2px !important; } }
+/* coloured tile facts (scripts/ui/facts.js): lift arrows, launch dial, aloft icon. Every icon sits in the same
+   1.6em slot so the numbers line up (phone) and the gaps are even (computer) */
+html[data-lay] body details.day:not(#story) .list .srow .facts > span > svg:first-child { width: 1.75em !important; height: 1.3em !important; flex: none; margin: 0 5px 0 0 !important; vertical-align: -.25em; }
+html[data-lay] body details.day:not(#story) .list .srow .facts > span > svg.ldial:first-child { height: 1.65em !important; vertical-align: -.4em; }
+html[data-lay] body details.day:not(#story) .list .srow .facts > span { display: inline-flex; align-items: center; }
+@media (max-width: 899px) { html[data-lay] body details.day:not(#story) .list .srow .facts { gap: 3px !important; } }
+@media (min-width: 900px) { html[data-lay] body details.day:not(#story) .list .srow .tx .facts { gap: 14px !important; } }
+/* Sounding / LAX–DAG popup: the weather popup's card (#wxpop) with the page inside */
+#wxpop.pgp .wxp-card { max-width: 640px; padding: 12px 12px 6px; }
+#wxpop.pgp .wxp-hd { padding: 0 2px 0 4px; }
+#wxpop.pgp .pgp-open { font-size: .76rem; color: #667085; text-decoration: none; margin-right: 2px; }
+#wxpop.pgp iframe { display: block; width: 100%; height: 70vh; border: 0; }
+/* tiny timeline of the day's update runs, above the footer */
+#sched { max-width: 640px; margin: 18px auto 0; padding: 0 16px; }
+#sched .sch-h { font-size: .74rem; font-weight: 700; color: #475467; margin: 0 0 2px; }
+#sched .sch-h span { font-weight: 500; color: #98a2b3; }
+#sched .sch-rows { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .7rem; color: #475467; margin-top: 1px; }
+#sched .sch-rows i { font-style: normal; color: #98a2b3; }
+#sched svg { display: block; width: 100%; height: auto; }
+/* computer: the tile facts a bit larger too (still one row) */
+@media (min-width: 900px) { html[data-lay] body details.day:not(#story) .list .srow .tx .facts { font-size: .72rem !important; gap: 10px !important; } }
+@media (min-width: 1300px) { html[data-lay] body details.day:not(#story) .list .srow .tx .facts { font-size: .77rem !important; } }
+/* computer: site tiles lightly shaded in the site's colour, with a thin frame in it */
+@media (min-width: 900px) {
+  html[data-lay] body details.day:not(#story) .list .srow.srow { background: color-mix(in srgb, var(--rc) 15%, #fff) !important; border: 1.5px solid var(--rc) !important; box-shadow: none !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow:hover { background: color-mix(in srgb, var(--rc) 22%, #fff) !important; }
+}
+html body .facts svg.wic.sarr, html[data-lay] body details.day:not(#story) .list .srow .facts > span > svg.wic.sarr { width: 1.45em !important; height: 1.45em !important; vertical-align: -.35em; margin-right: 1px; }
