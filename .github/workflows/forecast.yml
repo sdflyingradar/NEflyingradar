@@ -84,6 +84,10 @@ jobs:
           python -u scripts/build_forecast.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: Claude summary of the NWS discussion
+      - name: Cape pressure gradient (Portland minus Nantucket)
+        if: steps.mode.outputs.go == '1' && inputs.rescore != true
+        continue-on-error: true    # display only: never costs the radar its update
+        run: python -u scripts/pressure/cape_gradient.py
       - name: Sample SkyGram terrain (only when the areas or points change)
         if: steps.mode.outputs.go == '1' && inputs.rescore != true
         continue-on-error: true
@@ -110,7 +114,7 @@ jobs:
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
           git add data/forecast.json 2>/dev/null || true
-          for f in data/history data/trend.json data/archive data/modellog data/dayscore.json data/region; do
+          for f in data/history data/trend.json data/archive data/modellog data/dayscore.json data/region data/pressure.json data/pressure_obs.json; do
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet && exit 0

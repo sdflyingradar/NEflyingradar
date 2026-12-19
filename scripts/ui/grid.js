@@ -269,7 +269,7 @@
   window.addEventListener("popstate", () => { if (ov) close(true); });
   document.addEventListener("keydown", (e) => { if (ov && e.key === "Escape") close(); });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="lax-dag.html"], #assets a.asset[href="lapse.html"]');
+    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="pressure.html"], #assets a.asset[href="lapse.html"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     const href = a.getAttribute("href"), title = (a.querySelector("b") || {}).textContent || "", ic = a.querySelector("svg");
