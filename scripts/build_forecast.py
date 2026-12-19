@@ -56,7 +56,7 @@ MODEL_DAYS = {"HRRR": 3, "RRFS": 4}          # forecast days asked for (HRRR run
 # RESCORE=1: score again from the stored model runs, without asking Open-Meteo for anything (a rule or text change)
 RESCORE = os.environ.get("RESCORE") == "1"
 LAB = os.environ.get("LAB") == "1"    # the lab's scores (lab.yml): only --out is written, no trend, archive or history
-REUSE_H = float(os.environ.get("REUSE_H", 5.5))         # global models: fetch again only when older than this (the 2:30 am run: 99)
+REUSE_H = float(os.environ.get("REUSE_H", 5.5))         # global models: fetch again only when older than this
 SLOW_PARENTS = set()      # trip areas: their high-res data too is refreshed only every REUSE_H
 ENS_REUSE_H = float(os.environ.get("ENS_REUSE_H", 11.5))  # ensembles (each member counts, so they are the costly part): twice a day
 OPTIONAL_MODELS = {"RRFS"}           # not listed as "failed" while Open-Meteo doesn't offer it yet
@@ -437,6 +437,15 @@ def _for_sites(c, sites, log, name):
         log.append(f"{name}: the last run has no data for the new sites, not used")
         return None
     return mid, [data[pos[sid]] for sid in want], dict(info, ids=want)
+
+
+def _to_all_sites(res, part, sites):
+    """A model run fetched for some of the sites, spread back over all of them (None where not fetched)."""
+    mid, data, *rest = res
+    if data is None:
+        return res
+    got = {s["id"]: d for s, d in zip(part, data)}
+    return (mid, [got.get(s["id"]) for s in sites], *rest)
 
 
 def fetch_model(kind, name, ids, sites, log):
@@ -3573,7 +3582,10 @@ def main(argv=None):
         sources = sample_sources(det, ens)
     else:
         det = {n: fetch_model("det", n, ids, sites, log) for n, ids in DET_MODELS.items()}
-        ens = {n: fetch_model("ens", n, ids, sites, log) for n, ids in ENS_MODELS.items()}
+        # ensembles only at the launches: height points never use them, and every member counts toward
+        # Open-Meteo's daily limit (8 launches instead of 55 points)
+        lsites = [s for s in sites if not s.get("_hpoint")]
+        ens = {n: _to_all_sites(fetch_model("ens", n, ids, lsites, log), lsites, sites) for n, ids in ENS_MODELS.items()}
         nws = fetch_nws(log)
         if USE_GRADIENT:
             try:

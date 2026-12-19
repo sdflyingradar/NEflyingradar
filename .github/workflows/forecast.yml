@@ -4,7 +4,8 @@ on:
   # GitHub's timer runs in UTC and does not know daylight saving, so every Eastern slot is listed twice
   # (UTC-5 winter, UTC-4 summer); the "Which run?" step turns the cron's UTC time into Eastern time with today's
   # offset and runs only if that is a slot, so the other half of each pair skips (it can start late: that changes nothing).
-  # Eastern slots: full 5:50 am and 5 pm; light (HRRR / RRFS, global models reused) 7:30, 9, 11:30 am, 2, 8, 11 pm and 2 am.
+  # Eastern slots: full 5:50 am and 5 pm; light (HRRR / RRFS, global models reused) 7:30, 9, 11:30 am, 2 and 8 pm
+  # (no 11 pm or 2 am runs: nobody reads them, and the 5:50 full run follows; Open-Meteo budget).
   schedule:
     - cron: "50 10 * * *"   # 5:50 am full Eastern, winter (UTC-5)
     - cron: "50 9 * * *"   # 5:50 am full Eastern, summer (UTC-4)
@@ -20,10 +21,6 @@ on:
     - cron: "0 18 * * *"   # 2 pm Eastern, summer (UTC-4)
     - cron: "0 1 * * *"   # 8 pm Eastern, winter (UTC-5)
     - cron: "0 0 * * *"   # 8 pm Eastern, summer (UTC-4)
-    - cron: "0 4 * * *"   # 11 pm Eastern, winter (UTC-5)
-    - cron: "0 3 * * *"   # 11 pm Eastern, summer (UTC-4)
-    - cron: "0 7 * * *"   # 2 am Eastern, winter (UTC-5)
-    - cron: "0 6 * * *"   # 2 am Eastern, summer (UTC-4)
   workflow_dispatch:
     inputs:
       light:
@@ -70,7 +67,7 @@ jobs:
             printf -v slot "%02d:%02d" $(( (ch + oh + 24) % 24 )) $((10#$cm))
             case "$slot" in
               05:50|17:00) echo "Eastern slot $slot: full run" ;;
-              07:30|09:00|11:30|14:00|20:00|23:00|02:00) light=1; echo "Eastern slot $slot: light run" ;;
+              07:30|09:00|11:30|14:00|20:00) light=1; echo "Eastern slot $slot: light run" ;;
               *) go=0; echo "cron $cm $ch UTC is Eastern $slot today: the other half of a daylight-saving pair, skipping" ;;
             esac
           fi

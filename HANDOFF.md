@@ -66,7 +66,7 @@ Town probe points are approximate.
 
 - **`forecast.yml`**: GitHub's timer runs in UTC, so each Eastern slot is listed twice (winter and summer). A "Which run?" step turns the cron's UTC time into Eastern time with today's offset and skips the half that doesn't match.
   - Full runs: 5:50 am and 5 pm.
-  - Light runs (HRRR / RRFS only, global models reused): 7:30, 9, 11:30 am, 2, 8, 11 pm and 2 am.
+  - Light runs (HRRR / RRFS only, global models reused): 7:30, 9, 11:30 am, 2 and 8 pm (11 pm and 2 am dropped 12/19 for the Open-Meteo budget). Ensembles are fetched at the launches only (each member counts toward the daily limit).
   - Manual run: Actions → Update forecast → Run workflow with **both boxes unticked** for a full run. "rescore" only re-scores stored runs and fails on an empty cache.
 - **`sounding.yml`**: after the 12Z (about 7 am Eastern) launch. `scripts/sounding/fetch_stations.py` fetches:
   - ALY (Albany, 72518, nearest to Mt. Tom)
