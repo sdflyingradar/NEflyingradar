@@ -299,7 +299,7 @@ function draw(s, M, R, near) {
   /* height points (not the launch itself, which the launch mark covers) */
   if (!near && s.launches) { const L = s.launches[0], lx = X(L.lon), ly = Y(L.lat), lw = (s.short.length + 7) * 19; boxes.push([lx - 20 - lw, ly + 12, lx - 20, ly + 52], [lx - 24, ly - 26, lx + 24, ly + 18]); }
   /* every dot is an obstacle for the labels, not only the other labels */
-  if (!near) (s.launches || []).forEach((L) => { const x = X(L.lon), y = Y(L.lat); boxes.push([x - 74, y - 74, x + 74, y + 74]); });   // and every launch wedge
+  if (!near) (s.launches || []).forEach((L) => { const x = X(L.lon), y = Y(L.lat); boxes.push([x - 58, y - 58, x + 58, y + 58]); });   // and every launch wedge
   (near ? [] : (s.height_points || []).slice(1)).forEach((p) => { const x = X(p.lon), y = Y(p.lat); boxes.push([x - 18, y - 18, x + 18, y + 18]); });
   (near ? [] : (s.height_points || []).slice(1)).forEach((p) => { const x = X(p.lon), y = Y(p.lat);
     if (x < 0 || x > W || y < 0 || y > H) return;
@@ -315,7 +315,10 @@ function draw(s, M, R, near) {
       if (ov < best) { best = ov; pick = c; if (!ov) break; } }
     const x0 = pick[2] === "end" ? pick[0] - w : pick[0]; boxes.push([x0, pick[1], x0 + w, pick[1] + h]);
     const lx = pick[2] === "middle" ? x : pick[0];
-    o.push(`<circle cx="${x}" cy="${y}" r="14" fill="#d23a2a" stroke="#fff" stroke-width="4"/><text x="${lx}" y="${pick[1] + 32}" text-anchor="${pick[2]}" class="lb hp">${esc(t)}</text>`); });
+    /* a leader line when the label sits away from its dot, so every label clearly belongs to one point */
+    const bx0 = x0, by0 = pick[1], cxl = Math.max(bx0, Math.min(x, bx0 + w)), cyl = Math.max(by0, Math.min(y, by0 + h));
+    const lead = Math.hypot(cxl - x, cyl - y) > 26 ? `<path d="M${x} ${y} L${cxl} ${cyl}" stroke="#a52317" stroke-width="3" opacity=".8"/>` : "";
+    o.push(`${lead}<circle cx="${x}" cy="${y}" r="14" fill="#d23a2a" stroke="#fff" stroke-width="4"/><text x="${lx}" y="${pick[1] + 32}" text-anchor="${pick[2]}" class="lb hp">${esc(t)}</text>`); });
   /* launch wind windows: green well inside, yellow outer 20°, orange 20° outside */
   const rW = near ? Math.min(W, H) * 0.2 : 70;
   const wedge = (x, y, r, a0, a1, fill) => {

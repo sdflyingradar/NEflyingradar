@@ -116,22 +116,22 @@
           "elev_ft": 936
         },
         {
-          "name": "Holyoke Range",
-          "lat": 42.30366,
-          "lon": -72.53139,
-          "elev_ft": 1011
-        },
-        {
           "name": "4 km NNE",
           "lat": 42.27761,
           "lon": -72.62526,
           "elev_ft": 826
         },
         {
-          "name": "4 km WNW",
-          "lat": 42.26226,
-          "lon": -72.69418,
-          "elev_ft": 206
+          "name": "Holyoke Range",
+          "lat": 42.30366,
+          "lon": -72.53139,
+          "elev_ft": 1011
+        },
+        {
+          "name": "7 km NE",
+          "lat": 42.29441,
+          "lon": -72.59536,
+          "elev_ft": 624
         }
       ],
       "map": {
@@ -332,11 +332,17 @@
           "lat": 44.12204,
           "lon": -71.73875,
           "elev_ft": 4338
+        },
+        {
+          "name": "10 km WSW",
+          "lat": 44.12626,
+          "lon": -71.8195,
+          "elev_ft": 1739
         }
       ],
       "ok_ft": 5000,
       "map": {
-        "area_span": 0.2
+        "area_span": 0.26
       }
     },
     {
@@ -434,20 +440,20 @@
           "elev_ft": 2153
         },
         {
+          "name": "6 km N",
+          "lat": 42.09585,
+          "lon": -73.50297,
+          "elev_ft": 2020
+        },
+        {
           "name": "Mt. Everett",
           "lat": 42.10229,
           "lon": -73.43272,
           "elev_ft": 2603
-        },
-        {
-          "name": "5 km N",
-          "lat": 42.0912,
-          "lon": -73.50332,
-          "elev_ft": 2143
         }
       ],
       "map": {
-        "area_span": 0.2
+        "area_span": 0.26
       }
     },
     {
@@ -558,7 +564,7 @@
         }
       ],
       "map": {
-        "area_span": 0.2
+        "area_span": 0.26
       }
     },
     {
@@ -660,6 +666,12 @@
           "elev_ft": 3246
         },
         {
+          "name": "6 km N",
+          "lat": 42.68684,
+          "lon": -73.15652,
+          "elev_ft": 1042
+        },
+        {
           "name": "4 km SE",
           "lat": 42.61138,
           "lon": -73.13554,
@@ -673,7 +685,7 @@
         }
       ],
       "map": {
-        "area_span": 0.2
+        "area_span": 0.26
       }
     },
     {
@@ -808,6 +820,12 @@
           "elev_ft": 3144
         },
         {
+          "name": "8 km SE",
+          "lat": 43.4023,
+          "lon": -72.38268,
+          "elev_ft": 854
+        },
+        {
           "name": "5 km SE",
           "lat": 43.42028,
           "lon": -72.41448,
@@ -815,7 +833,7 @@
         }
       ],
       "map": {
-        "area_span": 0.2
+        "area_span": 0.26
       }
     }
   ]
