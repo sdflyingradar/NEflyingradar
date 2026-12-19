@@ -12,7 +12,7 @@ Built from the same engine as SD Flying Radar, with the Southern California part
   The "models disagree" note shows when one global model is the odd one out.
 - **SkyGram**: lift through the day by height for three areas (Mt. Tom / Connecticut valley, outer Cape, Franconia).
 - **Weather overview**: NWS Boston/Norton (BOX) area forecast discussion, summarized by Claude if `ANTHROPIC_API_KEY` is set, otherwise shown as bullets.
-- **What this is** (`how.html`).
+- **What this is** (`how.html`), with the maps of where the radar looks.
 
 Left out on purpose: Santa Ana and offshore regimes, the LAX–DAG pressure page, the balloon page, the lab, visitor stats, trip areas.
 
@@ -60,7 +60,7 @@ python3 -m http.server                          # open http://localhost:8000
 | Soaring floor (steady wind onto the slope) | yes | generic rule |
 | Off-season | hard closed season | Wellfleet town rule, Cannon tram season |
 | How it works, measuring maps, scoring sheet | yes | rewritten for NE, scoring sheet generated from sites.json |
-| Where the radar looks (maps: launch window, height points, SkyGram area, LZ) | new | SD has only the measuring charts |
+| Where the radar looks (maps on the What this is page: launch window, height points, SkyGram area, LZ) | new, replaces the measuring charts | |
 | Update timeline | yes, radar lane | no balloon lane yet |
 | Past days archive, trend arrows | yes | written by the forecast build |
 | Phone view, grid view, install button | yes | generic |
