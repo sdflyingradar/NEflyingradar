@@ -30,10 +30,12 @@ Facts from the NEPHC site pages (Mt. Tom and Cannon updated 12/10/2026, Wellflee
 | Wellfleet / White Crest (`wellfleet`) | coastal ridge (Torrey-style card with wind table) | 41.934225, -69.979792; ~70 ft; beach LZ | 50–110° (ideal 70–90) | 8–15 mph, +3 gust | Oct 2 – Apr 14 only (hard no-go otherwise: `season_hard`) |
 | Cannon Mountain (`cannon`) | thermal + soaring | summit 44.1565, -71.699 (**estimate**, Profile run); main LZ 44.171286, -71.691545, ~2,000 ft | 330–020° (ideal 340–010) | 0–15 mph, +5 gust | June–Nov (hard no-go otherwise) |
 
-| Brace Mountain (`brace`) | thermal | 42.04439, -73.492718; 2,300 ft; faces W | 230–310° (ideal 250–290) | 0–15 mph | March–Nov (soft) |
+| Brace Mountain (`brace`) | thermal | 42.04439, -73.492718; 2,300 ft; faces W | 230–310° (ideal 250–290) | 0–15 mph | none |
 | Ellenville (`ellenville`) | thermal | 41.6726, -74.4032; ~1,360 ft; faces W | 250–020° (from the site listing's dial; speeds/ideal estimated) | 0–15 mph (estimate) | year-round |
-| Mount Greylock (`greylock`) | thermal | 42.637, -73.1674; ~3,455 ft; faces SE | 020–200° (S to NE) | 0–15 mph (estimate) | April–Oct (soft; park road mid-May–Oct, but pilots fly April) |
+| Mount Greylock (`greylock`) | thermal | 42.637, -73.1674; ~3,455 ft; faces SE | 020–200° (S to NE) | 0–15 mph (estimate) | none (park road access is logistics) |
 | Mount Ascutney (`ascutney`) | thermal, two launches | NW 43.453972, -72.456453, 2,140 ft (280–350°, PG 2–12 mph); South 43.435921, -72.449001, 2,675 ft (ideal 170–195°, 150–215° assumed, PG 5–12 mph) | per launch | per launch | year-round |
+
+**Seasons only where the site's rules forbid flying** (Wellfleet town rule, Cannon tram), not for access or climatology.
 
 **Not a site guide:** no LZs, parking, logistics or hazard lists on the pages (Jerome, 12/18/2026). `lz_ft` stays in `sites.json` only as the valley ground thermals start from.
 

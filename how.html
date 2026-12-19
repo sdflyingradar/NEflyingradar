@@ -358,7 +358,7 @@ function facts(s, M, R) {
   (s.launches || []).forEach((L) => rows.push([L.name, `<code>${ll(L.lat, L.lon)}</code><br>wind ${comp(L.dir[0])}–${comp(L.dir[1])} (${L.dir[0]}–${L.dir[1]}°)${L.ideal ? `, ideal ${L.ideal[0]}–${L.ideal[1]}°` : ""}${/estimate/.test(L.name) ? ' <span class="est">position estimated</span>' : ""}`]));
   rows.push(["Launch height", `${s.launch_ft.toLocaleString()} ft`]);
   rows.push(["Wind (PG)", `${s.wind_mph[0]}–${s.wind_mph[1]} mph`]);
-  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27", greylock: "April to October (park road mid-May to late October)", brace: "March to November" };
+  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27" };
   if (SEASON[s.id]) rows.push(["Season", SEASON[s.id]]);
   const hp = (s.height_points || []).map((p) => `<li>${esc(p.name.replace(/ high ground$/, " (highest ground near 10 km out)"))}${p.elev_ft ? ` · ${p.elev_ft.toLocaleString()} ft` : ""} <code>${ll(p.lat, p.lon)}</code></li>`).join("");
   const pr = R ? (R.points || []).map((p) => `<li>${esc(p.name)} <code>${ll(p.lat, p.lon)}</code>${p.elev_ft != null ? ` · model ground ${p.elev_ft.toLocaleString()} ft` : ""}</li>`).join("") : "";

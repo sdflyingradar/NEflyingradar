@@ -446,18 +446,7 @@
       "ok_ft": 3500,
       "xc_top_ft": 4200,
       "xc_span_ft": 600,
-      "season_months": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ],
-      "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 230-310\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm; flown March to November.",
+      "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 230-310\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm.",
       "launches": [
         {
           "name": "Brace launch",
@@ -701,16 +690,7 @@
       "ok_ft": 4500,
       "xc_top_ft": 4900,
       "xc_span_ft": 400,
-      "season_months": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). The park road is open mid-May to late October; pilots' flights reach into April. Wind speeds and the ideal range are estimates.",
+      "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). Wind speeds and the ideal range are estimates.",
       "launches": [
         {
           "name": "Greylock launch",
