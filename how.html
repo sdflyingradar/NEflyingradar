@@ -187,7 +187,7 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 <table class="rules facts"><tr><th>Score</th><td>1 to 5 for the day at this site, built step by step (see How the score is made).</td></tr>
 <tr><th>Verdict or type</th><td>No-go, Marginal, Ridge soaring, Site fly or Cross-country, in the score's colour.</td></tr>
 <tr><th>Good news</th><td>a green pill: glass-off and the like. Tap it for what it means.</td></tr>
-<tr><th>Warning</th><td>a red pill: over the back, too cross, rain, blown out, closed season… Tap it for what it means.</td></tr>
+<tr><th>Warning</th><td>a red pill: over the back, too cross, rain, blown out… Tap it for what it means.</td></tr>
 <tr><th>Launch wind</th><td>wind and gusts in mph (11g16), and a dial: the grey arc is the launch's direction window, the arrow comes in from the wind's direction. <b class="c-g">Green</b> more than 20° inside the window, <b class="c-y">yellow</b> its outer 20°, <b class="c-o">orange</b> up to 20° outside (crosswind), <b class="c-r">red</b> further out (from behind). Examples for Mt. Tom Launch 1 (window W to NNW):<span class="exrow" data-ex="dial"></span></td></tr>
 <tr><th>Wind table</th><td>the hourly launch wind per model (HRRR, RRFS, ECMWF) and their average, coloured by how flyable each hour is.</td></tr></table>
 
@@ -223,7 +223,6 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
   <tr><th>Gusts</th><td>graded by how far the gusts rise above the wind; past the site's gust limit the day is capped</td></tr>
   <tr><th>Launch wind</th><td>its outer 20° −0.3 · up to 20° outside (cross) −1 · further outside: 2 at most · over the back or blown out in part of the window: that share of the score, most of it: no-go</td></tr>
   <tr><th>Wind aloft</th><td>too strong at the top of lift or over the back: points off, then capped</td></tr>
-  <tr><th>Closed season</th><td>Wellfleet outside Oct 2 – Apr 14 (Town of Wellfleet) and Cannon outside its tram season: no-go, whatever the weather</td></tr>
 </table></li>
   <li><b>Limits last.</b> "2 at most" and the like are applied after all the points off, so a limit is never counted twice.</li>
   <li><b>The verdict.</b> Ridge soaring when the slope holds you up; XC from 3.5 with XC height and workable wind; a 5 needs great height and nothing taken off.</li>
@@ -233,7 +232,7 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 
 <h2>The sites</h2>
 <section class="how">
-<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b>, <b>Mount Greylock</b> and <b>Mount Ascutney</b> (NW and S launches) are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Wellfleet and Cannon show no-go outside the seasons their rules allow flying (Wellfleet Oct 2 – Apr 14; Cannon only while the tram runs, never from the last ski day to May 27). Brace, Ellenville and Greylock are tuned against pilots' flights like Mt. Tom; Ascutney still runs on estimates. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
+<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b>, <b>Mount Greylock</b> and <b>Mount Ascutney</b> (NW and S launches) are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Brace, Ellenville and Greylock are tuned against pilots' flights like Mt. Tom; Ascutney still runs on estimates. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
 </section>
 
 <h2>Models</h2>
@@ -358,8 +357,6 @@ function facts(s, M, R) {
   (s.launches || []).forEach((L) => rows.push([L.name, `<code>${ll(L.lat, L.lon)}</code><br>wind ${comp(L.dir[0])}–${comp(L.dir[1])} (${L.dir[0]}–${L.dir[1]}°)${L.ideal ? `, ideal ${L.ideal[0]}–${L.ideal[1]}°` : ""}${/estimate/.test(L.name) ? ' <span class="est">position estimated</span>' : ""}`]));
   rows.push(["Launch height", `${s.launch_ft.toLocaleString()} ft`]);
   rows.push(["Wind (PG)", `${s.wind_mph[0]}–${s.wind_mph[1]} mph`]);
-  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27" };
-  if (SEASON[s.id]) rows.push(["Season", SEASON[s.id]]);
   const hp = (s.height_points || []).map((p) => `<li>${esc(p.name.replace(/ high ground$/, " (highest ground near 10 km out)"))}${p.elev_ft ? ` · ${p.elev_ft.toLocaleString()} ft` : ""} <code>${ll(p.lat, p.lon)}</code></li>`).join("");
   const pr = R ? (R.points || []).map((p) => `<li>${esc(p.name)} <code>${ll(p.lat, p.lon)}</code>${p.elev_ft != null ? ` · model ground ${p.elev_ft.toLocaleString()} ft` : ""}</li>`).join("") : "";
   return `<div class="facts"><table>${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table><div class="lists">

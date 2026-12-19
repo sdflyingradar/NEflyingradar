@@ -194,15 +194,6 @@
       ],
       "xc_top_ft": 1000,
       "xc_span_ft": 500,
-      "season_months": [
-        10,
-        11,
-        12,
-        1,
-        2,
-        3,
-        4
-      ],
       "routes": [
         {
           "to": 340,
@@ -220,9 +211,8 @@
           "why": "the ocean"
         }
       ],
-      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Flown October 2 to April 14 only (town rule). Tides are not modeled.",
+      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Tides are not modeled.",
       "experimental": true,
-      "season_hard": true,
       "launches": [
         {
           "name": "White Crest launch",
@@ -314,18 +304,9 @@
       ],
       "xc_top_ft": 6000,
       "xc_span_ft": 1500,
-      "season_months": [
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ],
       "routes": [],
-      "note": "Launch on the Profile ski run at the 4,080 ft summit (the position here is an estimate); wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Flown from late May while the tram runs. Valley winds can build during the day.",
+      "note": "Launch on the Profile ski run at the 4,080 ft summit (the position here is an estimate); wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Valley winds can build during the day.",
       "experimental": true,
-      "season_hard": true,
       "launches": [
         {
           "name": "Profile run (summit, estimate)",
