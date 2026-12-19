@@ -132,6 +132,25 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 #where figcaption.cap2{display:block!important;margin:0!important;padding:0!important;font-size:.84rem;color:var(--muted);border:0!important}
 #where figcaption.cap2 b{display:inline!important}
 #where .jump a{color:var(--ink)}
+
+.small { font-size:.86rem; } .muted { color:var(--muted); }
+.tbl { overflow-x:auto; margin:0 0 6px; }
+.stab { border-collapse:collapse; width:100%; font-size:.8rem; font-variant-numeric:tabular-nums; }
+.stab th, .stab td { padding:6px 5px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+.stab thead th { font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+.stab tbody th { font-weight:700; }
+.stab.hts { margin-top:14px; } .stab.hts td, .stab.hts thead th:not(:first-child) { text-align:right; }
+.stab .q3 { color:#a88a10; } .stab .q4 { color:#2f8f4e; } .stab .q5 { color:#2b6fbf; }
+.stab .ln2 { color:var(--muted); font-size:.76rem; } .stab .mut { color:var(--muted); font-style:italic; text-align:left !important; white-space:normal; }
+#wjump { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
+#wjump button { font:inherit; font-size:.86rem; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:6px 13px; cursor:pointer; }
+#wjump button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+details.fold { border:1px solid var(--line); border-radius:12px; background:#fff; margin:8px 0; padding:0 14px; }
+details.fold > summary { cursor:pointer; font-weight:700; padding:11px 0; list-style:none; display:flex; justify-content:space-between; }
+details.fold > summary::after { content:"+"; color:var(--muted); font-weight:500; } details.fold[open] > summary::after { content:"–"; }
+details.fold > summary::-webkit-details-marker { display:none; }
+details.fold[open] { padding-bottom:12px; }
+a.view { text-decoration:none; color:inherit; } a.view:hover { border-color:var(--ink); }
 </style>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
 </head><body>
@@ -141,25 +160,31 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 <h1>What this is <span>and how it works</span></h1>
 </header>
 <section class="how lead">
-<p><b>A quick read of New England flying for the next 7 days:</b> one score per site and day for Mount Tom, Wellfleet / White Crest Beach, Cannon Mountain, Brace Mountain, Ellenville, Mount Greylock and Mount Ascutney, so you see which day and which site deserve a closer look.</p>
-<p><b>On your phone:</b> put it on your home screen and it opens like an app. <a href="#" data-install>How to install it</a> (iPhone and Android work differently).</p>
-<p><b>Optimistic on purpose, and not locally tuned yet:</b> it shows how good a day <i>can</i> be. The site facts come from the clubs' and sites' own pages; the scoring engine comes from SD Flying Radar, where it was tuned against San Diego pilots' tools and reports. Here it still needs local pilots' reads. Always check the real forecast, the site rules and conditions on launch.</p>
+<p><b>Seven days of New England flying weather at a glance:</b> one score from 1 to 5 per site and day, so you see which day and which site deserve a closer look. It is a weather tool: site rules, ratings, access and closures come from the clubs.</p>
+<p><b>Optimistic on purpose:</b> it shows how good a day <i>can</i> be. The engine comes from SD Flying Radar; each site's heights here are tuned against pilots' flights (98 IGC tracks, 2017–2026). Always check the real forecast and conditions on launch.</p>
+<p class="small"><a href="#" data-install>Put it on your home screen</a> and it opens like an app.</p>
+</section>
+
+<h2>The sites</h2>
+<section class="how">
+<div class="tbl" id="sitetab"><p>Loading…</p></div>
+<p class="small">Wind from (degrees); paraglider launch wind in mph; top of lift in ft above sea level. Full rules per site in the <a href="scoring.html">scoring sheet</a>.</p>
 </section>
 
 <h2 id="sites">Where the radar looks</h2>
 <section class="intro" id="where">
-<p>At each site the radar reads the launch wind, scored against the launch window (the wedge), the top of lift at the red points, and the SkyGram over the dashed area. Height points sit on the highest ground within 3 km of a point 10 km north, east, south and west at Mt. Tom, Cannon, Brace, Ellenville, Greylock and Ascutney (with its summit), plus the two highest summits within 12 km you reach on a good day; at Wellfleet on the dune crest 2 and 4 km north and south, the two ways you fly the ridge.</p>
+<p class="small">The launch wind is scored against each launch's window (the wedge). Top of lift is read at the launch and the red height points: the places pilots climb near the site, found from their tracks (at Wellfleet the dune crest north and south). The blue points are where the SkyGram reads the weather.</p>
 <div class="wkey">
-  <span><i style="background:#2f9e57"></i>wind window: well inside</span>
+  <span><i style="background:#2f9e57"></i>well inside</span>
   <span><i style="background:#e2bf12"></i>outer 20°</span>
-  <span><i style="background:#ef8a17"></i>up to 20° outside (cross)</span>
+  <span><i style="background:#ef8a17"></i>cross</span>
   <span><i style="background:#1f2b36;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>launch</span>
   <span><i style="background:#d23a2a;border-radius:50%"></i>height point</span>
-  <span><i style="background:transparent;border:2px dashed #2f6f9a"></i>SkyGram area · <b style="color:#2f6f9a">○</b> probe point</span>
+  <span><i style="background:#fff;border:2px solid #2f6f9a;border-radius:50%"></i>SkyGram point</span>
 </div>
 <nav class="jump" id="wjump"></nav>
 <div id="wsites"><p>Loading the maps…</p></div>
-<p style="font-size:.8rem;color:var(--muted)">Terrain: AWS Terrain Tiles (Mapzen terrain; USGS and other sources). Launch positions from the clubs' and sites' pages; Cannon's launch point is an estimate. For orientation only.</p>
+<p class="small muted">Terrain: AWS Terrain Tiles (Mapzen; USGS and other sources). For orientation only.</p>
 </section>
 
 <h2>Reading the page</h2>
@@ -171,102 +196,66 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
   <span class="chip"><i style="background:var(--q4)"></i>4 XC</span>
   <span class="chip"><i style="background:var(--q5)"></i>5 Great XC</span>
 </div>
-<p><b>At the top</b> three tiles open without leaving the page: <b>Weather</b> (the NWS Boston/Norton forecast discussion in a few lines), <b>Balloon</b> (this morning's sounding from Albany, the nearest balloon to Mt. Tom; Gray and Upton one tap away) and <b>Where it looks</b> (the maps).</p>
-<p><b>A day card</b> (tap it to open):</p>
-<div class="tilefig dayfig"><img src="assets/how/day.png" width="380" alt="A day card"></div>
-<table class="rules facts"><tr><th>Day</th><td>name and date, in the day's colour.</td></tr>
-<tr><th>Verdict</th><td>the inland day: set by Mt. Tom and Cannon (Wellfleet is shown but doesn't set it).<span class="exrow"><span class="exv" style="--dc:#d8402f">No-go</span><span class="exv" style="--dc:#f0991e">Marginal</span><span class="exv" style="--dc:#e0b21a">Site fly</span><span class="exv" style="--dc:#3aa457">XC</span><span class="exv" style="--dc:#2f7fcf">Great XC</span></span></td></tr>
-<tr><th>Good signals</th><td><b>XC</b>, <b>glass-off</b>, <b>good height and climbs</b>.</td></tr>
-<tr><th>Bad signals</th><td><b>low lid</b>, <b>windy</b>, <b>rain</b>, <b>high cloud</b>. A signal glows when it applies, dashed when only some models say so; tap it to see which sites.</td></tr>
-<tr><th>Weather pattern</th><td>front, pre-frontal, post-frontal, with how many models agree.<span class="exrow"><span class="expat bad">≋ Front</span><span class="expat ">↗ Pre-frontal</span><span class="expat good">★ Post-frontal</span></span></td></tr>
-<tr><th>Models</th><td>the models the day runs on, and the run time.</td></tr>
-<tr><th>Inland / Coast</th><td>Mt. Tom and Cannon, then Wellfleet, each in its score's colour.</td></tr></table>
+<p><b>Top tiles</b> open in place: <b>Weather</b> (the NWS Boston/Norton discussion in a few lines), <b>Balloon</b> (this morning's sounding: Albany for the five inland sites, Gray for Cannon, Upton for Wellfleet) and <b>Pressure</b> (the Cape gradient for Wellfleet).</p>
 
-<p><b>A site card</b>:</p>
-<div class="tilefig"><img src="assets/how/tile.png" width="228" alt="A site card"></div>
-<table class="rules facts"><tr><th>Score</th><td>1 to 5 for the day at this site, built step by step (see How the score is made).</td></tr>
-<tr><th>Verdict or type</th><td>No-go, Marginal, Ridge soaring, Site fly or Cross-country, in the score's colour.</td></tr>
-<tr><th>Good news</th><td>a green pill: glass-off and the like. Tap it for what it means.</td></tr>
-<tr><th>Warning</th><td>a red pill: over the back, too cross, rain, blown out… Tap it for what it means.</td></tr>
-<tr><th>Launch wind</th><td>wind and gusts in mph (11g16), and a dial: the grey arc is the launch's direction window, the arrow comes in from the wind's direction. <b class="c-g">Green</b> more than 20° inside the window, <b class="c-y">yellow</b> its outer 20°, <b class="c-o">orange</b> up to 20° outside (crosswind), <b class="c-r">red</b> further out (from behind). Examples for Mt. Tom Launch 1 (window W to NNW):<span class="exrow" data-ex="dial"></span></td></tr>
-<tr><th>Wind table</th><td>the hourly launch wind per model (HRRR, RRFS, ECMWF) and their average, coloured by how flyable each hour is.</td></tr></table>
+<details class="fold"><summary>A day card</summary>
+<div class="tilefig dayfig"><img src="assets/how/day.png" width="380" alt="A day card" loading="lazy"></div>
+<table class="rules facts"><tr><th>Verdict</th><td>the day's colour and word: the average of the two best inland sites.<span class="exrow"><span class="exv" style="--dc:#d8402f">No-go</span><span class="exv" style="--dc:#f0991e">Marginal</span><span class="exv" style="--dc:#e0b21a">Site fly</span><span class="exv" style="--dc:#3aa457">XC</span><span class="exv" style="--dc:#2f7fcf">Great XC</span></span></td></tr>
+<tr><th>Signals</th><td>good: <b>XC</b>, <b>glass-off</b>, <b>height and climbs</b>; bad: <b>low lid</b>, <b>windy</b>, <b>rain</b>, <b>high cloud</b>. Lit when they apply, dashed when only some models say so; tap for which sites.</td></tr>
+<tr><th>Pattern</th><td>front, pre-frontal or post-frontal, with how many models agree.<span class="exrow"><span class="expat bad">≋ Front</span><span class="expat ">↗ Pre-frontal</span><span class="expat good">★ Post-frontal</span></span></td></tr>
+<tr><th>Sites</th><td>closed: the four best inland sites and Wellfleet; open: every site's card.</td></tr></table>
+</details>
 
-<p><b>The SkyGram.</b> Open a site for the lift hour by hour over its area (the areas are on the maps above). The switch under the chart picks the SkyGram or the classic climb grid; the choice stays on this device.</p>
-<div class="tilefig chartfig"><img src="assets/how/skygram.png" width="332" alt="The SkyGram"></div>
-<table class="rules facts"><tr><th>Verdict</th><td>the radar's verdict for each hour.</td></tr>
-<tr><th>Clouds</th><td>high (H), middle (M) and low (L) cloud in eighths of the sky.</td></tr>
-<tr><th>Weather</th><td>sun, some clouds, overcast, rain or thunderstorms; a moon at night, and those hours lightly shaded.</td></tr>
-<tr><th>Lift</th><td>columns from the ground to the top of the lift, in 500 ft steps, slim up to 1 m/s, wider at 1.5, full from 2. By climb in m/s: <b class="lk" style="--c:#fdd0a2">0.5</b> <b class="lk" style="--c:#fbb068">1</b> <b class="lk" style="--c:#f89039">1.5</b> <b class="lk w" style="--c:#f2683f">2</b> <b class="lk w" style="--c:#dc4658">2.5</b> <b class="lk w" style="--c:#b52f72">3</b> <b class="lk w" style="--c:#7a2081">3.5</b> <b class="lk w" style="--c:#3f1468">4</b></td></tr>
-<tr><th>Cumulus &amp; inversions</th><td>grey bars: cumulus from base to top, wider and darker with more of them. Pink: an inversion that caps or weakens the thermals.</td></tr>
-<tr><th>Wind</th><td>an arrow every 1,000 ft pointing downwind. White under 4 mph, <b class="c-g">green</b> 4–9, <b class="c-y">yellow</b> 10–15, <b class="c-o">orange</b> 16–18, <b class="c-r">red</b> 19–22, <b>black</b> 23 and up. The inside is the typical wind across the area, the outline the windiest spot. For Mt. Tom, check 3,000–6,000 ft as the club guide asks: strong wind up there makes the ridge gusty.</td></tr>
-<tr><th>Marks</th><td>dashed lines at the launch heights, the ground in sand.</td></tr></table>
+<details class="fold"><summary>A site card</summary>
+<div class="tilefig"><img src="assets/how/tile.png" width="228" alt="A site card" loading="lazy"></div>
+<table class="rules facts"><tr><th>Score</th><td>1 to 5 for the day, and the verdict in its colour.</td></tr>
+<tr><th>Pills</th><td>green for good news (glass-off…), red for warnings (over the back, cross, rain, blown out…). Tap for what they mean.</td></tr>
+<tr><th>Launch wind</th><td>mph with gusts (11g16) on a dial: grey arc = the launch window, arrow = wind direction. <b class="c-g">Green</b> well inside, <b class="c-y">yellow</b> its outer 20°, <b class="c-o">orange</b> up to 20° outside, <b class="c-r">red</b> from behind.<span class="exrow" data-ex="dial"></span></td></tr>
+<tr><th>How the score was made</th><td>open a site for every step with its points.</td></tr></table>
+</details>
+
+<details class="fold"><summary>The SkyGram</summary>
+<div class="tilefig chartfig"><img src="assets/how/skygram.png" width="332" alt="The SkyGram" loading="lazy"></div>
+<table class="rules facts"><tr><th>Lift</th><td>columns from the ground to the top of lift in 500 ft steps, by climb (m/s): <b class="lk" style="--c:#fdd0a2">0.5</b> <b class="lk" style="--c:#fbb068">1</b> <b class="lk" style="--c:#f89039">1.5</b> <b class="lk w" style="--c:#f2683f">2</b> <b class="lk w" style="--c:#dc4658">2.5</b> <b class="lk w" style="--c:#b52f72">3</b> <b class="lk w" style="--c:#7a2081">3.5</b> <b class="lk w" style="--c:#3f1468">4</b></td></tr>
+<tr><th>Clouds</th><td>high, middle and low cloud in eighths; grey bars are cumulus from base to top; pink is an inversion.</td></tr>
+<tr><th>Wind</th><td>an arrow every 1,000 ft pointing downwind: white under 4 mph, <b class="c-g">green</b> 4–9, <b class="c-y">yellow</b> 10–15, <b class="c-o">orange</b> 16–18, <b class="c-r">red</b> 19–22, <b>black</b> 23+.</td></tr>
+<tr><th>Marks</th><td>dashed lines at the site's launch heights.</td></tr></table>
+</details>
 </section>
 
 <h2>How the score is made</h2>
 <section class="how">
-<p>Every site and day gets one number from 1 to 5, built in the same steps every time. Open a site and <b>How the score was made</b> shows the steps with their points. The <a href="scoring.html">scoring sheet</a> lists each site's exact numbers, read straight from the radar's settings.</p>
-<p>All three sites are rated as <b>ridge sites</b>: the wind on the slope decides first, thermals can lift the day above that.</p>
 <ol class="steps">
-  <li><b>Ridge lift.</b> Wind straight onto the launch inside the site's window and speed range holds you up. Each hour is rated from the blended launch wind; the best stretch of the flying window counts.
-    <table class="rules scale">
-      <tr><th>Site</th><td>window (wind from)</td><td>speed</td><td>gusts</td></tr>
-      <tr><th>Mt. Tom</th><td>270–330° (ideal 290–310°; WSW launch 270–280°)</td><td>6–15 mph, 10 ideal</td><td>+5 mph</td></tr>
-      <tr><th>Wellfleet</th><td>50–110° (ideal 70–90°)</td><td>8–15 mph, 10 ideal</td><td>+3 mph</td></tr>
-      <tr><th>Cannon</th><td>330–020° (ideal 340–010°)</td><td>0–15 mph, 10 ideal</td><td>+5 mph</td></tr>
-    </table>
-    These are the paraglider numbers from the club guides. A good soaring day needs 3 hours or more of 10 mph or more; under that it is 3 at most.</li>
-  <li><b>Thermals on top.</b> The top of usable lift over the launch and the height points, with the climb strength, can lift the score toward XC (4) and great XC (5). The XC heights for New England are first guesses (see the scoring sheet) and will be tuned.</li>
+  <li><b>Height.</b> The top of usable lift in the flying window, read at the launch and the height points, sets the level: launch height 1.5, the site's site-fly height 3, XC height 4, great-XC height 5 (see the table above).</li>
+  <li><b>Climbs and launch wind.</b> XC also needs workable climbs and wind aloft. The launch wind must fit the launch window and speed range: its outer 20° −0.3, cross −1, further out 2 at most; over the back or blown out for part of the window takes that share, for most of it a no-go.</li>
   <li><b>Points off for the day</b>, from all the models blended:
 <table class="rules">
-  <tr><th>Rain</th><td>model runs with rain in the flying window: 30% −0.5 · 45% −1 · 60% −1.5 · the forecasters naming rain that day another −0.5 · rain through the whole window: no-go · rain only after the window: a <i>rain later</i> warning, no points</td></tr>
-  <tr><th>High cloud</th><td>by the sunshine lost when mid/high cloud covers half the sky or more: 20% lost −0.3, 30% −0.5, 45% −0.7, 60% or more −1 at most</td></tr>
-  <tr><th>Gusts</th><td>graded by how far the gusts rise above the wind; past the site's gust limit the day is capped</td></tr>
-  <tr><th>Launch wind</th><td>its outer 20° −0.3 · up to 20° outside (cross) −1 · further outside: 2 at most · over the back or blown out in part of the window: that share of the score, most of it: no-go</td></tr>
-  <tr><th>Wind aloft</th><td>too strong at the top of lift or over the back: points off, then capped</td></tr>
+  <tr><th>Rain</th><td>runs with rain in the window: 30% −0.5 · 45% −1 · 60% −1.5; the forecasters naming rain −0.5 more; rain all window: no-go; rain after the window: a warning only</td></tr>
+  <tr><th>High cloud</th><td>sunshine lost to mid/high cloud: 20% −0.3 · 30% −0.5 · 45% −0.7 · 60%+ −1</td></tr>
+  <tr><th>Gusts</th><td>graded by how far they rise above the wind; past the site's gust limit the day is capped</td></tr>
+  <tr><th>Wind aloft</th><td>too strong at the top of lift or from behind: points off, then capped</td></tr>
 </table></li>
-  <li><b>Limits last.</b> "2 at most" and the like are applied after all the points off, so a limit is never counted twice.</li>
-  <li><b>The verdict.</b> Ridge soaring when the slope holds you up; XC from 3.5 with XC height and workable wind; a 5 needs great height and nothing taken off.</li>
+  <li><b>Limits last</b>, so none is counted twice.</li>
 </ol>
-<p>The <b>windy</b> signal warns of a steady breeze most of the window; it takes no points. When only some models show a step, the step names them.</p>
-</section>
-
-<h2>The sites</h2>
-<section class="how">
-<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b>, <b>Mount Greylock</b> and <b>Mount Ascutney</b> (NW and S launches) are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Brace, Ellenville and Greylock are tuned against pilots' flights like Mt. Tom; Ascutney still runs on estimates. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
+<p><b>Wellfleet</b> is a ridge: wind straight onto the dunes decides; a good soaring day needs 3 hours or more of 10 mph or more onto the slope.</p>
 </section>
 
 <h2>Models</h2>
 <section class="how">
-<p>The first 2–3 days use HRRR and RRFS (HRRR counts double), then RRFS with ECMWF, GFS and ICON (RRFS weighs less toward the end of its range). Days 5–7 run on global models only, so expect them to change. The bottom of each day lists the models and their run time.</p>
-<p><b>Optimistic on purpose:</b> a global model that is the odd one out (well below the others at a site) is left out of that site's day, and the day shows <b>models disagree</b>. The wind is all the models blended, as on the SkyGram. The radar and the SkyGram come from the same model runs, updated together: full runs about 5:50 am and 5 pm Eastern, light runs (HRRR and RRFS only) at 7:30, 9, 11:30 am, 2, 8 and 11 pm and 2 am.</p>
+<p>Days 1–2 run on HRRR and RRFS (HRRR counts double), then RRFS with ECMWF, GFS and ICON; days 5–7 on the global models only, so expect them to change. A global model that is the odd one out at a site is left out, and the day says <b>models disagree</b>. Full runs about 5:50 am and 5 pm Eastern, light runs (HRRR and RRFS) through the day and night.</p>
 </section>
 
 <h2>More views</h2>
 <section class="views">
-  <div class="view">
-    <h3>The morning balloon (sounding)</h3>
-    <p>The NWS balloon goes up about 7 am Eastern. Albany is the nearest to Mt. Tom (about 100 km west), Gray to Cannon (about 120 km east), Upton (Long Island) the nearest on the coast. No balloon flies from Cape Cod since Chatham closed in 2021, and Albany and Gray skip some launches when short of staff: the page then shows the last flight and says how old it is.</p>
-    <ul><li><b>Thermal tops</b> for a range of ground temperatures.</li><li><b>Cloudbase</b> and <b>inversions</b>.</li><li><b>Launch heights</b> of the sites within reach as dashed lines.</li><li><b>The balloon's path</b> on a little map.</li></ul>
-    <a class="vbtn" href="sounding.html">Open the sounding →</a>
-  </div>
-  <div class="view">
-    <h3>Cape pressure</h3>
-    <p>Sea-level pressure at Portland ME minus Nantucket. Higher pressure to the north pushes air from the east, onshore at White Crest; negative means westerly flow, offshore there. Observed hour by hour, with each model's forecast for the week and a check against Provincetown's measured wind. For a look only: the Wellfleet score does not use it.</p>
-    <ul><li><b>Now</b> on a gauge and a map.</li><li><b>10 days</b>: 3 observed, 7 forecast, with the spread between models.</li><li><b>Daytime push</b> for each of the next 7 days.</li></ul>
-    <a class="vbtn" href="pressure.html">Open Cape pressure →</a>
-  </div>
-  <div class="view">
-    <h3>Scoring sheet</h3>
-    <p>Every site's rules in plain words, read straight from the radar's settings.</p>
-    <a class="vbtn" href="scoring.html">Open the scoring sheet →</a>
-  </div>
+  <a class="view" href="sounding.html"><h3>Balloon →</h3><p>This morning's sounding: thermal tops for a range of ground temperatures, cloudbase, inversions, the launch heights and the balloon's path. Albany and Gray skip some launches when short of staff; the page then shows the last flight and its age.</p></a>
+  <a class="view" href="pressure.html"><h3>Cape pressure →</h3><p>Portland minus Nantucket: higher to the north pushes air onshore at White Crest. Observed, forecast for the week, and checked against Provincetown's wind. Not in the Wellfleet score.</p></a>
+  <a class="view" href="scoring.html"><h3>Scoring sheet →</h3><p>Every site's rules, read straight from the radar's settings.</p></a>
 </section>
 
 <h2>What it doesn't know</h2>
 <section class="how">
-<p>Live observations, tides, local effects, turbulence and rotor, overdevelopment, closures, permits and airspace. Always check the real forecast and conditions on launch, and follow the club's site rules.</p>
+<p>Live observations, tides, local effects, turbulence and rotor, overdevelopment, closures and airspace. Check the real forecast and conditions on launch, and follow the club's rules.</p>
 </section>
-
 </main>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
 <script>
@@ -300,16 +289,18 @@ function draw(s, M, R, near) {
   const Y = (la) => (merc(M.lat1) - merc(la)) / (merc(M.lat1) - merc(M.lat0)) * H;
   const kmPx = W / ((M.lon1 - M.lon0) * 111.32 * Math.cos((M.lat0 + M.lat1) / 2 * Math.PI / 180));
   const o = [];
-  /* SkyGram area and probes (area map) */
+  /* SkyGram probe points (area map): where the SkyGram reads the weather */
   if (R && !near) {
-    o.push(`<polygon points="${R.poly.map(([a, b]) => `${X(b).toFixed(1)},${Y(a).toFixed(1)}`).join(" ")}" fill="#2f6f9a14" stroke="#2f6f9a" stroke-width="3" stroke-dasharray="10 7"/>`);
     (R.points || []).forEach((p) => { const x = X(p.lon), y = Y(p.lat); if (x < 0 || x > W || y < 0 || y > H) return;
       if ((s.launches || []).some((L) => Math.hypot(X(L.lon) - x, Y(L.lat) - y) < 60) || (y > H - 110 && x < 330)) return;   // the launch itself, or under the scale bar
-      const crowd = (s.height_points || []).some((q) => Math.hypot(X(q.lon) - x, Y(q.lat) - y) < 90);
-      o.push(`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#2f6f9a" stroke-width="5"/><text x="${tx(x, 18)[0]}" y="${y - 14}" text-anchor="${tx(x, 18)[1]}" class="lb pr" dy="${crowd ? 58 : y > H * 0.86 ? -24 : 0}">${esc(p.name)}</text>`); });
+      const crowd = (s.height_points || []).some((q) => Math.hypot(X(q.lon) - x, Y(q.lat) - y) < 130);
+      o.push(`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#2f6f9a" stroke-width="5"/>${crowd ? "" : `<text x="${tx(x, 18)[0]}" y="${y - 14}" text-anchor="${tx(x, 18)[1]}" class="lb pr" dy="${y > H * 0.86 ? -24 : 0}">${esc(p.name)}</text>`}`); });
   }
   /* height points (not the launch itself, which the launch mark covers) */
   if (!near && s.launches) { const L = s.launches[0], lx = X(L.lon), ly = Y(L.lat), lw = (s.short.length + 7) * 19; boxes.push([lx - 20 - lw, ly + 12, lx - 20, ly + 52], [lx - 24, ly - 26, lx + 24, ly + 18]); }
+  /* every dot is an obstacle for the labels, not only the other labels */
+  if (!near) (s.launches || []).forEach((L) => { const x = X(L.lon), y = Y(L.lat); boxes.push([x - 74, y - 74, x + 74, y + 74]); });   // and every launch wedge
+  (near ? [] : (s.height_points || []).slice(1)).forEach((p) => { const x = X(p.lon), y = Y(p.lat); boxes.push([x - 18, y - 18, x + 18, y + 18]); });
   (near ? [] : (s.height_points || []).slice(1)).forEach((p) => { const x = X(p.lon), y = Y(p.lat);
     if (x < 0 || x > W || y < 0 || y > H) return;
     const t = hpLabel(p), w = t.length * 19 + 10, h = 40;
@@ -335,7 +326,6 @@ function draw(s, M, R, near) {
   (s.launches || []).forEach((L, i) => {
     const x = X(L.lon), y = Y(L.lat), a = L.dir[0], span = ((L.dir[1] - L.dir[0]) % 360 + 360) % 360, rim = Math.min(20, span / 2);
     const r = rW * (i ? 0.72 : 1);
-    if (!near && i) return;
     o.push(wedge(x, y, r, a - 20, a, "#ef8a17"), wedge(x, y, r, a, a + rim, "#e2bf12"));
     if (span - 2 * rim > 0.5) o.push(wedge(x, y, r, a + rim, a + span - rim, "#2f9e57"));
     o.push(wedge(x, y, r, a + span - rim, a + span, "#e2bf12"), wedge(x, y, r, a + span, a + span + 20, "#ef8a17"));
@@ -349,7 +339,7 @@ function draw(s, M, R, near) {
   o.push(`<rect x="18" y="${H - 72}" width="${sb + 28}" height="56" rx="10" fill="#ffffffd9"/><path d="M32 ${H - 28} H${32 + sb}" stroke="#1f2b36" stroke-width="7"/><text x="${32 + sb / 2}" y="${H - 40}" text-anchor="middle" class="sc">${sbL}</text>`);
   o.push(`<g transform="translate(${W - 56} ${H - 60})"><circle r="36" fill="#ffffffd9"/><path d="M0 -26 L12 12 L0 5 L-12 12 Z" fill="#1f2b36"/><text y="31" text-anchor="middle" class="sc">N</text></g>`);
   return `<figure class="mapf"><div class="map"><img src="${esc(M.img)}" width="${W}" height="${H}" alt="Shaded terrain around ${esc(s.name)}" loading="lazy">
-    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>.lb{font:600 36px system-ui,sans-serif;fill:#1f2b36;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hp{fill:#a52317}.pr{fill:#2f6f9a;font-size:32px}.ln{font-size:36px}.as{fill:#7a1f6a;font-size:36px}.as2{fill:#7a1f6a;font-size:27px;font-weight:500}.pk{font:800 24px system-ui;fill:#fff}.lzt{font:800 22px system-ui;fill:#fff}.sc{font:700 28px system-ui;fill:#1f2b36}</style>${o.join("")}</svg></div><figcaption class="cap2"><b>${near ? "Launch" : "The area"}</b> · contours every ${M.contour_ft} ft, bold every ${M.bold_ft} ft</figcaption></figure>`;
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>.lb{font:600 36px system-ui,sans-serif;fill:#1f2b36;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hp{fill:#a52317}.pr{fill:#2f6f9a;font-size:32px}.ln{font-size:36px}.as{fill:#7a1f6a;font-size:36px}.as2{fill:#7a1f6a;font-size:27px;font-weight:500}.pk{font:800 24px system-ui;fill:#fff}.lzt{font:800 22px system-ui;fill:#fff}.sc{font:700 28px system-ui;fill:#1f2b36}</style>${o.join("")}</svg></div><figcaption class="cap2"><b>${esc(s.name)}</b> · contours every ${M.contour_ft} ft, bold every ${M.bold_ft} ft</figcaption></figure>`;
 }
 
 function facts(s, M, R) {
@@ -372,11 +362,29 @@ function facts(s, M, R) {
     let RG = {}; try { (await get("data/region/regions.json")).regions.forEach((r) => { RG[r.id] = r; }); } catch (e) {}
     const AREA = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock", ascutney: "ascutney" };
     const sites = S.sites.filter((s) => M[s.id]);
-    document.getElementById("wjump").innerHTML = sites.map((s) => `<a href="#map-${esc(s.id)}">${esc(s.short)}</a>`).join("");
-    document.getElementById("wsites").innerHTML = sites.map((s) => {
-      const R = RG[AREA[s.id]];
-      return `<section class="site" id="map-${esc(s.id)}"><h2>${esc(s.name)}</h2><div class="maps">${M[s.id + '_near'] ? draw(s, M[s.id + '_near'], R, true) : ''}${draw(s, M[s.id], R, false)}</div></section>`;
-    }).join("");
+    /* the sites table, straight from sites.json */
+    const rng = (d) => `${String(d[0]).padStart(3, "0")}–${String(d[1]).padStart(3, "0")}°`;
+    const rows = S.sites.map((s) => {
+      const ls = s.launches && s.launches.length ? s.launches : [{ name: s.short, dir: s.dir }];
+      const lw = ls.map((l) => `${ls.length > 1 ? `<span class="ln2">${esc(l.name.replace(/ launch$/i, "").replace(/ \(.*\)$/, ""))}</span> ` : ""}${rng(l.dir)}`).join("<br>");
+      const sp = ls.map((l) => (l.wind_mph || s.wind_mph).join("–")).filter((v, k, a) => a.indexOf(v) === k).join("<br>");
+      const ft = ls.map((l) => (l.launch_ft || s.launch_ft).toLocaleString()).filter((v, k, a) => a.indexOf(v) === k).join("<br>");
+      const h = s.kind === "ridge" ? `<td colspan="3" class="mut">ridge: wind onto the dunes</td>`
+        : `<td>${(s.ok_ft || 0).toLocaleString()}</td><td>${s.xc_top_ft.toLocaleString()}</td><td>${(s.xc_top_ft + s.xc_span_ft).toLocaleString()}</td>`;
+      return [`<tr><th>${esc(s.short)}</th><td>${ft}</td><td>${lw}</td><td>${sp}</td></tr>`, `<tr><th>${esc(s.short)}</th>${h}</tr>`];
+    });
+    document.getElementById("sitetab").innerHTML = `<table class="stab"><thead><tr><th></th><th>Launch ft</th><th>Wind from</th><th>mph</th></tr></thead><tbody>${rows.map((r) => r[0]).join("")}</tbody></table>`
+      + `<table class="stab hts"><thead><tr><th>Top of lift for</th><th class="q3">3 site fly</th><th class="q4">4 XC</th><th class="q5">5 great</th></tr></thead><tbody>${rows.map((r) => r[1]).join("")}</tbody></table>`;
+    /* the maps: one site at a time */
+    const show = (id) => {
+      const s = sites.find((x) => x.id === id) || sites[0], R = RG[AREA[s.id]];
+      document.getElementById("wsites").innerHTML = `<section class="site" id="map-${esc(s.id)}"><div class="maps">${draw(s, M[s.id], R, false)}</div></section>`;
+      document.querySelectorAll("#wjump button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === s.id));
+    };
+    document.getElementById("wjump").innerHTML = sites.map((s) => `<button type="button" data-id="${esc(s.id)}" aria-pressed="false">${esc(s.short)}</button>`).join("");
+    document.querySelectorAll("#wjump button").forEach((b) => b.onclick = () => show(b.dataset.id));
+    const hid = (location.hash.match(/^#map-(\w+)/) || [])[1];
+    show(hid || "mttom");
     if (location.hash === "#sites") document.getElementById("sites").scrollIntoView();
   } catch (e) { document.getElementById("wsites").innerHTML = "<p>The maps could not load.</p>"; }
 })();

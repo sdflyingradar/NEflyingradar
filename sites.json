@@ -1,5 +1,5 @@
 {
-  "_note": "Site data from the New England Paragliding and Hang Gliding Club (NEPHC) site pages (Mt. Tom and Cannon updated 12/10/2026, Wellfleet 2/20/2026): launch and LZ positions, heights, wind directions (ideal / OK), paraglider wind speeds and gust limits, seasons. Checked against the terrain model (AWS Terrarium tiles): Mt. Tom launch ~1,170-1,190 ft (club: 1,150), LZ 207 ft (200), White Crest launch 66 ft (~70), Cannon summit 4,067 ft (4,080), Cannon main LZ 2,008 ft. ESTIMATES still to confirm: Mt. Tom and Cannon local / XC / great-XC heights (ok_ft, xc_top_ft, xc_top_ft+xc_span_ft), Mt. Tom's evening glass-off (the club's 'wonder wind'), Cannon's launch position (the summit point of the Profile run, from the terrain model), the over-the-back sectors, wind-aloft limits, ceilings and flying windows (hours). Directions are where the wind blows FROM (degrees); launch wind in mph, wind aloft in knots. Field meanings as in scripts/build_forecast.py. Height points: the highest ground within 3 km of points 10 km N/E/S/W of launch (Mt. Tom, Cannon), and the dune crest 2 and 4 km north and south of launch (Wellfleet), from the terrain model. Plus the two highest summits within 12 km reached on good days: Mt. Holyoke and the Holyoke Range (Mt. Tom), Mt. Lafayette and Kinsman Ridge (Cannon); heights from the terrain model.",
+  "_note": "Site facts from the clubs' and sites' own pages (NEPHC, Mt. Brace Outdoor Club, VHPA) and site listings. Directions are where the wind blows FROM (degrees); launch wind in mph, wind aloft in knots; heights in ft MSL. lz_ft is only the valley ground thermals start from (not shown). Height points: the launch plus the places pilots climb near the site (from 98 IGC flights, 2017-2026), moved to the highest ground within 800 m, and named summits that see climbs; Wellfleet: the dune crest 2 and 4 km north and south. ok_ft / xc_top_ft / xc_top_ft+xc_span_ft (site fly / XC / great XC) tuned by replaying the radar on archived HRRR runs for those flight days. Field meanings as in scripts/build_forecast.py.",
   "sites": [
     {
       "id": "mttom",
@@ -104,28 +104,10 @@
           "lon": -72.647993
         },
         {
-          "name": "N high ground",
-          "lat": 42.31314,
-          "lon": -72.67373,
-          "elev_ft": 316
-        },
-        {
-          "name": "E high ground",
-          "lat": 42.24705,
-          "lon": -72.49257,
-          "elev_ft": 382
-        },
-        {
-          "name": "S high ground",
-          "lat": 42.16896,
-          "lon": -72.67366,
-          "elev_ft": 487
-        },
-        {
-          "name": "W high ground",
-          "lat": 42.25984,
-          "lon": -72.74837,
-          "elev_ft": 1161
+          "name": "1 km NNE",
+          "lat": 42.2546,
+          "lon": -72.64335,
+          "elev_ft": 1073
         },
         {
           "name": "Mt Holyoke",
@@ -138,6 +120,18 @@
           "lat": 42.30366,
           "lon": -72.53139,
           "elev_ft": 1011
+        },
+        {
+          "name": "4 km NNE",
+          "lat": 42.27761,
+          "lon": -72.62526,
+          "elev_ft": 826
+        },
+        {
+          "name": "4 km WNW",
+          "lat": 42.26226,
+          "lon": -72.69418,
+          "elev_ft": 206
         }
       ],
       "map": {
@@ -263,8 +257,8 @@
       "tier": "main",
       "kind": "thermal",
       "style": "thermal",
-      "lat": 44.1565,
-      "lon": -71.699,
+      "lat": 44.15845,
+      "lon": -71.69945,
       "launch_ft": 4080,
       "lz_ft": 2000,
       "dir": [
@@ -302,16 +296,21 @@
         11,
         16
       ],
-      "xc_top_ft": 6000,
-      "xc_span_ft": 1500,
-      "routes": [],
-      "note": "Launch on the Profile ski run at the 4,080 ft summit (the position here is an estimate); wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Valley winds can build during the day.",
+      "xc_top_ft": 5400,
+      "xc_span_ft": 800,
+      "routes": [
+        {
+          "to": 165,
+          "text": "south-south-east down the Pemigewasset valley"
+        }
+      ],
+      "note": "Launch on the Profile ski run at the 4,080 ft summit; wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Valley winds can build during the day.",
       "experimental": true,
       "launches": [
         {
-          "name": "Profile run (summit, estimate)",
-          "lat": 44.1565,
-          "lon": -71.699,
+          "name": "Cannon launch",
+          "lat": 44.15845,
+          "lon": -71.69945,
           "dir": [
             330,
             20
@@ -325,38 +324,8 @@
       "height_points": [
         {
           "name": "Cannon launch",
-          "lat": 44.1565,
-          "lon": -71.699
-        },
-        {
-          "name": "N high ground",
-          "lat": 44.25956,
-          "lon": -71.66972,
-          "elev_ft": 2341
-        },
-        {
-          "name": "E high ground",
-          "lat": 44.17747,
-          "lon": -71.55535,
-          "elev_ft": 4529
-        },
-        {
-          "name": "S high ground",
-          "lat": 44.07538,
-          "lon": -71.73105,
-          "elev_ft": 2764
-        },
-        {
-          "name": "W high ground",
-          "lat": 44.16547,
-          "lon": -71.81206,
-          "elev_ft": 2539
-        },
-        {
-          "name": "Mt Lafayette",
-          "lat": 44.16066,
-          "lon": -71.64451,
-          "elev_ft": 5251
+          "lat": 44.15845,
+          "lon": -71.69945
         },
         {
           "name": "Kinsman Ridge",
@@ -365,7 +334,10 @@
           "elev_ft": 4338
         }
       ],
-      "ok_ft": 5000
+      "ok_ft": 5000,
+      "map": {
+        "area_span": 0.2
+      }
     },
     {
       "tier": "main",
@@ -450,28 +422,16 @@
           "lon": -73.492718
         },
         {
-          "name": "N high ground",
-          "lat": 42.133,
-          "lon": -73.45732,
-          "elev_ft": 2033
+          "name": "Taconic ridge",
+          "lat": 42.06177,
+          "lon": -73.47532,
+          "elev_ft": 2382
         },
         {
-          "name": "E high ground",
-          "lat": 42.03325,
-          "lon": -73.36312,
-          "elev_ft": 1359
-        },
-        {
-          "name": "S high ground",
-          "lat": 41.9793,
-          "lon": -73.48372,
-          "elev_ft": 1572
-        },
-        {
-          "name": "W high ground",
-          "lat": 42.0386,
-          "lon": -73.58632,
-          "elev_ft": 986
+          "name": "2 km N",
+          "lat": 42.06161,
+          "lon": -73.49695,
+          "elev_ft": 2153
         },
         {
           "name": "Mt. Everett",
@@ -480,12 +440,15 @@
           "elev_ft": 2603
         },
         {
-          "name": "Taconic ridge",
-          "lat": 42.06177,
-          "lon": -73.47532,
-          "elev_ft": 2382
+          "name": "5 km N",
+          "lat": 42.0912,
+          "lon": -73.50332,
+          "elev_ft": 2143
         }
-      ]
+      ],
+      "map": {
+        "area_span": 0.2
+      }
     },
     {
       "tier": "main",
@@ -570,42 +533,33 @@
           "lon": -74.4032
         },
         {
-          "name": "N high ground",
-          "lat": 41.75053,
-          "lon": -74.4248,
-          "elev_ft": 1279
-        },
-        {
-          "name": "E high ground",
-          "lat": 41.69948,
-          "lon": -74.2844,
-          "elev_ft": 2033
-        },
-        {
-          "name": "S high ground",
-          "lat": 41.59771,
-          "lon": -74.4332,
-          "elev_ft": 1353
-        },
-        {
-          "name": "W high ground",
-          "lat": 41.64929,
-          "lon": -74.5406,
-          "elev_ft": 1571
-        },
-        {
           "name": "Sam's Point",
           "lat": 41.67663,
           "lon": -74.3564,
           "elev_ft": 2288
         },
         {
+          "name": "2 km ENE",
+          "lat": 41.68009,
+          "lon": -74.38786,
+          "elev_ft": 1738
+        },
+        {
           "name": "Shawangunk ridge",
           "lat": 41.70441,
           "lon": -74.3444,
           "elev_ft": 2250
+        },
+        {
+          "name": "3 km E",
+          "lat": 41.66891,
+          "lon": -74.37234,
+          "elev_ft": 2129
         }
-      ]
+      ],
+      "map": {
+        "area_span": 0.2
+      }
     },
     {
       "tier": "main",
@@ -670,7 +624,7 @@
       ],
       "ok_ft": 4500,
       "xc_top_ft": 4900,
-      "xc_span_ft": 400,
+      "xc_span_ft": 600,
       "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). Wind speeds and the ideal range are estimates.",
       "launches": [
         {
@@ -694,28 +648,10 @@
           "lon": -73.1674
         },
         {
-          "name": "N high ground",
-          "lat": 42.74461,
-          "lon": -73.1566,
-          "elev_ft": 2338
-        },
-        {
-          "name": "E high ground",
-          "lat": 42.63832,
-          "lon": -73.0678,
-          "elev_ft": 2409
-        },
-        {
-          "name": "S high ground",
-          "lat": 42.52921,
-          "lon": -73.1566,
-          "elev_ft": 2209
-        },
-        {
-          "name": "W high ground",
-          "lat": 42.65598,
-          "lon": -73.2994,
-          "elev_ft": 2681
+          "name": "Mt. Fitch",
+          "lat": 42.65642,
+          "lon": -73.1608,
+          "elev_ft": 3102
         },
         {
           "name": "Saddle Ball Mountain",
@@ -724,12 +660,21 @@
           "elev_ft": 3246
         },
         {
-          "name": "Mt. Fitch",
-          "lat": 42.65642,
-          "lon": -73.1608,
-          "elev_ft": 3102
+          "name": "4 km SE",
+          "lat": 42.61138,
+          "lon": -73.13554,
+          "elev_ft": 1276
+        },
+        {
+          "name": "2 km SSE",
+          "lat": 42.61576,
+          "lon": -73.15914,
+          "elev_ft": 1780
         }
-      ]
+      ],
+      "map": {
+        "area_span": 0.2
+      }
     },
     {
       "id": "ascutney",
@@ -778,9 +723,18 @@
         17
       ],
       "ok_ft": 3500,
-      "xc_top_ft": 4500,
-      "xc_span_ft": 800,
-      "routes": [],
+      "xc_top_ft": 4000,
+      "xc_span_ft": 1200,
+      "routes": [
+        {
+          "to": 115,
+          "text": "east-south-east into New Hampshire"
+        },
+        {
+          "to": 175,
+          "text": "south down the Connecticut River valley"
+        }
+      ],
       "experimental": true,
       "note": "VHPA site, a lone 3,144 ft mountain above the Connecticut River valley (VT). NW paraglider launch at 2,140 ft (wind 280-350\u00b0, PG 2-12 mph, 7 ideal) and a south launch at 2,675 ft (ideal 170-195\u00b0, PG 5-12 mph, 8 ideal). Stronger days (over 10 mph) are not good days here; spring (April-May) can be strongly unstable.",
       "launches": [
@@ -854,42 +808,14 @@
           "elev_ft": 3144
         },
         {
-          "name": "N high ground",
-          "lat": 43.52058,
-          "lon": -72.47505,
-          "elev_ft": 1475
-        },
-        {
-          "name": "E high ground",
-          "lat": 43.45441,
-          "lon": -72.29565,
-          "elev_ft": 1424
-        },
-        {
-          "name": "S high ground",
-          "lat": 43.34498,
-          "lon": -72.45465,
-          "elev_ft": 1544
-        },
-        {
-          "name": "W high ground",
-          "lat": 43.45484,
-          "lon": -72.61185,
-          "elev_ft": 1947
-        },
-        {
-          "name": "summit",
-          "lat": 43.48663,
-          "lon": -72.57465,
-          "elev_ft": 2113
+          "name": "5 km SE",
+          "lat": 43.42028,
+          "lon": -72.41448,
+          "elev_ft": 618
         }
       ],
       "map": {
-        "near": {
-          "lat": 43.4449,
-          "lon": -72.4527,
-          "span": 0.05
-        }
+        "area_span": 0.2
       }
     }
   ]

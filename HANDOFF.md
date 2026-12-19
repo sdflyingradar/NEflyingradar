@@ -28,7 +28,7 @@ Facts from the NEPHC site pages (Mt. Tom and Cannon updated 12/10/2026, Wellflee
 |---|---|---|---|---|---|
 | Mount Tom (`mttom`) | thermal + soaring | 42.242079, -72.647993; 1,150 ft; LZ 42.249534, -72.654258, 200 ft. Launch 1 WNW 270–330° (ideal 290–310), Launch 2 WSW 270–280 | 270–330° | 6–15 mph, +5 gust | year-round |
 | Wellfleet / White Crest (`wellfleet`) | coastal ridge (Torrey-style card with wind table) | 41.934225, -69.979792; ~70 ft; beach LZ | 50–110° (ideal 70–90) | 8–15 mph, +3 gust | none |
-| Cannon Mountain (`cannon`) | thermal + soaring | summit 44.1565, -71.699 (**estimate**, Profile run); main LZ 44.171286, -71.691545, ~2,000 ft | 330–020° (ideal 340–010) | 0–15 mph, +5 gust | none |
+| Cannon Mountain (`cannon`) | thermal + soaring | 44.15845, -71.69945, ~4,000 ft (from tracks) | 330–020° (ideal 340–010) | 0–15 mph, +5 gust | none |
 
 | Brace Mountain (`brace`) | thermal | 42.04439, -73.492718; 2,300 ft; faces W | 230–310° (ideal 250–290) | 0–15 mph | none |
 | Ellenville (`ellenville`) | thermal | 41.6726, -74.4032; ~1,360 ft; faces W | 250–020° (from the site listing's dial; speeds/ideal estimated) | 0–15 mph (estimate) | year-round |
@@ -39,13 +39,16 @@ Facts from the NEPHC site pages (Mt. Tom and Cannon updated 12/10/2026, Wellflee
 
 **Not a site guide:** no LZs, parking, logistics or hazard lists on the pages (Jerome, 12/18/2026). `lz_ft` stays in `sites.json` only as the valley ground thermals start from.
 
-**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace (19 flights, 2017–2026): XC 4,200, a 5 from 4,800; XC goes NE (15–66°) or SE (120–130°). Ellenville (15 flights, 2009–2026): XC 4,000, a 5 from 5,000; XC goes NE (49–72°) or E (95–109°). Both: HRRR top ~800–1,000 ft under pilots' climb tops, as at Mt. Tom. Greylock (18 flights, 2017–2026): XC 4,900, a 5 from 5,300; XC goes N (345–11°), SW (203–224°) or SE (128–142°). Ascutney heights are first guesses (VHPA site guide 12/14/2026), to tune with IGCs.
+**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace (19 flights, 2017–2026): XC 4,200, a 5 from 4,800; XC goes NE (15–66°) or SE (120–130°). Ellenville (15 flights, 2009–2026): XC 4,000, a 5 from 5,000; XC goes NE (49–72°) or E (95–109°). Both: HRRR top ~800–1,000 ft under pilots' climb tops, as at Mt. Tom. Greylock (18 flights, 2017–2026): XC 4,900, a 5 from 5,300; XC goes N (345–11°), SW (203–224°) or SE (128–142°). Ascutney (20 flights): XC 4,000, a 5 from 5,200; XC ESE-SE or S. Cannon (6 flights, thin): XC 5,400, a 5 from 6,200; XC SSE. Greylock's 5 now from 5,500.
 
-**Maps:** `scripts/maps/make_maps.py <ids>` draws the area and close-up terrain maps; `--points <ids>` suggests height points by the rule below.
+**Maps:** `scripts/maps/make_maps.py <ids>` draws each site's area map (no close-ups since 12/18/2026; `map.area_span` 0.2° for the new sites, Mt. Tom 0.34°). The how page shows one site at a time with chips, no SkyGram area (only its probe points: the SkyGram's weather comes from them; the area only weights ground height).
 
-**Height points**
-- Mt. Tom, Cannon, Brace, Ellenville, Greylock: the highest ground within 3 km of points 10 km N/E/S/W of launch, plus the two highest summits within 12 km: Mt. Holyoke 936 ft and Holyoke Range 1,011 ft (Mt. Tom); Mt. Lafayette 5,251 ft and Kinsman Ridge 4,338 ft (Cannon).
-- Wellfleet: the dune crest 2 and 4 km north and south.
+**Height points (12/18/2026):** the launch plus where pilots climb near the site, from 98 IGC flights: 2 km cells with 3+ climbs within 6 km of launch, moved to the highest ground within 800 m, plus named summits with 4+ climbs (Mt. Holyoke, Holyoke Range, Taconic ridge, Mt. Everett, Sam's Point, Shawangunk ridge, Mt. Fitch, Saddle Ball, Kinsman Ridge, Ascutney summit). The old 10 km N/E/S/W points saw almost no climbs. Thresholds re-checked against replays with these points.
+
+**Balloon assignment:** Albany for Greylock, Brace, Mt. Tom, Ellenville, Ascutney; Gray for Cannon; Upton for Wellfleet (coastal air, though Gray is closer). Each chart draws only its sites' launch heights.
+
+**Cannon launch** from 6 tracks: 44.15845, -71.69945 (~4,000 ft), no longer an estimate.
+
 
 **Still estimates, to tune with local pilots or against XCSkies and SkySight:** ok / XC / great-XC heights, wind-aloft limits, over-the-back sectors, flying hours, Mt. Tom glass-off ("wonder wind" in the club guide), Cannon's launch point.
 

@@ -4,8 +4,8 @@
   python scripts/maps/make_maps.py brace ellenville greylock        # maps for these sites
   python scripts/maps/make_maps.py --points brace                   # print suggested height points
 
-Terrain: AWS Terrain Tiles (Mapzen terrarium; USGS and other sources). Each site gets an area map (about
-28 km across, centred on launch) and a close-up (about 2.6 km), 1100 x 1100 px, Web Mercator, written to
+Terrain: AWS Terrain Tiles (Mapzen terrarium; USGS and other sources). Each site gets an area map (17-28 km
+across, centred on launch), 1100 x 1100 px, Web Mercator, written to
 assets/maps/<id>.jpg and <id>_near.jpg with their bounds in assets/maps/maps.json.
 Height points (the rule used for Mt. Tom and Cannon): the highest ground within 3 km of a point 10 km north, east,
 south and west of launch, plus the two highest summits within 12 km (at least 2 km from launch and each other).
@@ -111,7 +111,8 @@ def contour_steps(span_ft):
 def make(site):
     out = json.loads((ROOT / "assets/maps/maps.json").read_text())
     near = (site.get("map") or {}).get("near") or {}      # a close-up centred elsewhere (Ascutney: between its two launches)
-    for suffix, span in (("", AREA_SPAN), ("_near", near.get("span", NEAR_SPAN))):
+    area = (site.get("map") or {}).get("area_span", AREA_SPAN)    # tighter where the height points sit close to launch
+    for suffix, span in (("", area),):                     # area map only (close-ups dropped 12/2026)
         c_lat, c_lon = (near.get("lat", site["lat"]), near.get("lon", site["lon"])) if suffix else (site["lat"], site["lon"])
         lon0, lon1, lat0, lat1 = frame(c_lat, c_lon, span)
         e = dem(lon0, lon1, lat0, lat1)
