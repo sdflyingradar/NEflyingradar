@@ -5,7 +5,7 @@
 (function () {
   const RUNS = {
     // one update builds the radar and the SkyGram from the same model run
-    forecast: { label: "Radar", col: "#26303a", log: "forecast", utc: ["10:50", "12:30", "14:00", "16:30", "19:00", "22:00"] },   // GitHub timer (UTC), can run late
+    forecast: { label: "Radar", col: "#26303a", log: "forecast", local: ["02:00", "05:50", "07:30", "09:00", "11:30", "14:00", "17:00", "20:00", "23:00"] },   // Eastern time; GitHub can start late
     balloon: { label: "Balloon", col: "#2f6f9a", log: "balloon", utc: ["13:20", "13:59"] },
   };
   const TZ = "America/New_York";

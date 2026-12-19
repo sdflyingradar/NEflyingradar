@@ -296,3 +296,13 @@ html body details.day[data-date]:not(#story) > summary.hd .when .dword { justify
   html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum { gap: 4px !important; }
   html body details.day[data-date]:not(#story):not([open]) > summary.hd .sum .sgrp.sgrp { font-size: .44rem !important; letter-spacing: .07em !important; }
 }
+
+/* NE: three sites, so the closed day card on a phone is slimmer: the date sits next to the day name and the
+   verdict and models line take less height */
+@media (max-width: 640px) {
+  html body details.day:not(#story):not([open]) > summary.hd { padding-top: 9px !important; padding-bottom: 9px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dn { font-size: 1.35rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when small:not(.rel) { margin-top: 1px !important; font-size: .72rem !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .when .dword { font-size: .8rem !important; padding-top: 1px !important; padding-bottom: 1px !important; }
+  html body details.day:not(#story):not([open]) > summary.hd .sum .sc.sc.sc { min-height: 22px !important; }
+}

@@ -1,15 +1,29 @@
 name: Update forecast
 
 on:
-  # GitHub's own timer (UTC; it can run late). Eastern time in winter (UTC-5): full runs ~5:50 am and 5 pm,
-  # light runs (HRRR / RRFS only, global models reused) 7:30, 9, 11:30 am and 2 pm. Shift an hour in summer if wanted.
+  # GitHub's timer runs in UTC and does not know daylight saving, so every Eastern slot is listed twice
+  # (UTC-5 winter, UTC-4 summer); the "Which run?" step turns the cron's UTC time into Eastern time with today's
+  # offset and runs only if that is a slot, so the other half of each pair skips (it can start late: that changes nothing).
+  # Eastern slots: full 5:50 am and 5 pm; light (HRRR / RRFS, global models reused) 7:30, 9, 11:30 am, 2, 8, 11 pm and 2 am.
   schedule:
-    - cron: "50 10 * * *"    # 5:50 am ET full
-    - cron: "0 22 * * *"     # 5 pm ET full
-    - cron: "30 12 * * *"    # 7:30 am ET light
-    - cron: "0 14 * * *"     # 9 am ET light
-    - cron: "30 16 * * *"    # 11:30 am ET light
-    - cron: "0 19 * * *"     # 2 pm ET light
+    - cron: "50 10 * * *"   # 5:50 am full Eastern, winter (UTC-5)
+    - cron: "50 9 * * *"   # 5:50 am full Eastern, summer (UTC-4)
+    - cron: "0 22 * * *"   # 5 pm full Eastern, winter (UTC-5)
+    - cron: "0 21 * * *"   # 5 pm full Eastern, summer (UTC-4)
+    - cron: "30 12 * * *"   # 7:30 am Eastern, winter (UTC-5)
+    - cron: "30 11 * * *"   # 7:30 am Eastern, summer (UTC-4)
+    - cron: "0 14 * * *"   # 9 am Eastern, winter (UTC-5)
+    - cron: "0 13 * * *"   # 9 am Eastern, summer (UTC-4)
+    - cron: "30 16 * * *"   # 11:30 am Eastern, winter (UTC-5)
+    - cron: "30 15 * * *"   # 11:30 am Eastern, summer (UTC-4)
+    - cron: "0 19 * * *"   # 2 pm Eastern, winter (UTC-5)
+    - cron: "0 18 * * *"   # 2 pm Eastern, summer (UTC-4)
+    - cron: "0 1 * * *"   # 8 pm Eastern, winter (UTC-5)
+    - cron: "0 0 * * *"   # 8 pm Eastern, summer (UTC-4)
+    - cron: "0 4 * * *"   # 11 pm Eastern, winter (UTC-5)
+    - cron: "0 3 * * *"   # 11 pm Eastern, summer (UTC-4)
+    - cron: "0 7 * * *"   # 2 am Eastern, winter (UTC-5)
+    - cron: "0 6 * * *"   # 2 am Eastern, summer (UTC-4)
   workflow_dispatch:
     inputs:
       light:
@@ -45,14 +59,25 @@ jobs:
           path: cache
           key: om-${{ github.run_id }}
           restore-keys: om-
-      - name: Light run?
+      - name: Which run?
         id: mode
         run: |
-          light=0
-          case "${{ github.event.schedule }}" in "50 10 * * *"|"0 22 * * *"|"") ;; *) light=1 ;; esac
+          # a scheduled start: the cron's own UTC time plus today's Eastern offset gives the slot it stands for
+          go=1; light=0
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            set -- ${{ github.event.schedule }}; cm=$1; ch=$2
+            off=$(TZ=America/New_York date +%z); oh=$((10#${off:1:2})); [ "${off:0:1}" = "-" ] && oh=$((-oh))
+            printf -v slot "%02d:%02d" $(( (ch + oh + 24) % 24 )) $((10#$cm))
+            case "$slot" in
+              05:50|17:00) echo "Eastern slot $slot: full run" ;;
+              07:30|09:00|11:30|14:00|20:00|23:00|02:00) light=1; echo "Eastern slot $slot: light run" ;;
+              *) go=0; echo "cron $cm $ch UTC is Eastern $slot today: the other half of a daylight-saving pair, skipping" ;;
+            esac
+          fi
           [ "${{ inputs.light }}" = "true" ] && light=1
-          echo "light=$light" >> "$GITHUB_OUTPUT"
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "light=$light" >> "$GITHUB_OUTPUT"
       - name: Build forecast
+        if: steps.mode.outputs.go == '1'
         run: |
           if [ "${{ steps.mode.outputs.light }}" = "1" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
           if [ "${{ inputs.rescore }}" = "true" ]; then export RESCORE=1; fi   # no Open-Meteo calls at all
@@ -60,13 +85,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: Claude summary of the NWS discussion
       - name: Sample SkyGram terrain (only when the areas or points change)
-        if: inputs.rescore != true
+        if: steps.mode.outputs.go == '1' && inputs.rescore != true
         continue-on-error: true
         run: |
           pip install -q pillow
           python -u scripts/region/terrain.py
       - name: Build the SkyGram
-        if: inputs.rescore != true
+        if: steps.mode.outputs.go == '1' && inputs.rescore != true
         continue-on-error: true    # a SkyGram failure never costs the radar its update
         env:
           SHARED_CACHE: cache
@@ -74,12 +99,13 @@ jobs:
           if [ "${{ steps.mode.outputs.light }}" = "1" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
           python -u scripts/region/build_region.py
       - name: Keep model runs for next time
-        if: always()
+        if: always() && steps.mode.outputs.go == '1'
         uses: actions/cache/save@v4
         with:
           path: cache
           key: om-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit data
+        if: steps.mode.outputs.go == '1'
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"

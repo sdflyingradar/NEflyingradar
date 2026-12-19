@@ -36,7 +36,7 @@ gust thresholds used for scoring, Cannon's launch point (the terrain-model summi
 3. Settings → Actions → General: allow read and write for workflow permissions.
 4. Optional secret `ANTHROPIC_API_KEY` for the summarized NWS discussion.
 5. Actions → Update forecast → Run workflow once. After that it runs on GitHub's timer
-   (`.github/workflows/forecast.yml`: full runs ~5:50 am and 5 pm Eastern, light runs 7:30, 9, 11:30 am and 2 pm; times are UTC in the file).
+   (`.github/workflows/forecast.yml`: full runs ~5:50 am and 5 pm Eastern, light runs 7:30, 9, 11:30 am, 2, 8, 11 pm and 2 am; Eastern time all year, daylight saving included).
 
 ## Local checks
 

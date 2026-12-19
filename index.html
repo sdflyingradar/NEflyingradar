@@ -979,9 +979,12 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 #pview .pvbar { padding: 10px 0 8px; }
 #pview .pvbar .howbtn { position: static; cursor: pointer; font: inherit; }
 #pview iframe { width: 400px; flex: 1; border: 0; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 6px 30px rgba(20,30,40,.18); }
+/* three sites: the closed day card lists them without the Inland / Coast headings, so it stays slim */
+html body details.day:not(#story) > summary.hd .sum .sgrp { display: none !important; }
+html body details.day:not(#story) > summary.hd .sum { justify-content: center; }
 </style>
-<link rel="stylesheet" href="scripts/ui/grid.css?v=202612181848">
-<link rel="stylesheet" href="scripts/ui/first.css?v=202612181848">
+<link rel="stylesheet" href="scripts/ui/grid.css?v=202612182101">
+<link rel="stylesheet" href="scripts/ui/first.css?v=202612182101">
 <script src="scripts/region/panel.js?v=202612181833"></script>
 <script src="scripts/region/panel2.js?v=202612181833"></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
@@ -1003,7 +1006,12 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 <path d="M-44 6 Q-40 -18 0 -22 Q40 -18 44 6 Q40 -4 0 -8 Q-40 -4 -44 6 Z" fill="#3d8cc4" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/>
 <g stroke="#2b1d14" stroke-width="1.6" opacity=".55"><path d="M-22 -16 L-22 -6"/><path d="M0 -21 L0 -8"/><path d="M22 -16 L22 -6"/></g>
 <g stroke="#2b1d14" stroke-width="1.6" fill="none" opacity=".8"><path d="M-40 4 L-3 34"/><path d="M-18 -6 L-2 34"/><path d="M18 -6 L2 34"/><path d="M40 4 L3 34"/></g>
-<circle cx="0" cy="38" r="6" fill="#2b1d14"/><path d="M-5 42 L5 42 L3 48 L-3 48 Z" fill="#2b1d14"/></g></svg><span class="wm"><span class="wm1">NE Flying</span><span class="wm2">Radar<svg class="chev3" viewBox="0 0 228 100" aria-hidden="true"><path d="M0 0 H42 L68 50 L42 100 H0 L26 50 Z" fill="#2f6f9a"/><path d="M80 0 H122 L148 50 L122 100 H80 L106 50 Z" fill="#3f5a6e"/><path d="M160 0 H202 L228 50 L202 100 H160 L186 50 Z" fill="#8fa9bb"/></svg></span></span></h1>
+<circle cx="0" cy="38" r="6" fill="#2b1d14"/><path d="M-5 42 L5 42 L3 48 L-3 48 Z" fill="#2b1d14"/></g><defs><linearGradient id="neg-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa3e8"/><stop offset=".55" stop-color="#2f6f9a"/><stop offset="1" stop-color="#1d4f80"/></linearGradient></defs><g  transform="translate(74 126) rotate(-9) skewX(-12) scale(.84)">
+<g transform="translate(7 8)" fill="#14324a"><path d="M0 100 V0 H24 L48 52 V0 H72 V100 H48 L24 48 V100 Z"/><path d="M82 0 H146 V23 H107 V39 H139 V61 H107 V77 H146 V100 H82 Z"/></g>
+<g fill="url(#neg-h)" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"><path d="M0 100 V0 H24 L48 52 V0 H72 V100 H48 L24 48 V100 Z"/><path d="M82 0 H146 V23 H107 V39 H139 V61 H107 V77 H146 V100 H82 Z"/></g>
+<g fill="#fff" fill-opacity=".55"><path d="M5 8 h12 v30 h-12z"/><path d="M88 6 h52 v8 h-52z"/></g>
+<g fill="#1d5f99"><circle cx="20" cy="112" r="4"/><path d="M18 100 h5 l-1 9 h-3z"/><circle cx="128" cy="114" r="3.4"/><path d="M126 100 h4.4 l-1 10 h-2.6z"/></g>
+</g></svg><span class="wm"><span class="wm1">NE Flying</span><span class="wm2">Radar<svg class="chev3" viewBox="0 0 228 100" aria-hidden="true"><path d="M0 0 H42 L68 50 L42 100 H0 L26 50 Z" fill="#2f6f9a"/><path d="M80 0 H122 L148 50 L122 100 H80 L106 50 Z" fill="#3f5a6e"/><path d="M160 0 H202 L228 50 L202 100 H160 L186 50 Z" fill="#8fa9bb"/></svg></span></span></h1>
     <p class="fresh-top" id="freshTop"></p>
     <a class="howbtn" href="how.html">What this is<span class="hl2">&nbsp;&amp; how it works</span> <span aria-hidden="true">→</span></a>
     <button type="button" class="howbtn viewbtn" id="phoneView" hidden title="See the radar as it looks on a phone (stays on this computer)">📱 Phone view</button>
@@ -1427,7 +1435,7 @@ function daySummary(d, big, other) {
   return grp("Inland", top) + grp("Coast", coast);
 }
 let openDays = new Set();
-try { openDays = new Set(JSON.parse(sessionStorage.getItem("radar-open") || "[]")); } catch (e) {}
+try { openDays = new Set(JSON.parse(sessionStorage.getItem("ne-radar-open") || "[]")); } catch (e) {}
 /* phones: only one day open at a time (opening a day closes the others) */
 const ONE_DAY = () => window.matchMedia("(max-width: 700px)").matches;
 if (ONE_DAY() && openDays.size > 1) openDays = new Set([[...openDays][openDays.size - 1]]);
@@ -1443,7 +1451,7 @@ document.addEventListener("toggle", (e) => {
     if (above) requestAnimationFrame(() => el.scrollIntoView({ block: "start", behavior: "smooth" }));
   }
   if (el.open) openDays.add(el.dataset.date); else openDays.delete(el.dataset.date);
-  try { sessionStorage.setItem("radar-open", JSON.stringify([...openDays])); } catch (err) {}
+  try { sessionStorage.setItem("ne-radar-open", JSON.stringify([...openDays])); } catch (err) {}
 }, true);
 /* second level: what made the site's number, in one line, plus the weather pills that hold for this site */
 const WHY_TXT = { offshore: "offshore flow aloft", otb: "over the back", toocross: "too cross", cross: "cross wind", windy: "blown out", strong: "strong on launch", gusty: "gusty",
@@ -1662,12 +1670,12 @@ const SITE_REGION = { mttom: "valley", wellfleet: "cape", cannon: "whites" };
 let REGIONS_D = null;
 if (THERM) fetch(`data/region/regions.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { REGIONS_D = j; }).catch(() => {});
 /* which thermal chart this device shows: classic or detailed (a per-device choice, under the chart) */
-const chartStyle = () => { try { return localStorage.getItem("chartStyle") === "classic" ? "classic" : "detailed"; } catch (e) { return "detailed"; } };   // detailed by default
+const chartStyle = () => { try { return localStorage.getItem("ne-chartStyle") === "classic" ? "classic" : "detailed"; } catch (e) { return "detailed"; } };   // detailed by default
 /* the SkyGram is the standard chart; the small switch under each chart turns this device to the classic climb grid
    (and back) */
 (() => {
   const set = (on) => {
-    try { localStorage.setItem("chartStyle", on ? "detailed" : "classic"); } catch (err) {}
+    try { localStorage.setItem("ne-chartStyle", on ? "detailed" : "classic"); } catch (err) {}
     const open = document.querySelector('.srow[aria-expanded="true"]');
     if (open) { open.click(); open.click(); }
   };
@@ -1860,33 +1868,11 @@ $("#sheet").addEventListener("touchend", (e) => { if (y0 != null && e.changedTou
 let ADMIN = false;
 try {
   const q = new URLSearchParams(location.search).get("admin");
-  if (q != null) localStorage.setItem("radarAdmin", q === "0" ? "0" : "1");
-  ADMIN = localStorage.getItem("radarAdmin") === "1";
+  if (q != null) localStorage.setItem("neRadarAdmin", q === "0" ? "0" : "1");   // own key: the SD radar shares this address
+  ADMIN = localStorage.getItem("neRadarAdmin") === "1";
 } catch (e) { /* no storage: no button */ }
 if (ADMIN) { $("#archBtn").hidden = false; const sl = $("#scoreLink"); if (sl) sl.hidden = false; }   // the archive and the scoring sheet are for the owner only
-if (ADMIN && location.hostname.endsWith(".github.io")) {
-  const user = location.hostname.split(".")[0], repo = location.pathname.split("/").filter(Boolean)[0];
-  if (user && repo) { const a = $("#runNow"); a.href = `https://github.com/${user}/${repo}/actions/workflows/run.yml`; a.hidden = false;
-    const st = $("#statsLink"); if (st) st.hidden = false; }
-}
-/* admin: is the watchdog awake? (it starts any late or skipped update; an outside timer starts it a minute after each
-   update's time) green = checked in the last 40 min (blinking: checking now), orange = 40-70 min, red = longer or it
-   failed. Tap: the last check in words (the runs themselves are one tap away under "Run an update") */
-if (ADMIN) {
-  const w = $("#wdog"), api = "https://api.github.com/repos/sdflyingradar/radar/actions/workflows/watchdog.yml/runs?per_page=1";
-  w.hidden = false;
-  w.addEventListener("click", () => { const sp = w.querySelector("span"); sp.textContent = sp.textContent ? "" : " " + w.title.replace(/^Watchdog /, ""); });
-  const hm = (t) => t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const check = () => fetch(api, { cache: "no-store" }).then((r) => r.json()).then((d) => {
-    const r = (d.workflow_runs || [])[0];
-    if (!r) { w.dataset.s = "off"; w.title = "Watchdog: no runs yet"; return; }
-    const t = new Date(r.created_at), age = (Date.now() - t) / 60000, by = r.event === "schedule" ? "GitHub's clock" : "outside timer";
-    const s = r.status !== "completed" ? "run" : r.conclusion !== "success" ? "off" : age <= 40 ? "ok" : age <= 70 ? "late" : "off";
-    w.dataset.s = s;
-    w.title = `Watchdog ${s === "run" ? "checking now" : s === "ok" ? "awake" : s === "late" ? "late" : r.conclusion !== "success" ? "failed" : "asleep"} · last ${hm(t)} (${by})`;
-  }).catch(() => { w.dataset.s = ""; w.title = "Watchdog: GitHub not reachable"; });
-  check(); setInterval(check, 5 * 60000);
-}
+
 let lastGen = null;
 function load() {
   const btn = $("#reload");
@@ -1905,14 +1891,14 @@ else load();
 $("#reload").addEventListener("click", load);
 /* computer: the trips sit behind a small "Trips" button in each day (the day is rated on the San Diego sites);
    open or closed is remembered for every day */
-try { if (localStorage.getItem("tripsOpen") === "1") document.documentElement.dataset.trips = "1"; } catch (e) {}
+try { if (localStorage.getItem("ne-tripsOpen") === "1") document.documentElement.dataset.trips = "1"; } catch (e) {}
 document.addEventListener("click", (e) => {
   const b = e.target.closest(".tripbtn"); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   const on = document.documentElement.dataset.trips !== "1";
   if (on) document.documentElement.dataset.trips = "1"; else delete document.documentElement.dataset.trips;
   document.querySelectorAll(".tripbtn").forEach((x) => x.setAttribute("aria-expanded", on ? "true" : "false"));
-  try { localStorage.setItem("tripsOpen", on ? "1" : "0"); } catch (er) {}
+  try { localStorage.setItem("ne-tripsOpen", on ? "1" : "0"); } catch (er) {}
 });
 
 })();
@@ -1953,9 +1939,9 @@ document.addEventListener("click", (e) => {
 })();
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
-<script src="scripts/ui/grid.js?v=202612181848"></script>
-<script src="scripts/ui/sched.js?v=202612181848"></script>
-<script src="scripts/ui/first.js?v=202612181848"></script>
+<script src="scripts/ui/grid.js?v=202612182101"></script>
+<script src="scripts/ui/sched.js?v=202612182101"></script>
+<script src="scripts/ui/first.js?v=202612182101"></script>
 <script>
 /* computer: "Phone view" shows the radar as on a phone (the same page in a phone-wide frame, so the phone layout is
    exact); the choice stays on this computer. Inside that frame (and on a phone) there is no switch */
@@ -1965,7 +1951,7 @@ document.addEventListener("click", (e) => {
   const wide = () => window.matchMedia("(min-width: 900px)").matches;
   let pv = null;
   const show = (on) => {
-    try { localStorage.setItem("viewMode", on ? "phone" : "computer"); } catch (e) {}
+    try { localStorage.setItem("ne-viewMode", on ? "phone" : "computer"); } catch (e) {}
     if (on && !pv) {
       pv = document.createElement("div"); pv.id = "pview";
       pv.innerHTML = '<div class="pvbar"><button type="button" class="howbtn">🖥 Computer view</button></div>' +
@@ -1979,7 +1965,7 @@ document.addEventListener("click", (e) => {
   btn.addEventListener("click", () => show(true));
   const sync = () => { btn.hidden = !wide(); if (!wide() && pv) show(false); };
   window.addEventListener("resize", sync); sync();
-  let saved = null; try { saved = localStorage.getItem("viewMode"); } catch (e) {}
+  let saved = null; try { saved = localStorage.getItem("ne-viewMode"); } catch (e) {}
   if (saved === "phone" && wide()) show(true);
 })();
 </script>
