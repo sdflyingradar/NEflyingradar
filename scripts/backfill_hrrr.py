@@ -6,6 +6,8 @@ archive marks these days ("rebuilt") and never overwrites a day the radar archiv
 
   python3 scripts/backfill_hrrr.py fetch 2026-01 2026-02     # months of HRRR history into the cache (Open-Meteo calls)
   python3 scripts/backfill_hrrr.py build 2026-01 2026-02     # cached months -> data/archive/<date>.json (no calls)
+  python3 scripts/backfill_hrrr.py fetch-days days.json      # only the days pilots flew, only the sites flown
+  python3 scripts/backfill_hrrr.py build-days days.json      #   (days.json: [{"date": "2023-06-04", "site": "brace"}, ...])
 
 One request per month for all sites and height points: about 800 weighted calls a month. The cache (default
 ~/hrrr_hist, override with HRRR_CACHE) is the raw input, so the days can be rebuilt later with new rules.
@@ -43,11 +45,14 @@ def sites_now():
 def fetch(ym):
     first, last = month_span(ym)
     last = min(last, date.today() - timedelta(days=1))
-    out = CACHE / f"{ym}.json.gz"
+    _fetch(ym, first, last, sites_now()[1], CACHE / f"{ym}.json.gz")
+
+
+def _fetch(tag, first, last, sites, out):
+    ym = tag
     if out.exists():
         print(f"{ym}: cached")
         return
-    _, sites = sites_now()
     hourly = bf.SURFACE_VARS + bf.SKYGRAM_VARS + ["boundary_layer_height"] + bf.level_vars(bf.DET_FETCH_LEVELS)
     for hv in (hourly + ["sensible_heat_flux"], hourly):
         q = {"latitude": ",".join(str(s["lat"]) for s in sites), "longitude": ",".join(str(s["lon"]) for s in sites),
@@ -67,7 +72,7 @@ def fetch(ym):
     else:
         raise RuntimeError(f"{ym}: no data")
     data = data if isinstance(data, list) else [data]
-    CACHE.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(out, "wt") as fh:
         json.dump({"ids": [s["id"] for s in sites], "data": data}, fh, separators=(",", ":"))
     ndays = (last - first).days + 1 + LEAD
@@ -82,10 +87,16 @@ def cut(d, keep):
 
 def build(ym):
     first, last = month_span(ym)
-    src = CACHE / f"{ym}.json.gz"
-    with gzip.open(src, "rt") as fh:
+    with gzip.open(CACHE / f"{ym}.json.gz", "rt") as fh:
         c = json.load(fh)
+    _build(c, first, last)
+
+
+def _build(c, first, last, only=None):
     parents, sites = sites_now()
+    if only:                                            # flight days: just the sites flown that day
+        parents = [p for p in parents if p["id"] in only]
+        sites = [s for s in sites if s.get("parent", s["id"]) in only]
     pos = {sid: k for k, sid in enumerate(c["ids"])}
     sites = [s for s in sites if s["id"] in pos]          # a point added since the fetch: left out
     folder = ROOT / "data" / "archive"
@@ -128,10 +139,47 @@ def build(ym):
         d += timedelta(days=1)
     dates = sorted(p.stem for p in folder.glob("????-??-??.json"))
     ix_path.write_text(json.dumps({"dates": dates, "rebuilt": sorted(rebuilt & set(dates))}))
-    print(f"{ym}: {n} days rebuilt")
+    print(f"{first}–{last}: {n} days rebuilt")
+
+
+def flight_days(path):
+    """[(date, site)] from a JSON list of {"date", "site"}: the days pilots flew (HRRR history starts 2021-03-22)."""
+    pairs = sorted({(x["date"], x["site"]) for x in json.loads(Path(path).read_text()) if x["date"] >= "2021-03-22"})
+    by = {}
+    for d, s in pairs:
+        by.setdefault(d, []).append(s)
+    return by
+
+
+def fetch_days(path):
+    _, sites = sites_now()
+    for ds, flown in flight_days(path).items():
+        d = date.fromisoformat(ds)
+        for sid in flown:
+            _fetch(f"{ds} {sid}", d, d, [s for s in sites if s.get("parent", s["id"]) == sid],
+                   CACHE / "days" / f"{ds}_{sid}.json.gz")
+
+
+def build_days(path):
+    for ds, flown in flight_days(path).items():
+        d = date.fromisoformat(ds)
+        files = [CACHE / "days" / f"{ds}_{sid}.json.gz" for sid in flown]
+        if not all(f.exists() for f in files):
+            print(f"{ds}: not fetched yet")
+            continue
+        c = {"ids": [], "data": []}
+        for f in files:
+            with gzip.open(f, "rt") as fh:
+                x = json.load(fh)
+            c["ids"] += x["ids"]
+            c["data"] += x["data"]
+        _build(c, d, d, only=set(flown))
 
 
 if __name__ == "__main__":
-    cmd, months = sys.argv[1], sys.argv[2:]
-    for ym in months:
-        (fetch if cmd == "fetch" else build)(ym)
+    cmd, args = sys.argv[1], sys.argv[2:]
+    if cmd in ("fetch-days", "build-days"):             # a JSON list of {"date", "site"} (the flight days)
+        (fetch_days if cmd == "fetch-days" else build_days)(args[0])
+    else:
+        for ym in args:
+            (fetch if cmd == "fetch" else build)(ym)
