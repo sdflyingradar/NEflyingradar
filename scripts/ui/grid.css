@@ -94,7 +94,6 @@ html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellflee
 html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .nmw { grid-column: 1 !important; grid-row: 1 !important; }
 html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] > .spills { grid-column: 2 !important; grid-row: 1 !important; align-self: center !important; margin: 0 !important; display: flex !important; }
 html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .dscore { grid-column: 3 !important; grid-row: 1 !important; }
-html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .tx { display: none !important; }
 html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .wtab { grid-column: 1 / -1 !important; grid-row: 2 !important; }
 html[data-lay] body details.day:not(#story) .list .srow.srow[data-site="wellfleet"] .spills .rx:nth-child(n) { display: inline-flex !important; }
 
@@ -266,3 +265,7 @@ html[data-lay] body details.day:not(#story) .list .srow .facts > span { display:
   html[data-lay] body details.day:not(#story) .list .srow.srow:hover { background: color-mix(in srgb, var(--rc) 22%, #fff) !important; }
 }
 html body .facts svg.wic.sarr, html[data-lay] body details.day:not(#story) .list .srow .facts > span > svg.wic.sarr { width: 1.45em !important; height: 1.45em !important; vertical-align: -.35em; margin-right: 1px; }
+
+/* Wellfleet: its launch-wind dial (direction against the launch window) shows on the card, under the wind table */
+html body details.day:not(#story) .srow.srow[data-site="wellfleet"] .tx svg.ldial.ldial { width: 30px !important; height: 30px !important; min-width: 30px !important; }
+html body details.day:not(#story) .srow.srow[data-site="wellfleet"] .tx .facts, html body details.day:not(#story) .srow.srow[data-site="wellfleet"] .tx .fi { height: auto !important; max-height: none !important; overflow: visible !important; align-items: center !important; }
