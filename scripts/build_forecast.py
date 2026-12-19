@@ -3444,6 +3444,18 @@ def fill_archive_pressure(folder, obs, days_back=4):
             p.write_text(json.dumps(rec, separators=(",", ":")))
 
 
+def _write_archive_index(folder, dates):
+    """data/archive/index.json; days rebuilt from HRRR history (scripts/backfill_hrrr.py) stay marked."""
+    try:
+        rebuilt = json.loads((folder / "index.json").read_text()).get("rebuilt") or []
+    except Exception:  # noqa: BLE001
+        rebuilt = []
+    ix = {"dates": dates}
+    if rebuilt:
+        ix["rebuilt"] = sorted(set(rebuilt) & set(dates))
+    (folder / "index.json").write_text(json.dumps(ix))
+
+
 def archive_today(result, folder):
     """Keep today's final (frozen) forecast as data/archive/<date>.json, with an index of all dates."""
     days = result.get("days") or []
@@ -3456,7 +3468,7 @@ def archive_today(result, folder):
     if not path.exists() or json.loads(path.read_text()).get("frozen_at") != d["frozen_at"]:
         path.write_text(json.dumps(rec, separators=(",", ":")))
     dates = sorted(p.stem for p in folder.glob("????-??-??.json"))
-    (folder / "index.json").write_text(json.dumps({"dates": dates}))
+    _write_archive_index(folder, dates)
     return path
 
 
@@ -3557,7 +3569,7 @@ def save_snapshot(result, folder, now=None):
         return None
     path.write_text(json.dumps(snapshot_of(result), separators=(",", ":")))
     dates = sorted(p.stem for p in folder.glob("????-??-??.json"))
-    (folder / "index.json").write_text(json.dumps({"dates": dates}))
+    _write_archive_index(folder, dates)
     return path
 
 

@@ -395,6 +395,9 @@ details.day > summary.hd .when .rx { flex: 0 1 auto; min-width: 0; overflow: hid
 .flown { padding: 6px 18px; font-size: .8rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
 .arch-back { justify-self: start; }
 .arch-h { margin: 0; font-size: .82rem; color: var(--muted); }
+#archList { display: contents; }
+.arch-rb { margin: 4px 0 -6px; font-size: .72rem; color: var(--muted); font-style: italic; }
+.arch-more { justify-self: center; margin: 6px 0 14px; }
 .day > .hd .when small.rel { font-size: .8rem; font-weight: 500; color: var(--ink); margin-left: 5px; }
 .day > .hd .when small.rel + small { margin-left: 5px; }
 @media (max-width: 430px) { details.day > summary.hd .when.has-rx small.rel + small { display: none; } }
@@ -1797,26 +1800,37 @@ function parseCSV(t) {
   if (f || row.length) { row.push(f); rows.push(row); }
   const [h, ...rest] = rows; return rest.filter((r) => r.length > 1).map((r) => Object.fromEntries(h.map((k, j) => [k.trim(), (r[j] || "").trim()])));
 }
+const ARCH_PAGE = 30;                 // days per page: a year of archive would be too much to load at once
+let ARCH_DATES = [], ARCH_FLIGHTS = [], ARCH_N = 0;
+async function archPage() {
+  const more = $("#archMore"); if (more) more.remove();
+  const dates = ARCH_DATES.splice(0, ARCH_PAGE);
+  const recs = await Promise.all(dates.map((d) => fetch(`data/archive/${d}.json`).then((r) => r.json()).catch(() => null)));
+  const html = recs.filter(Boolean).map((r) => {
+    const d = r.day;
+    d._flown = ARCH_FLIGHTS.filter((f) => f.date === r.date).map((f) => {
+      const s = BY[f.site] || Object.values(BY).find((x) => x.short === f.site || x.name === f.site);
+      const bits = [f.max_alt_ft && `${Number(f.max_alt_ft).toLocaleString()} ft`, f.dist_mi && `${f.dist_mi} mi`, f.dist_km && `${f.dist_km} km`,
+                    f.duration_min && `${Math.round(f.duration_min / 6) / 10} h`].filter(Boolean).join(", ");
+      return `${s ? siteName(s) : f.site}${f.pilot ? ` (${f.pilot})` : ""}${bits ? ": " + bits : ""}`;
+    });
+    return (r.rebuilt ? '<p class="arch-rb">Rebuilt from HRRR history</p>' : "") + CARD(d, "a" + ARCH_N++);
+  }).join("");
+  $("#archList").insertAdjacentHTML("beforeend", html);
+  if (ARCH_DATES.length)
+    $("#archList").insertAdjacentHTML("afterend", `<button type="button" id="archMore" class="arch-more">Show ${Math.min(ARCH_PAGE, ARCH_DATES.length)} older days</button>`),
+    $("#archMore").addEventListener("click", archPage);
+}
 async function loadArchive() {
   if (ARCH_LOADED) return; ARCH_LOADED = true;
   $("#arch").innerHTML = '<div class="empty">Loading archive…</div>';
   try {
     const ix = await (await fetch(`data/archive/index.json?t=${Date.now()}`, { cache: "no-store" })).json();
-    let flights = [];
-    try { flights = parseCSV(await (await fetch(`data/flights.csv?t=${Date.now()}`, { cache: "no-store" })).text()); } catch (e) {}
-    const dates = (ix.dates || []).slice().reverse();
-    const recs = await Promise.all(dates.map((d) => fetch(`data/archive/${d}.json`).then((r) => r.json()).catch(() => null)));
-    const html = recs.filter(Boolean).map((r, k) => {
-      const d = r.day;
-      d._flown = flights.filter((f) => f.date === r.date).map((f) => {
-        const s = BY[f.site] || Object.values(BY).find((x) => x.short === f.site || x.name === f.site);
-        const bits = [f.max_alt_ft && `${Number(f.max_alt_ft).toLocaleString()} ft`, f.dist_mi && `${f.dist_mi} mi`, f.dist_km && `${f.dist_km} km`,
-                      f.duration_min && `${Math.round(f.duration_min / 6) / 10} h`].filter(Boolean).join(", ");
-        return `${s ? siteName(s) : f.site}${f.pilot ? ` (${f.pilot})` : ""}${bits ? ": " + bits : ""}`;
-      });
-      return CARD(d, "a" + k);
-    }).join("");
-    $("#arch").innerHTML = `<button type="button" class="arch-back" onclick="document.getElementById('archBtn').click()">← Back to forecast</button><p class="arch-h">Each past day as the radar forecast it that day (its final midday forecast), newest first, with any flights logged for it.</p>${html || '<div class="empty">No archived days yet.</div>'}`;
+    try { ARCH_FLIGHTS = parseCSV(await (await fetch(`data/flights.csv?t=${Date.now()}`, { cache: "no-store" })).text()); } catch (e) { ARCH_FLIGHTS = []; }
+    ARCH_DATES = (ix.dates || []).slice().reverse(); ARCH_N = 0;
+    $("#arch").innerHTML = `<button type="button" class="arch-back" onclick="document.getElementById('archBtn').click()">← Back to forecast</button><p class="arch-h">Each past day as the radar forecast it that day (its final midday forecast), newest first, with any flights logged for it.${(ix.rebuilt || []).length ? " Days before the radar started are rebuilt from HRRR history: HRRR only, no clouds or ensembles, and from the first hours of each run, so a bit sharper than a real midday forecast." : ""}</p><div id="archList"></div>`;
+    if (!ARCH_DATES.length) { $("#archList").innerHTML = '<div class="empty">No archived days yet.</div>'; return; }
+    await archPage();
   } catch (e) { $("#arch").innerHTML = '<div class="empty">The archive could not be loaded.</div>'; ARCH_LOADED = false; }
 }
 let ARCH = false;
