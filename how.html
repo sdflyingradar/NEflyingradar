@@ -141,26 +141,25 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 <h1>What this is <span>and how it works</span></h1>
 </header>
 <section class="how lead">
-<p><b>A quick read of New England flying for the next 7 days:</b> one score per site and day for Mount Tom, Wellfleet / White Crest Beach and Cannon Mountain, so you see which day and which site deserve a closer look.</p>
+<p><b>A quick read of New England flying for the next 7 days:</b> one score per site and day for Mount Tom, Wellfleet / White Crest Beach, Cannon Mountain, Brace Mountain, Ellenville and Mount Greylock, so you see which day and which site deserve a closer look.</p>
 <p><b>On your phone:</b> put it on your home screen and it opens like an app. <a href="#" data-install>How to install it</a> (iPhone and Android work differently).</p>
-<p><b>Optimistic on purpose, and not locally tuned yet:</b> it shows how good a day <i>can</i> be. The site facts come from the NEPHC site guides; the scoring engine comes from SD Flying Radar, where it was tuned against San Diego pilots' tools and reports. Here it still needs local pilots' reads. Always check the real forecast, the site rules and conditions on launch.</p>
+<p><b>Optimistic on purpose, and not locally tuned yet:</b> it shows how good a day <i>can</i> be. The site facts come from the clubs' and sites' own pages; the scoring engine comes from SD Flying Radar, where it was tuned against San Diego pilots' tools and reports. Here it still needs local pilots' reads. Always check the real forecast, the site rules and conditions on launch.</p>
 </section>
 
 <h2 id="sites">Where the radar looks</h2>
 <section class="intro" id="where">
-<p>At each site the radar reads the launch wind, scored against the launch window (the wedge), the top of lift at the red points, and the SkyGram over the dashed area. Height points sit on the highest ground within 3 km of a point 10 km north, east, south and west at Mt. Tom and Cannon, plus the two highest summits within 12 km you reach on a good day; at Wellfleet on the dune crest 2 and 4 km north and south, the two ways you fly the ridge.</p>
+<p>At each site the radar reads the launch wind, scored against the launch window (the wedge), the top of lift at the red points, and the SkyGram over the dashed area. Height points sit on the highest ground within 3 km of a point 10 km north, east, south and west at Mt. Tom, Cannon, Brace, Ellenville and Greylock, plus the two highest summits within 12 km you reach on a good day; at Wellfleet on the dune crest 2 and 4 km north and south, the two ways you fly the ridge.</p>
 <div class="wkey">
   <span><i style="background:#2f9e57"></i>wind window: well inside</span>
   <span><i style="background:#e2bf12"></i>outer 20°</span>
   <span><i style="background:#ef8a17"></i>up to 20° outside (cross)</span>
   <span><i style="background:#1f2b36;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>launch</span>
-  <span><i style="background:#2f9e57;border:2px solid #fff;outline:1px solid #2f9e57"></i>LZ</span>
   <span><i style="background:#d23a2a;border-radius:50%"></i>height point</span>
   <span><i style="background:transparent;border:2px dashed #2f6f9a"></i>SkyGram area · <b style="color:#2f6f9a">○</b> probe point</span>
 </div>
 <nav class="jump" id="wjump"></nav>
 <div id="wsites"><p>Loading the maps…</p></div>
-<p style="font-size:.8rem;color:var(--muted)">Terrain: AWS Terrain Tiles (Mapzen terrain; USGS and other sources). Launch and LZ positions from the NEPHC site pages; Cannon's launch point is an estimate. For orientation only.</p>
+<p style="font-size:.8rem;color:var(--muted)">Terrain: AWS Terrain Tiles (Mapzen terrain; USGS and other sources). Launch positions from the clubs' and sites' pages; Cannon's launch point is an estimate. For orientation only.</p>
 </section>
 
 <h2>Reading the page</h2>
@@ -234,7 +233,7 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 
 <h2>The sites</h2>
 <section class="how">
-<p><b>Mount Tom</b> and <b>Cannon Mountain</b> are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Wellfleet and Cannon show no-go outside the seasons their rules allow flying (Wellfleet Oct 2 – Apr 14; Cannon only while the tram runs, never from the last ski day to May 27). The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
+<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b> and <b>Mount Greylock</b> are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Wellfleet, Cannon and Greylock show no-go outside the seasons their rules allow flying (Wellfleet Oct 2 – Apr 14; Cannon only while the tram runs, never from the last ski day to May 27; Greylock mid-May to late October). Brace, Ellenville and Greylock are new and run on estimates until they are tuned against flights. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
 </section>
 
 <h2>Models</h2>
@@ -327,14 +326,6 @@ function draw(s, M, R, near) {
     const x0 = pick[2] === "end" ? pick[0] - w : pick[0]; boxes.push([x0, pick[1], x0 + w, pick[1] + h]);
     const lx = pick[2] === "middle" ? x : pick[0];
     o.push(`<circle cx="${x}" cy="${y}" r="14" fill="#d23a2a" stroke="#fff" stroke-width="4"/><text x="${lx}" y="${pick[1] + 32}" text-anchor="${pick[2]}" class="lb hp">${esc(t)}</text>`); });
-  /* Wellfleet's beach LZ strip goes down first, under the wind wedges (its LZ badge is drawn later, on top) */
-  if (near && (s.map || {}).beach_lz && s.launches) {
-    const b = s.map.beach_lz, L = s.launches[0], mpk = kmPx / 1000, rad = (d) => d * Math.PI / 180;
-    const off = [Math.sin(rad(b.shore_deg + 90)) * b.offset_m * mpk, -Math.cos(rad(b.shore_deg + 90)) * b.offset_m * mpk];
-    const al = [Math.sin(rad(b.shore_deg)) * b.half_m * mpk, -Math.cos(rad(b.shore_deg)) * b.half_m * mpk];
-    const cx = X(L.lon) + off[0], cy = Y(L.lat) + off[1];
-    o.push(`<path d="M${cx - al[0]} ${cy - al[1]} L${cx + al[0]} ${cy + al[1]}" stroke="#2f9e57" stroke-width="26" stroke-linecap="round" stroke-opacity=".55"/><path d="M${cx - al[0]} ${cy - al[1]} L${cx + al[0]} ${cy + al[1]}" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>`);
-  }
   /* launch wind windows: green well inside, yellow outer 20°, orange 20° outside */
   const rW = near ? Math.min(W, H) * 0.2 : 70;
   const wedge = (x, y, r, a0, a1, fill) => {
@@ -354,44 +345,24 @@ function draw(s, M, R, near) {
     o.push(`<path d="M${x} ${y - 22} L${x + 19} ${y + 14} L${x - 19} ${y + 14} Z" fill="#1f2b36" stroke="#fff" stroke-width="4"/>`);
     if (near) o.push(`<text x="${x}" y="${y + (i ? -34 : 56)}" text-anchor="middle" class="lb ln">${esc(L.name.replace(/ \(.*\)$/, '') === L.name ? L.name : L.name)}</text>`); else if (i === 0) o.push(`<text x="${x - 20}" y="${y + 44}" text-anchor="end" class="lb ln">${esc(s.short)} launch</text>`); });
   const mm = s.map || {}, m = near ? mm : {};
-  (mm.lz || []).slice(0, 1).forEach((p, i) => { let x = X(p.lon), y = Y(p.lat); const c = i ? "#d98a00" : "#2f9e57";
-    const out = x < 0 || x > W || y < 0 || y > H;
-    if (!near) { if (!out) o.push(`<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="4" fill="${c}" stroke="#fff" stroke-width="3"/>`); return; }
-    const nm = esc(p.name.split(" (")[0].split(",")[0]) + (p.ft != null ? ` · ${p.ft.toLocaleString()} ft` : "");
-    if (out) {   /* an LZ off the close-up: an arrow at the edge toward it, with its distance */
-      const L = s.launches[0], lx = X(L.lon), ly = Y(L.lat), dx = x - lx, dy = y - ly, k = Math.min((dx > 0 ? W - 60 - lx : lx - 60) / Math.abs(dx || 1), (dy > 0 ? H - 90 - ly : ly - 60) / Math.abs(dy || 1));
-      const ex = lx + dx * k, ey = ly + dy * k, km = Math.hypot(dx, dy) / kmPx, ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      o.push(`<g transform="translate(${ex} ${ey}) rotate(${ang})"><path d="M-26 -14 L10 0 L-26 14 Z" fill="${c}" stroke="#fff" stroke-width="4"/></g><text x="${ex > W / 2 ? ex - 40 : ex + 40}" y="${ey + (ey < 120 ? 50 : -24)}" text-anchor="${ex > W / 2 ? "end" : "start"}" class="lb">${nm} · ${km.toFixed(1)} km</text>`);
-      return;
-    }
-    o.push(`<rect x="${x - 24}" y="${y - 24}" width="48" height="48" rx="8" fill="${c}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + 10}" text-anchor="middle" class="lzt">LZ</text><text x="${tx(x, 34)[0]}" y="${y + 12}" text-anchor="${tx(x, 34)[1]}" class="lb">${nm}</text>`); });
-  if (near && mm.beach_lz && s.launches) {   /* Wellfleet: the beach LZ badge at the end of the strip drawn above */
-    const b = mm.beach_lz, L = s.launches[0], mpk = kmPx / 1000, rad = (d) => d * Math.PI / 180;
-    const off = [Math.sin(rad(b.shore_deg + 90)) * b.offset_m * mpk, -Math.cos(rad(b.shore_deg + 90)) * b.offset_m * mpk];
-    const al = [Math.sin(rad(b.shore_deg)) * b.half_m * mpk, -Math.cos(rad(b.shore_deg)) * b.half_m * mpk];
-    const cx = X(L.lon) + off[0], cy = Y(L.lat) + off[1];
-    o.push(`<rect x="${cx + al[0] - 24}" y="${cy + al[1] - 24}" width="48" height="48" rx="8" fill="#2f9e57" stroke="#fff" stroke-width="4"/><text x="${cx + al[0]}" y="${cy + al[1] + 10}" text-anchor="middle" class="lzt">LZ</text><text x="${cx + al[0] + 34}" y="${cy + al[1] + 12}" class="lb">Beach LZ (narrow at high tide)</text>`);
-  }
   /* scale bar and north */
   const kmW = W / kmPx, sbK = kmW > 15 ? 5 : kmW > 4 ? 1 : kmW > 2 ? 0.5 : 0.2, sb = kmPx * sbK, sbL = sbK >= 1 ? `${sbK} km` : `${sbK * 1000} m`;
   o.push(`<rect x="18" y="${H - 72}" width="${sb + 28}" height="56" rx="10" fill="#ffffffd9"/><path d="M32 ${H - 28} H${32 + sb}" stroke="#1f2b36" stroke-width="7"/><text x="${32 + sb / 2}" y="${H - 40}" text-anchor="middle" class="sc">${sbL}</text>`);
   o.push(`<g transform="translate(${W - 56} ${H - 60})"><circle r="36" fill="#ffffffd9"/><path d="M0 -26 L12 12 L0 5 L-12 12 Z" fill="#1f2b36"/><text y="31" text-anchor="middle" class="sc">N</text></g>`);
   return `<figure class="mapf"><div class="map"><img src="${esc(M.img)}" width="${W}" height="${H}" alt="Shaded terrain around ${esc(s.name)}" loading="lazy">
-    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>.lb{font:600 36px system-ui,sans-serif;fill:#1f2b36;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hp{fill:#a52317}.pr{fill:#2f6f9a;font-size:32px}.ln{font-size:36px}.as{fill:#7a1f6a;font-size:36px}.as2{fill:#7a1f6a;font-size:27px;font-weight:500}.pk{font:800 24px system-ui;fill:#fff}.lzt{font:800 22px system-ui;fill:#fff}.sc{font:700 28px system-ui;fill:#1f2b36}</style>${o.join("")}</svg></div><figcaption class="cap2"><b>${near ? "Launch and landing" : "The area"}</b> · contours every ${M.contour_ft} ft, bold every ${M.bold_ft} ft</figcaption></figure>`;
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>.lb{font:600 36px system-ui,sans-serif;fill:#1f2b36;paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hp{fill:#a52317}.pr{fill:#2f6f9a;font-size:32px}.ln{font-size:36px}.as{fill:#7a1f6a;font-size:36px}.as2{fill:#7a1f6a;font-size:27px;font-weight:500}.pk{font:800 24px system-ui;fill:#fff}.lzt{font:800 22px system-ui;fill:#fff}.sc{font:700 28px system-ui;fill:#1f2b36}</style>${o.join("")}</svg></div><figcaption class="cap2"><b>${near ? "Launch" : "The area"}</b> · contours every ${M.contour_ft} ft, bold every ${M.bold_ft} ft</figcaption></figure>`;
 }
 
 function facts(s, M, R) {
   const m = s.map || {}, rows = [];
   (s.launches || []).forEach((L) => rows.push([L.name, `<code>${ll(L.lat, L.lon)}</code><br>wind ${comp(L.dir[0])}–${comp(L.dir[1])} (${L.dir[0]}–${L.dir[1]}°)${L.ideal ? `, ideal ${L.ideal[0]}–${L.ideal[1]}°` : ""}${/estimate/.test(L.name) ? ' <span class="est">position estimated</span>' : ""}`]));
-  rows.push(["Heights", `launch ${s.launch_ft.toLocaleString()} ft · LZ ${s.lz_ft.toLocaleString()} ft${m.glide ? ` · glide ${esc(m.glide)}` : ""}`]);
+  rows.push(["Launch height", `${s.launch_ft.toLocaleString()} ft`]);
   rows.push(["Wind (PG)", `${s.wind_mph[0]}–${s.wind_mph[1]} mph`]);
-  (m.lz || []).forEach((p) => rows.push([esc(p.name), `<code>${ll(p.lat, p.lon)}</code>${p.ft != null ? ` · ${p.ft.toLocaleString()} ft` : ""}`]));
-  (m.parking || []).forEach((p) => rows.push([esc(p.name), `<code>${ll(p.lat, p.lon)}</code>`]));
-  if (s.season_months) rows.push(["Season", s.id === "wellfleet" ? "October 2 – April 14 only (Town of Wellfleet)" : "only while the tram runs; never from the last ski day to May 27"]);
+  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27", greylock: "mid-May to late October", brace: "March to November" };
+  if (SEASON[s.id]) rows.push(["Season", SEASON[s.id]]);
   const hp = (s.height_points || []).map((p) => `<li>${esc(p.name.replace(/ high ground$/, " (highest ground near 10 km out)"))}${p.elev_ft ? ` · ${p.elev_ft.toLocaleString()} ft` : ""} <code>${ll(p.lat, p.lon)}</code></li>`).join("");
   const pr = R ? (R.points || []).map((p) => `<li>${esc(p.name)} <code>${ll(p.lat, p.lon)}</code>${p.elev_ft != null ? ` · model ground ${p.elev_ft.toLocaleString()} ft` : ""}</li>`).join("") : "";
   return `<div class="facts"><table>${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table><div class="lists">
-    ${m.notes && m.notes.length ? `<h3>Watch out</h3><ul>${m.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
     <h3>Height points</h3><ul>${hp}</ul>
     ${pr ? `<h3>SkyGram area “${esc(R.name)}” probes</h3><ul>${pr}</ul><p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">Town probes are approximate town centres; the model's ground height is its grid cell, not the exact spot.</p>` : ""}
     <p style="font-size:.85rem;color:var(--muted)">Terrain on the map: ${M.min_ft.toLocaleString()}–${M.max_ft.toLocaleString()} ft.</p></div></div>`;
@@ -402,7 +373,7 @@ function facts(s, M, R) {
     const get = async (u) => (await fetch(u + "?t=" + Date.now(), { cache: "no-store" })).json();
     const [S, M] = await Promise.all([get("sites.json"), get("assets/maps/maps.json")]);
     let RG = {}; try { (await get("data/region/regions.json")).regions.forEach((r) => { RG[r.id] = r; }); } catch (e) {}
-    const AREA = { mttom: "valley", wellfleet: "cape", cannon: "whites" };
+    const AREA = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock" };
     const sites = S.sites.filter((s) => M[s.id]);
     document.getElementById("wjump").innerHTML = sites.map((s) => `<a href="#map-${esc(s.id)}">${esc(s.short)}</a>`).join("");
     document.getElementById("wsites").innerHTML = sites.map((s) => {

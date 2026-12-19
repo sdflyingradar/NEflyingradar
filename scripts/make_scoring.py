@@ -58,7 +58,6 @@ def cells(s):
     c["Type"] = TYPE.get(s.get("style") or s.get("kind"), "")
     c["Launch"] = br(f"{e(l['name']) + ' ' if many else ''}{ft(l['launch_ft'])}" for l in ls if l.get("launch_ft") is not None)
     c["Faces"] = br(f"{e(l['name']) + ' ' if many else ''}{short_rng(l['dir'])}" for l in ls if l.get("dir"))
-    c["LZ"] = br(f"{e(l['name']) + ' ' if many else ''}{ft(l['lz_ft'])}" for l in ls if l.get("lz_ft") is not None)
     if s.get("kind") == "ridge" or s.get("style") == "switch":
         c["Hours"] = hours(s["window"])
     else:
@@ -130,7 +129,7 @@ def cells(s):
 
 SHORT = {"Monument Peak (Mt Laguna)": "Monument Pk", "El Cajon Mountain peak": "El Cajon Mtn", "between Laguna and Horse": "middle",
          "Ojai (Chief's Peak)": "Chief's Peak", "Hemet / toward Soboba": "Hemet"}
-GROUPS = [("Site", ["Type", "Launch", "Faces", "LZ", "Hours"]),
+GROUPS = [("Site", ["Type", "Launch", "Faces", "Hours"]),
           ("Launch wind", ["Good", "Any direction up to", "Gusts hurt from", "Over the back from", "Cross"]),
           ("Wind aloft", ["Too strong over", "Bad from", "Offshore", "Other aloft"]),
           ("Height of usable lift (MSL)", ["3 Site fly", "4 XC", "5 Great XC", "Height points"]),

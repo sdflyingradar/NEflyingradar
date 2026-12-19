@@ -76,5 +76,83 @@
   "max_ft": 4085,
   "contour_ft": 100,
   "bold_ft": 500
+ },
+ "brace": {
+  "img": "assets/maps/brace.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -73.662718,
+  "lon1": -73.322718,
+  "lat1": 42.170511004329555,
+  "lat0": 41.918018137049806,
+  "min_ft": 397,
+  "max_ft": 2606,
+  "contour_ft": 100,
+  "bold_ft": 500
+ },
+ "brace_near": {
+  "img": "assets/maps/brace_near.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -73.508718,
+  "lon1": -73.47671799999999,
+  "lat1": 42.056270907992115,
+  "lat0": 42.032506869865465,
+  "min_ft": 790,
+  "max_ft": 2452,
+  "contour_ft": 50,
+  "bold_ft": 250
+ },
+ "ellenville": {
+  "img": "assets/maps/ellenville.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -74.5732,
+  "lon1": -74.2332,
+  "lat1": 41.799457286194766,
+  "lat0": 41.54549221338787,
+  "min_ft": 216,
+  "max_ft": 2290,
+  "contour_ft": 100,
+  "bold_ft": 500
+ },
+ "ellenville_near": {
+  "img": "assets/maps/ellenville_near.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -74.4192,
+  "lon1": -74.38719999999999,
+  "lat1": 41.68455019007331,
+  "lat0": 41.66064759095728,
+  "min_ft": 334,
+  "max_ft": 1952,
+  "contour_ft": 50,
+  "bold_ft": 250
+ },
+ "greylock": {
+  "img": "assets/maps/greylock.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -73.3374,
+  "lon1": -72.9974,
+  "lat1": 42.76193648423768,
+  "lat0": 42.51181217355434,
+  "min_ft": 533,
+  "max_ft": 3490,
+  "contour_ft": 100,
+  "bold_ft": 500
+ },
+ "greylock_near": {
+  "img": "assets/maps/greylock_near.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -73.1834,
+  "lon1": -73.1514,
+  "lat1": 42.6487694439942,
+  "lat0": 42.62522832957982,
+  "min_ft": 1339,
+  "max_ft": 3493,
+  "contour_ft": 50,
+  "bold_ft": 250
  }
 }

@@ -67,7 +67,7 @@
           "why": "Westover Class D airspace (surface to 2,700 ft) east of the ridge"
         }
       ],
-      "note": "NEPHC site, H4/P4 (P3 by exception, with the club's Observer Protocol); members only. Cliff launches: Launch 1 WNW (ideal 290-310\u00b0, OK 270-330\u00b0), Launch 2 WSW (ideal 270-280\u00b0), takeoff 1,150 ft, LZ 200 ft (950 ft vertical). Ridge and thermals with XC potential; flyable when other sites are blown out, but gusty when the upper-level winds are higher (check 3,000-6,000 ft). PG wind 6-8 mph minimum, 10 ideal, 15 maximum, +5 gusting. Westover Class D airspace begins right behind (east of) launch. Katabatic east wind possible at the end of the day.",
+      "note": "Cliff launches: Launch 1 WNW (ideal 290-310\u00b0, OK 270-330\u00b0), Launch 2 WSW (ideal 270-280\u00b0), launch 1,150 ft. Ridge and thermals with XC potential; gusty when the upper-level winds are higher (3,000-6,000 ft). PG wind 6-8 mph minimum, 10 ideal, 15 maximum, +5 gusting. Katabatic east wind possible at the end of the day.",
       "experimental": true,
       "launches": [
         {
@@ -141,33 +141,7 @@
         }
       ],
       "map": {
-        "lz": [
-          {
-            "name": "Main LZ",
-            "lat": 42.249534,
-            "lon": -72.654258,
-            "ft": 200
-          },
-          {
-            "name": "Bail-out LZ (private, Hendrick St)",
-            "lat": 42.244455,
-            "lon": -72.654888
-          }
-        ],
-        "parking": [
-          {
-            "name": "Parking (Log Cabin, hike up)",
-            "lat": 42.236676,
-            "lon": -72.651627
-          }
-        ],
-        "notes": [
-          "Westover AFB Class D (surface to 2,700 ft MSL) begins right behind (east of) launch",
-          "TV / microwave towers south of launch",
-          "power lines at the east end of the LZ"
-        ],
-        "airspace_side": "E",
-        "glide": "~1.1:1 to the LZ"
+        "airspace_side": "E"
       },
       "ok_ft": 2500,
       "glass_off": true
@@ -246,7 +220,7 @@
           "why": "the ocean"
         }
       ],
-      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Town of Wellfleet: flying only October 2 to April 14. High tide can shrink the beach LZ to a narrow strip (tides not modeled: check the tide table). NOT managed by NEPHC, and the club recommends USHPA members not fly it (heavy non-USHPA use, no agreed protocols). H3/P3, H2/P2 with mentor.",
+      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Flown October 2 to April 14 only (town rule). Tides are not modeled.",
       "experimental": true,
       "season_hard": true,
       "launches": [
@@ -290,30 +264,7 @@
           "lat": 41.89819,
           "lon": -69.96705
         }
-      ],
-      "map": {
-        "lz": [],
-        "parking": [
-          {
-            "name": "Parking (740 Ocean View Dr)",
-            "lat": 41.934225,
-            "lon": -69.979792
-          }
-        ],
-        "notes": [
-          "beach LZ below and downwind of launch (land at least 100 ft from anyone on the beach)",
-          "high tide can shrink the beach LZ to a narrow strip",
-          "power lines at the rear of the parking area",
-          "do not land, walk or climb on the dunes"
-        ],
-        "glide": "1.7:1",
-        "beach_lz": {
-          "offset_m": 115,
-          "half_m": 300,
-          "shore_deg": 342,
-          "approx": true
-        }
-      }
+      ]
     },
     {
       "id": "cannon",
@@ -372,7 +323,7 @@
         11
       ],
       "routes": [],
-      "note": "NEPHC site, P3 (mountain qualified); paragliders and mini wings only; members only, sign in at the base lodge, tram ticket reservations required. Launch on the Profile ski run at the 4,080 ft summit; wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Main LZ 2.6:1 glide; alternate LZ Franconia Airport (1B5). No flying from the last ski day to May 27, and only while the tram runs; no top landing. Valley winds can build during the day. Launch position here is the summit point (estimate).",
+      "note": "Launch on the Profile ski run at the 4,080 ft summit (the position here is an estimate); wind N-NE (ideal 340-010\u00b0, OK 330-020\u00b0). PG wind 0-15 mph, 10 ideal, +5 gusting. Flown from late May while the tram runs. Valley winds can build during the day.",
       "experimental": true,
       "season_hard": true,
       "launches": [
@@ -433,29 +384,360 @@
           "elev_ft": 4338
         }
       ],
-      "map": {
-        "lz": [
-          {
-            "name": "Main LZ",
-            "lat": 44.171286,
-            "lon": -71.691545,
-            "ft": 2000
-          },
-          {
-            "name": "Franconia Airport (1B5), alternate",
-            "lat": 44.194641,
-            "lon": -71.751672
-          }
-        ],
-        "parking": [],
-        "notes": [
-          "stay 500 ft above and 1,000 ft away from the tram on the east side",
-          "chairlift cables right of launch",
-          "Yankee MOA 1 and 2 overhead; gliders and tow planes from Franconia Airport"
-        ],
-        "glide": "2.6:1 to the main LZ"
-      },
       "ok_ft": 5000
+    },
+    {
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "min_mph": 0,
+      "gust_mph": 20,
+      "aloft_max_kt": 20,
+      "routes": [],
+      "experimental": true,
+      "id": "brace",
+      "name": "Brace Mountain",
+      "short": "Brace",
+      "lat": 42.04439,
+      "lon": -73.492718,
+      "launch_ft": 2300,
+      "lz_ft": 700,
+      "dir": [
+        230,
+        310
+      ],
+      "cross": [
+        [
+          215,
+          230,
+          "cross-SW"
+        ],
+        [
+          310,
+          325,
+          "cross-NW"
+        ]
+      ],
+      "otb_from": [
+        40,
+        200
+      ],
+      "aloft_bad": [
+        40,
+        200
+      ],
+      "wind_mph": [
+        0,
+        15
+      ],
+      "window": [
+        11,
+        16
+      ],
+      "ok_ft": 3500,
+      "xc_top_ft": 4500,
+      "xc_span_ft": 1000,
+      "season_months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 230-310\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm; flown March to November.",
+      "launches": [
+        {
+          "name": "Brace launch",
+          "lat": 42.04439,
+          "lon": -73.492718,
+          "dir": [
+            230,
+            310
+          ],
+          "ideal": [
+            250,
+            290
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Brace launch",
+          "lat": 42.04439,
+          "lon": -73.492718
+        },
+        {
+          "name": "N high ground",
+          "lat": 42.133,
+          "lon": -73.45732,
+          "elev_ft": 2033
+        },
+        {
+          "name": "E high ground",
+          "lat": 42.03325,
+          "lon": -73.36312,
+          "elev_ft": 1359
+        },
+        {
+          "name": "S high ground",
+          "lat": 41.9793,
+          "lon": -73.48372,
+          "elev_ft": 1572
+        },
+        {
+          "name": "W high ground",
+          "lat": 42.0386,
+          "lon": -73.58632,
+          "elev_ft": 986
+        },
+        {
+          "name": "Mt. Everett",
+          "lat": 42.10229,
+          "lon": -73.43272,
+          "elev_ft": 2603
+        },
+        {
+          "name": "Taconic ridge",
+          "lat": 42.06177,
+          "lon": -73.47532,
+          "elev_ft": 2382
+        }
+      ]
+    },
+    {
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "min_mph": 0,
+      "gust_mph": 20,
+      "aloft_max_kt": 20,
+      "routes": [],
+      "experimental": true,
+      "id": "ellenville",
+      "name": "Ellenville",
+      "short": "Ellenville",
+      "lat": 41.6726,
+      "lon": -74.4032,
+      "launch_ft": 1360,
+      "lz_ft": 400,
+      "dir": [
+        250,
+        20
+      ],
+      "cross": [
+        [
+          235,
+          250,
+          "cross-WSW"
+        ],
+        [
+          20,
+          35,
+          "cross-NNE"
+        ]
+      ],
+      "otb_from": [
+        60,
+        220
+      ],
+      "aloft_bad": [
+        60,
+        220
+      ],
+      "wind_mph": [
+        0,
+        15
+      ],
+      "window": [
+        11,
+        17
+      ],
+      "ok_ft": 2700,
+      "xc_top_ft": 3700,
+      "xc_span_ft": 1000,
+      "note": "Shawangunk ridge above Ellenville, NY. West-facing launch at about 1,360 ft; wind WSW through N (about 250-020\u00b0, from the site listing's dial). Wind speeds and the ideal range are estimates. Can be rough, more so in northerly wind.",
+      "launches": [
+        {
+          "name": "Ellenville launch",
+          "lat": 41.6726,
+          "lon": -74.4032,
+          "dir": [
+            250,
+            20
+          ],
+          "ideal": [
+            280,
+            340
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Ellenville launch",
+          "lat": 41.6726,
+          "lon": -74.4032
+        },
+        {
+          "name": "N high ground",
+          "lat": 41.75053,
+          "lon": -74.4248,
+          "elev_ft": 1279
+        },
+        {
+          "name": "E high ground",
+          "lat": 41.69948,
+          "lon": -74.2844,
+          "elev_ft": 2033
+        },
+        {
+          "name": "S high ground",
+          "lat": 41.59771,
+          "lon": -74.4332,
+          "elev_ft": 1353
+        },
+        {
+          "name": "W high ground",
+          "lat": 41.64929,
+          "lon": -74.5406,
+          "elev_ft": 1571
+        },
+        {
+          "name": "Sam's Point",
+          "lat": 41.67663,
+          "lon": -74.3564,
+          "elev_ft": 2288
+        },
+        {
+          "name": "Shawangunk ridge",
+          "lat": 41.70441,
+          "lon": -74.3444,
+          "elev_ft": 2250
+        }
+      ]
+    },
+    {
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "min_mph": 0,
+      "gust_mph": 20,
+      "aloft_max_kt": 20,
+      "routes": [],
+      "experimental": true,
+      "id": "greylock",
+      "name": "Mount Greylock",
+      "short": "Greylock",
+      "lat": 42.637,
+      "lon": -73.1674,
+      "launch_ft": 3455,
+      "lz_ft": 1450,
+      "dir": [
+        20,
+        200
+      ],
+      "cross": [
+        [
+          5,
+          20,
+          "cross-N"
+        ],
+        [
+          200,
+          215,
+          "cross-SSW"
+        ]
+      ],
+      "otb_from": [
+        230,
+        360
+      ],
+      "aloft_bad": [
+        230,
+        360
+      ],
+      "wind_mph": [
+        0,
+        15
+      ],
+      "window": [
+        11,
+        16
+      ],
+      "ok_ft": 4500,
+      "xc_top_ft": 5500,
+      "xc_span_ft": 1000,
+      "season_months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "season_hard": true,
+      "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). Open mid-May to late October. Wind speeds and the ideal range are estimates.",
+      "launches": [
+        {
+          "name": "Greylock launch",
+          "lat": 42.637,
+          "lon": -73.1674,
+          "dir": [
+            20,
+            200
+          ],
+          "ideal": [
+            110,
+            160
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Greylock launch",
+          "lat": 42.637,
+          "lon": -73.1674
+        },
+        {
+          "name": "N high ground",
+          "lat": 42.74461,
+          "lon": -73.1566,
+          "elev_ft": 2338
+        },
+        {
+          "name": "E high ground",
+          "lat": 42.63832,
+          "lon": -73.0678,
+          "elev_ft": 2409
+        },
+        {
+          "name": "S high ground",
+          "lat": 42.52921,
+          "lon": -73.1566,
+          "elev_ft": 2209
+        },
+        {
+          "name": "W high ground",
+          "lat": 42.65598,
+          "lon": -73.2994,
+          "elev_ft": 2681
+        },
+        {
+          "name": "Saddle Ball Mountain",
+          "lat": 42.61625,
+          "lon": -73.1902,
+          "elev_ft": 3246
+        },
+        {
+          "name": "Mt. Fitch",
+          "lat": 42.65642,
+          "lon": -73.1608,
+          "elev_ft": 3102
+        }
+      ]
     }
   ]
 }

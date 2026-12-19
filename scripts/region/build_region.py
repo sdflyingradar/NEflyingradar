@@ -31,6 +31,12 @@ REGIONS = [
      "points": [("White Crest", 41.934225, -69.979792), ("Truro", 42.000, -70.050), ("Eastham", 41.830, -69.975), ("Orleans", 41.790, -69.990)]},
     {"id": "whites", "name": "Cannon", "poly": [[44.36, -71.90], [44.36, -71.55], [43.98, -71.55], [43.98, -71.90]],
      "points": [("Cannon", 44.1565, -71.699), ("Franconia", 44.227, -71.748), ("Lincoln", 44.045, -71.670), ("Littleton", 44.306, -71.770)]},
+    {"id": "taconic", "name": "Brace", "poly": [[42.22, -73.70], [42.22, -73.30], [41.86, -73.30], [41.86, -73.70]],
+     "points": [("Brace", 42.04439, -73.492718), ("Millerton", 41.954, -73.511), ("Copake", 42.103, -73.552), ("Salisbury", 41.983, -73.421), ("Great Barrington", 42.196, -73.362)]},
+    {"id": "gunks", "name": "Ellenville", "poly": [[41.85, -74.60], [41.85, -74.20], [41.50, -74.20], [41.50, -74.60]],
+     "points": [("Ellenville launch", 41.6726, -74.4032), ("Ellenville", 41.717, -74.396), ("Kerhonkson", 41.775, -74.299), ("Wurtsboro", 41.577, -74.487)]},
+    {"id": "greylock", "name": "Greylock", "poly": [[42.82, -73.36], [42.82, -72.98], [42.46, -72.98], [42.46, -73.36]],
+     "points": [("Greylock", 42.637, -73.1674), ("Adams", 42.624, -73.118), ("North Adams", 42.700, -73.108), ("Williamstown", 42.712, -73.204), ("Lanesborough", 42.517, -73.228)]},
 ]
 LEVELS = [975, 950, 925, 900, 875, 850, 700, 500]   # every 25 hPa (~700-800 ft) through the launch-to-top-of-lift band, then 700 and 500
 STD_HEIGHT_M = {1000: 110, 975: 320, 950: 540, 925: 760, 900: 990, 875: 1220, 850: 1460, 800: 1950, 700: 3010, 600: 4210, 500: 5570}
@@ -670,7 +676,7 @@ def finish(by_day, today):
 
 
 # quiet reference lines in the panel: the region's launches (from the radar's sites.json), or a peak where it has none
-REGION_SITES = {"valley": ["mttom"], "cape": ["wellfleet"], "whites": ["cannon"]}
+REGION_SITES = {"valley": ["mttom"], "cape": ["wellfleet"], "whites": ["cannon"], "taconic": ["brace"], "gunks": ["ellenville"], "greylock": ["greylock"]}
 REGION_PEAK = {"palomar": ("Palomar Mtn", 6140), "palmsj": ("San Jacinto Pk", 10834)}
 
 

@@ -69,9 +69,9 @@ a{color:#2563eb}
 (async () => {
   try {
     const STN = ((location.search.match(/[?&]stn=(gyx|okx)\b/) || [])[1]) || 'aly';
-    const INFO = { aly: { file: 'data/sounding/stations/ALY_latest.txt', fc: 'surface_forecast_aly.json', name: 'Albany', lat: 42.69, lon: -73.83, h1: 'Albany sounding', track: 'data/sounding/stations/ALY_track.csv', near: 'the nearest balloon to Mt. Tom (about 100 km west)' },
+    const INFO = { aly: { file: 'data/sounding/stations/ALY_latest.txt', fc: 'surface_forecast_aly.json', name: 'Albany', lat: 42.69, lon: -73.83, h1: 'Albany sounding', track: 'data/sounding/stations/ALY_track.csv', near: 'the nearest balloon to Mt. Tom (about 100 km west), Greylock and Brace' },
                    gyx: { file: 'data/sounding/stations/GYX_latest.txt', fc: 'surface_forecast_gyx.json', name: 'Gray', lat: 43.89, lon: -70.26, h1: 'Gray sounding', track: 'data/sounding/stations/GYX_track.csv', near: 'the nearest balloon to Cannon (about 120 km east)' },
-                   okx: { file: 'data/sounding/stations/OKX_latest.txt', fc: 'surface_forecast_okx.json', name: 'Upton', lat: 40.87, lon: -72.86, h1: 'Upton sounding', track: 'data/sounding/stations/OKX_track.csv', near: 'the nearest coastal balloon (Long Island; Wellfleet is about 260 km east)' } }[STN];
+                   okx: { file: 'data/sounding/stations/OKX_latest.txt', fc: 'surface_forecast_okx.json', name: 'Upton', lat: 40.87, lon: -72.86, h1: 'Upton sounding', track: 'data/sounding/stations/OKX_track.csv', near: 'the nearest coastal balloon (Long Island; Wellfleet is about 260 km east), and the closest to Ellenville' } }[STN];
     document.querySelectorAll('#stn a').forEach(a => { if (a.dataset.s === STN) a.setAttribute('aria-current', 'page'); });
     document.getElementById('h1').textContent = INFO.h1;
     document.title = INFO.h1 + ' – NE Flying Radar';
