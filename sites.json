@@ -48,17 +48,22 @@
         17
       ],
       "xc_top_ft": 3500,
-      "xc_span_ft": 1500,
+      "xc_span_ft": 1000,
       "routes": [
         {
           "to": 20,
           "text": "north up the valley toward Hadley (stay west of the Westover airspace)"
+        },
+        {
+          "to": 100,
+          "text": "east across the valley, above Westover's 2,700 ft ceiling"
         }
       ],
       "blocked": [
         {
           "from": 40,
           "to": 160,
+          "below_ft": 3500,
           "why": "Westover Class D airspace (surface to 2,700 ft) east of the ridge"
         }
       ],

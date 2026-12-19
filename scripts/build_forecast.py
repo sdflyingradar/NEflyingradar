@@ -1739,6 +1739,9 @@ def route_note(site, a):
         return "light drift: triangle or out-and-return"
     to = (frm + 180) % 360
     for b in blocked:
+        # a block that only reaches so high (Westover's Class D tops out at 2,700 ft) is no block on a day that tops well above it
+        if b.get("below_ft") and a.get("top") is not None and a["top"] * FT >= b["below_ft"]:
+            continue
         if wrap_in(to, b["from"], b["to"]):
             alt = min(routes, key=lambda r: angdiff(r["to"], to))
             return f"drift is toward {b['why']}: go crosswind {alt['text']}"
@@ -3108,7 +3111,7 @@ def headline(sites, d):
 def sample_response(sites, levels, members=0, horizon_h=DAYS * 24, seed=1):
     """Synthetic Open-Meteo-shaped responses, for building/testing offline."""
     rnd = random.Random(seed)
-    start = datetime.combine(date.today(), datetime.min.time())
+    start = datetime.combine(datetime.now(_tz()).date(), datetime.min.time())  # the radar's day, not the machine's
     times = [(start + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M") for h in range(DAYS * 24)]
     # day regimes: 0 showery post-frontal, 1 post-frontal good, 2 offshore lid, 3 weak ridge, 4 good, 5 windy, 6 good
     regimes = ["showery", "postfrontal", "offshore", "ridge", "good", "windy", "glassoff"]
