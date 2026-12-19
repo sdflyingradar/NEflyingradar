@@ -32,11 +32,12 @@ Facts from the NEPHC site pages (Mt. Tom and Cannon updated 12/10/2026, Wellflee
 
 | Brace Mountain (`brace`) | thermal | 42.04439, -73.492718; 2,300 ft; faces W | 230–310° (ideal 250–290) | 0–15 mph | March–Nov (soft) |
 | Ellenville (`ellenville`) | thermal | 41.6726, -74.4032; ~1,360 ft; faces W | 250–020° (from the site listing's dial; speeds/ideal estimated) | 0–15 mph (estimate) | year-round |
-| Mount Greylock (`greylock`) | thermal | 42.637, -73.1674; ~3,455 ft; faces SE | 020–200° (S to NE) | 0–15 mph (estimate) | mid-May–Oct (hard) |
+| Mount Greylock (`greylock`) | thermal | 42.637, -73.1674; ~3,455 ft; faces SE | 020–200° (S to NE) | 0–15 mph (estimate) | April–Oct (soft; park road mid-May–Oct, but pilots fly April) |
+| Mount Ascutney (`ascutney`) | thermal, two launches | NW 43.453972, -72.456453, 2,140 ft (280–350°, PG 2–12 mph); South 43.435921, -72.449001, 2,675 ft (ideal 170–195°, 150–215° assumed, PG 5–12 mph) | per launch | per launch | year-round |
 
 **Not a site guide:** no LZs, parking, logistics or hazard lists on the pages (Jerome, 12/18/2026). `lz_ft` stays in `sites.json` only as the valley ground thermals start from.
 
-**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace (19 flights, 2017–2026): XC 4,200, a 5 from 4,800; XC goes NE (15–66°) or SE (120–130°). Ellenville (15 flights, 2009–2026): XC 4,000, a 5 from 5,000; XC goes NE (49–72°) or E (95–109°). Both: HRRR top ~800–1,000 ft under pilots' climb tops, as at Mt. Tom. Greylock heights are still first guesses.
+**Mt. Tom tuning (12/18/2026, 16 IGC flights 2017–2026):** HRRR's usable top ran ~1,100 ft under pilots' typical climb tops and ~1,600 ft under their max height; XC went east (70–110°) over Westover's 2,700 ft Class D. So a 5 needs 4,500 ft (xc_span 1000), and the Westover block (`below_ft: 3500`) only applies when the top stays under 3,500 ft. Brace (19 flights, 2017–2026): XC 4,200, a 5 from 4,800; XC goes NE (15–66°) or SE (120–130°). Ellenville (15 flights, 2009–2026): XC 4,000, a 5 from 5,000; XC goes NE (49–72°) or E (95–109°). Both: HRRR top ~800–1,000 ft under pilots' climb tops, as at Mt. Tom. Greylock (18 flights, 2017–2026): XC 4,900, a 5 from 5,300; XC goes N (345–11°), SW (203–224°) or SE (128–142°). Ascutney heights are first guesses (VHPA site guide 12/14/2026), to tune with IGCs.
 
 **Maps:** `scripts/maps/make_maps.py <ids>` draws the area and close-up terrain maps; `--points <ids>` suggests height points by the rule below.
 

@@ -110,8 +110,10 @@ def contour_steps(span_ft):
 
 def make(site):
     out = json.loads((ROOT / "assets/maps/maps.json").read_text())
-    for suffix, span in (("", AREA_SPAN), ("_near", NEAR_SPAN)):
-        lon0, lon1, lat0, lat1 = frame(site["lat"], site["lon"], span)
+    near = (site.get("map") or {}).get("near") or {}      # a close-up centred elsewhere (Ascutney: between its two launches)
+    for suffix, span in (("", AREA_SPAN), ("_near", near.get("span", NEAR_SPAN))):
+        c_lat, c_lon = (near.get("lat", site["lat"]), near.get("lon", site["lon"])) if suffix else (site["lat"], site["lon"])
+        lon0, lon1, lat0, lat1 = frame(c_lat, c_lon, span)
         e = dem(lon0, lon1, lat0, lat1)
         c, b = contour_steps((e.max() - np.percentile(e, 1)) * FT) if suffix else (100, 500)   # area maps: 100 ft like the others
         img, mn, mx = render(e, lon0, lon1, lat0, lat1, c, b)

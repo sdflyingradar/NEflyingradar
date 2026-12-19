@@ -1106,7 +1106,7 @@ const SIG = {
 /* the day boxes: always the same six in the same place, lit by the home sites (Little Black, Blossom, Elsinore).
    Good news lights up when any of them has it, a warning when most of them do; tap or hover says where. */
 function dayBoxes(d) {
-  const loc = [["mttom", "Mt. Tom"], ["cannon", "Cannon"], ["brace", "Brace"], ["ellenville", "Ellenville"], ["greylock", "Greylock"]].filter(([k]) => d.sites[k]).map(([k, n]) => [n, d.sites[k]]);
+  const loc = [["mttom", "Mt. Tom"], ["cannon", "Cannon"], ["brace", "Brace"], ["ellenville", "Ellenville"], ["greylock", "Greylock"], ["ascutney", "Ascutney"]].filter(([k]) => d.sites[k]).map(([k, n]) => [n, d.sites[k]]);
   const who = (f) => loc.filter(([, c]) => f(c)).map(([n]) => n);
   const climb = (c) => (c.wstar != null ? Math.max(0, (c.core || 1.4) * c.wstar - (c.sink || 1.1)) : 0);
   const most = Math.max(2, Math.ceil(loc.length / 2));
@@ -1289,7 +1289,7 @@ function render(data) {
     coast: everySite.filter((s) => s.id === "wellfleet"),
     /* SD mountain in a fixed order: Little Black, Blossom, Elsinore, Laguna/Horse, Otay, Whale's V (others after) */
     mtn: everySite.filter((s) => s.id !== "wellfleet" && !TRIPS.has(s.id))
-      .sort((x, y) => { const O = ["mttom", "brace", "ellenville", "greylock", "cannon"], ix = O.indexOf(x.id), iy = O.indexOf(y.id);
+      .sort((x, y) => { const O = ["mttom", "brace", "ellenville", "greylock", "ascutney", "cannon"], ix = O.indexOf(x.id), iy = O.indexOf(y.id);
         return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); }),
     trips: TRIP_ORDER.map((id) => everySite.find((s) => s.id === id)).filter(Boolean),
   };
@@ -1418,9 +1418,9 @@ const launchOf = (c) => {
   return c.launch_name ? nm(c.launch_name) : "";
 };
 /* what a closed day shows: the home sites and Torrey with their number, then any other XC site */
-const SD_SITES = new Set(["wellfleet", "mttom", "cannon", "brace", "ellenville", "greylock"]);   // the club sites: always listed
+const SD_SITES = new Set(["wellfleet", "mttom", "cannon", "brace", "ellenville", "greylock", "ascutney"]);   // the club sites: always listed
 const DAY_COLOUR = true;    // the day colour shows as a stripe on the left edge; the cards stay silver
-const DAY_SITES = new Set(["mttom", "cannon", "brace", "ellenville", "greylock"]);   // the inland sites light the day box
+const DAY_SITES = new Set(["mttom", "cannon", "brace", "ellenville", "greylock", "ascutney"]);   // the inland sites light the day box
 const DAY_WORD = { 1: "No-go", 2: "Marginal", 3: "Site fly", 4: "XC", 5: "Great XC" };
 const DAY_LT = new Set([2, 3]);   // light chip colours (orange, yellow) take dark text   // the sites that set a day's colour
 const TRIP_IDS = new Set([]);
@@ -1678,7 +1678,7 @@ function siteRow(d, s, i, kind) {
 
 /* region thermals (time x height panel, pure model) inside each site's third level; ?therm=0 hides it */
 const THERM = !/[?&]therm=0/.test(location.search);
-const SITE_REGION = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock" };
+const SITE_REGION = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock", ascutney: "ascutney" };
 let REGIONS_D = null;
 if (THERM) fetch(`data/region/regions.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { REGIONS_D = j; }).catch(() => {});
 /* which thermal chart this device shows: classic or detailed (a per-device choice, under the chart) */

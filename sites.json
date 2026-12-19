@@ -644,7 +644,20 @@
       "min_mph": 0,
       "gust_mph": 20,
       "aloft_max_kt": 20,
-      "routes": [],
+      "routes": [
+        {
+          "to": 0,
+          "text": "north toward Vermont"
+        },
+        {
+          "to": 215,
+          "text": "south-west down the Berkshires"
+        },
+        {
+          "to": 135,
+          "text": "south-east"
+        }
+      ],
       "experimental": true,
       "id": "greylock",
       "name": "Mount Greylock",
@@ -686,9 +699,10 @@
         16
       ],
       "ok_ft": 4500,
-      "xc_top_ft": 5500,
-      "xc_span_ft": 1000,
+      "xc_top_ft": 4900,
+      "xc_span_ft": 400,
       "season_months": [
+        4,
         5,
         6,
         7,
@@ -696,8 +710,7 @@
         9,
         10
       ],
-      "season_hard": true,
-      "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). Open mid-May to late October. Wind speeds and the ideal range are estimates.",
+      "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). The park road is open mid-May to late October; pilots' flights reach into April. Wind speeds and the ideal range are estimates.",
       "launches": [
         {
           "name": "Greylock launch",
@@ -756,6 +769,167 @@
           "elev_ft": 3102
         }
       ]
+    },
+    {
+      "id": "ascutney",
+      "name": "Mount Ascutney",
+      "short": "Ascutney",
+      "tier": "main",
+      "kind": "thermal",
+      "style": "thermal",
+      "lat": 43.453972,
+      "lon": -72.456453,
+      "launch_ft": 2140,
+      "lz_ft": 900,
+      "dir": [
+        280,
+        350
+      ],
+      "cross": [
+        [
+          265,
+          280,
+          "cross-W"
+        ],
+        [
+          350,
+          5,
+          "cross-N"
+        ]
+      ],
+      "otb_from": [
+        80,
+        240
+      ],
+      "aloft_bad": [
+        80,
+        240
+      ],
+      "wind_mph": [
+        2,
+        12
+      ],
+      "min_mph": 0,
+      "gust_mph": 18,
+      "aloft_max_kt": 20,
+      "window": [
+        11,
+        17
+      ],
+      "ok_ft": 3500,
+      "xc_top_ft": 4500,
+      "xc_span_ft": 800,
+      "routes": [],
+      "experimental": true,
+      "note": "VHPA site, a lone 3,144 ft mountain above the Connecticut River valley (VT). NW paraglider launch at 2,140 ft (wind 280-350\u00b0, PG 2-12 mph, 7 ideal) and a south launch at 2,675 ft (ideal 170-195\u00b0, PG 5-12 mph, 8 ideal). Stronger days (over 10 mph) are not good days here; spring (April-May) can be strongly unstable.",
+      "launches": [
+        {
+          "name": "NW launch",
+          "lat": 43.453972,
+          "lon": -72.456453,
+          "dir": [
+            280,
+            350
+          ],
+          "ideal": [
+            300,
+            330
+          ],
+          "launch_ft": 2140,
+          "wind_mph": [
+            2,
+            12
+          ]
+        },
+        {
+          "name": "South launch",
+          "lat": 43.435921,
+          "lon": -72.449001,
+          "dir": [
+            150,
+            215
+          ],
+          "ideal": [
+            170,
+            195
+          ],
+          "launch_ft": 2675,
+          "wind_mph": [
+            5,
+            12
+          ],
+          "cross": [
+            [
+              135,
+              150,
+              "cross-SE"
+            ],
+            [
+              215,
+              230,
+              "cross-SW"
+            ]
+          ],
+          "otb_from": [
+            300,
+            60
+          ],
+          "aloft_bad": [
+            300,
+            60
+          ]
+        }
+      ],
+      "height_points": [
+        {
+          "name": "Ascutney NW launch",
+          "lat": 43.453972,
+          "lon": -72.456453
+        },
+        {
+          "name": "Ascutney summit",
+          "lat": 43.4414,
+          "lon": -72.4537,
+          "elev_ft": 3144
+        },
+        {
+          "name": "N high ground",
+          "lat": 43.52058,
+          "lon": -72.47505,
+          "elev_ft": 1475
+        },
+        {
+          "name": "E high ground",
+          "lat": 43.45441,
+          "lon": -72.29565,
+          "elev_ft": 1424
+        },
+        {
+          "name": "S high ground",
+          "lat": 43.34498,
+          "lon": -72.45465,
+          "elev_ft": 1544
+        },
+        {
+          "name": "W high ground",
+          "lat": 43.45484,
+          "lon": -72.61185,
+          "elev_ft": 1947
+        },
+        {
+          "name": "summit",
+          "lat": 43.48663,
+          "lon": -72.57465,
+          "elev_ft": 2113
+        }
+      ],
+      "map": {
+        "near": {
+          "lat": 43.4449,
+          "lon": -72.4527,
+          "span": 0.05
+        }
+      }
     }
   ]
 }

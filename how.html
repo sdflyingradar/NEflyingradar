@@ -141,14 +141,14 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 <h1>What this is <span>and how it works</span></h1>
 </header>
 <section class="how lead">
-<p><b>A quick read of New England flying for the next 7 days:</b> one score per site and day for Mount Tom, Wellfleet / White Crest Beach, Cannon Mountain, Brace Mountain, Ellenville and Mount Greylock, so you see which day and which site deserve a closer look.</p>
+<p><b>A quick read of New England flying for the next 7 days:</b> one score per site and day for Mount Tom, Wellfleet / White Crest Beach, Cannon Mountain, Brace Mountain, Ellenville, Mount Greylock and Mount Ascutney, so you see which day and which site deserve a closer look.</p>
 <p><b>On your phone:</b> put it on your home screen and it opens like an app. <a href="#" data-install>How to install it</a> (iPhone and Android work differently).</p>
 <p><b>Optimistic on purpose, and not locally tuned yet:</b> it shows how good a day <i>can</i> be. The site facts come from the clubs' and sites' own pages; the scoring engine comes from SD Flying Radar, where it was tuned against San Diego pilots' tools and reports. Here it still needs local pilots' reads. Always check the real forecast, the site rules and conditions on launch.</p>
 </section>
 
 <h2 id="sites">Where the radar looks</h2>
 <section class="intro" id="where">
-<p>At each site the radar reads the launch wind, scored against the launch window (the wedge), the top of lift at the red points, and the SkyGram over the dashed area. Height points sit on the highest ground within 3 km of a point 10 km north, east, south and west at Mt. Tom, Cannon, Brace, Ellenville and Greylock, plus the two highest summits within 12 km you reach on a good day; at Wellfleet on the dune crest 2 and 4 km north and south, the two ways you fly the ridge.</p>
+<p>At each site the radar reads the launch wind, scored against the launch window (the wedge), the top of lift at the red points, and the SkyGram over the dashed area. Height points sit on the highest ground within 3 km of a point 10 km north, east, south and west at Mt. Tom, Cannon, Brace, Ellenville, Greylock and Ascutney (with its summit), plus the two highest summits within 12 km you reach on a good day; at Wellfleet on the dune crest 2 and 4 km north and south, the two ways you fly the ridge.</p>
 <div class="wkey">
   <span><i style="background:#2f9e57"></i>wind window: well inside</span>
   <span><i style="background:#e2bf12"></i>outer 20°</span>
@@ -233,7 +233,7 @@ figure.site.wide { grid-column: span 2; } figure.site.wide svg { overflow: hidde
 
 <h2>The sites</h2>
 <section class="how">
-<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b> and <b>Mount Greylock</b> are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Wellfleet, Cannon and Greylock show no-go outside the seasons their rules allow flying (Wellfleet Oct 2 – Apr 14; Cannon only while the tram runs, never from the last ski day to May 27; Greylock mid-May to late October). Brace and Ellenville are tuned against pilots' flights like Mt. Tom; Greylock still runs on estimates. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
+<p><b>Mount Tom</b>, <b>Cannon Mountain</b>, <b>Brace Mountain</b>, <b>Ellenville</b>, <b>Mount Greylock</b> and <b>Mount Ascutney</b> (NW and S launches) are rated as thermal sites with ridge soaring; <b>Wellfleet</b> as a coastal ridge. Wellfleet and Cannon show no-go outside the seasons their rules allow flying (Wellfleet Oct 2 – Apr 14; Cannon only while the tram runs, never from the last ski day to May 27). Brace, Ellenville and Greylock are tuned against pilots' flights like Mt. Tom; Ascutney still runs on estimates. The radar knows nothing about ratings, memberships, airspace or site rules: get those from the club.</p>
 </section>
 
 <h2>Models</h2>
@@ -358,7 +358,7 @@ function facts(s, M, R) {
   (s.launches || []).forEach((L) => rows.push([L.name, `<code>${ll(L.lat, L.lon)}</code><br>wind ${comp(L.dir[0])}–${comp(L.dir[1])} (${L.dir[0]}–${L.dir[1]}°)${L.ideal ? `, ideal ${L.ideal[0]}–${L.ideal[1]}°` : ""}${/estimate/.test(L.name) ? ' <span class="est">position estimated</span>' : ""}`]));
   rows.push(["Launch height", `${s.launch_ft.toLocaleString()} ft`]);
   rows.push(["Wind (PG)", `${s.wind_mph[0]}–${s.wind_mph[1]} mph`]);
-  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27", greylock: "mid-May to late October", brace: "March to November" };
+  const SEASON = { wellfleet: "October 2 – April 14 only (Town of Wellfleet)", cannon: "only while the tram runs; never from the last ski day to May 27", greylock: "April to October (park road mid-May to late October)", brace: "March to November" };
   if (SEASON[s.id]) rows.push(["Season", SEASON[s.id]]);
   const hp = (s.height_points || []).map((p) => `<li>${esc(p.name.replace(/ high ground$/, " (highest ground near 10 km out)"))}${p.elev_ft ? ` · ${p.elev_ft.toLocaleString()} ft` : ""} <code>${ll(p.lat, p.lon)}</code></li>`).join("");
   const pr = R ? (R.points || []).map((p) => `<li>${esc(p.name)} <code>${ll(p.lat, p.lon)}</code>${p.elev_ft != null ? ` · model ground ${p.elev_ft.toLocaleString()} ft` : ""}</li>`).join("") : "";
@@ -373,7 +373,7 @@ function facts(s, M, R) {
     const get = async (u) => (await fetch(u + "?t=" + Date.now(), { cache: "no-store" })).json();
     const [S, M] = await Promise.all([get("sites.json"), get("assets/maps/maps.json")]);
     let RG = {}; try { (await get("data/region/regions.json")).regions.forEach((r) => { RG[r.id] = r; }); } catch (e) {}
-    const AREA = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock" };
+    const AREA = { mttom: "valley", wellfleet: "cape", cannon: "whites", brace: "taconic", ellenville: "gunks", greylock: "greylock", ascutney: "ascutney" };
     const sites = S.sites.filter((s) => M[s.id]);
     document.getElementById("wjump").innerHTML = sites.map((s) => `<a href="#map-${esc(s.id)}">${esc(s.short)}</a>`).join("");
     document.getElementById("wsites").innerHTML = sites.map((s) => {

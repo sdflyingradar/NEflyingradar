@@ -37,6 +37,8 @@ REGIONS = [
      "points": [("Ellenville launch", 41.6726, -74.4032), ("Ellenville", 41.717, -74.396), ("Kerhonkson", 41.775, -74.299), ("Wurtsboro", 41.577, -74.487)]},
     {"id": "greylock", "name": "Greylock", "poly": [[42.82, -73.36], [42.82, -72.98], [42.46, -72.98], [42.46, -73.36]],
      "points": [("Greylock", 42.637, -73.1674), ("Adams", 42.624, -73.118), ("North Adams", 42.700, -73.108), ("Williamstown", 42.712, -73.204), ("Lanesborough", 42.517, -73.228)]},
+    {"id": "ascutney", "name": "Ascutney", "poly": [[43.63, -72.66], [43.63, -72.26], [43.27, -72.26], [43.27, -72.66]],
+     "points": [("Ascutney", 43.453972, -72.456453), ("Windsor", 43.480, -72.385), ("Springfield", 43.298, -72.482), ("Claremont", 43.377, -72.347), ("Woodstock", 43.624, -72.519)]},
 ]
 LEVELS = [975, 950, 925, 900, 875, 850, 700, 500]   # every 25 hPa (~700-800 ft) through the launch-to-top-of-lift band, then 700 and 500
 STD_HEIGHT_M = {1000: 110, 975: 320, 950: 540, 925: 760, 900: 990, 875: 1220, 850: 1460, 800: 1950, 700: 3010, 600: 4210, 500: 5570}
@@ -676,7 +678,7 @@ def finish(by_day, today):
 
 
 # quiet reference lines in the panel: the region's launches (from the radar's sites.json), or a peak where it has none
-REGION_SITES = {"valley": ["mttom"], "cape": ["wellfleet"], "whites": ["cannon"], "taconic": ["brace"], "gunks": ["ellenville"], "greylock": ["greylock"]}
+REGION_SITES = {"valley": ["mttom"], "cape": ["wellfleet"], "whites": ["cannon"], "taconic": ["brace"], "gunks": ["ellenville"], "greylock": ["greylock"], "ascutney": ["ascutney"]}
 REGION_PEAK = {"palomar": ("Palomar Mtn", 6140), "palmsj": ("San Jacinto Pk", 10834)}
 
 

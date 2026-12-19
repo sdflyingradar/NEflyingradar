@@ -154,5 +154,31 @@
   "max_ft": 3493,
   "contour_ft": 50,
   "bold_ft": 250
+ },
+ "ascutney": {
+  "img": "assets/maps/ascutney.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -72.626453,
+  "lon1": -72.286453,
+  "lat1": 43.57725368433452,
+  "lat0": 43.33043848315125,
+  "min_ft": 282,
+  "max_ft": 3130,
+  "contour_ft": 100,
+  "bold_ft": 500
+ },
+ "ascutney_near": {
+  "img": "assets/maps/ascutney_near.jpg",
+  "w": 1100,
+  "h": 1100,
+  "lon0": -72.4777,
+  "lon1": -72.42769999999999,
+  "lat1": 43.4630481771551,
+  "lat0": 43.426746376725,
+  "min_ft": 645,
+  "max_ft": 3143,
+  "contour_ft": 50,
+  "bold_ft": 250
  }
 }
