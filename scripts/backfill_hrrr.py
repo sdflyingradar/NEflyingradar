@@ -70,7 +70,8 @@ def fetch(ym):
     CACHE.mkdir(parents=True, exist_ok=True)
     with gzip.open(out, "wt") as fh:
         json.dump({"ids": [s["id"] for s in sites], "data": data}, fh, separators=(",", ":"))
-    print(f"{ym}: {len(data)} points, about {bf.om_weight(url):.0f} weighted calls")
+    ndays = (last - first).days + 1 + LEAD
+    print(f"{ym}: {len(data)} points, about {len(sites) * max(1, len(hv) / 10) * max(1, ndays / 14):.0f} weighted calls")
 
 
 def cut(d, keep):
