@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T17:27+00:00",
+ "generated": "2026-12-20T18:14+00:00",
  "sample": false,
  "calib": {},
  "rrfs_bias_ft": {
@@ -27369,22 +27369,22 @@
  },
  "log": [
   "HRRR: ncep_hrrr_conus rejected (429 Daily API request limit exceeded. Please try again tomorrow.)",
-  "HRRR: using the last good run, fetched 1.6 h ago",
+  "HRRR: using the last good run, fetched 2.3 h ago",
   "RRFS: ncep_rrfs_conus rejected (429 Daily API request limit exceeded. Please try again tomorrow.)",
-  "RRFS: using the last good run, fetched 1.6 h ago",
-  "GFS: using the last good run, fetched 1.6 h ago",
-  "ECMWF: using the last good run, fetched 17.0 h ago",
-  "ICON: using the last good run, fetched 17.0 h ago",
-  "ens GFS ens: using the last good run, fetched 1.6 h ago",
-  "ens ECMWF ens: using the last good run, fetched 1.6 h ago",
-  "ens ICON ens: using the last good run, fetched 1.5 h ago",
+  "RRFS: using the last good run, fetched 2.3 h ago",
+  "GFS: using the last good run, fetched 2.3 h ago",
+  "ECMWF: using the last good run, fetched 17.8 h ago",
+  "ICON: using the last good run, fetched 17.8 h ago",
+  "ens GFS ens: using the last good run, fetched 2.3 h ago",
+  "ens ECMWF ens: using the last good run, fetched 2.3 h ago",
+  "ens ICON ens: using the last good run, fetched 2.3 h ago",
   "NWS AFD: ok",
   "clouds HRRR: failed (429 Daily API request limit exceeded. Please try again tomorrow.)",
-  "clouds HRRR: using the last good run, fetched 11.5 h ago",
+  "clouds HRRR: using the last good run, fetched 12.2 h ago",
   "clouds RRFS: failed (429 Daily API request limit exceeded. Please try again tomorrow.)",
-  "clouds RRFS: using the last good run, fetched 11.5 h ago",
-  "clouds ECMWF: using the last good run, fetched 17.0 h ago",
-  "clouds ICON: using the last good run, fetched 17.0 h ago",
+  "clouds RRFS: using the last good run, fetched 12.2 h ago",
+  "clouds ECMWF: using the last good run, fetched 17.7 h ago",
+  "clouds ICON: using the last good run, fetched 17.7 h ago",
   "wind: GFS and ICON use ECMWF's winds where RRFS and ECMWF overlap",
   "Open-Meteo: about 0 weighted calls this run"
  ],
@@ -28547,7 +28547,7 @@
      -72.55587
     ]
    ],
-   "note": "cached, fetched 17 h ago"
+   "note": "cached, fetched 18 h ago"
   },
   {
    "name": "ICON",
@@ -28837,7 +28837,7 @@
      -72.55587
     ]
    ],
-   "note": "cached, fetched 17 h ago"
+   "note": "cached, fetched 18 h ago"
   },
   {
    "name": "GFS ens",
@@ -29026,7 +29026,7 @@
    "id": "AFD BOX",
    "status": "ok",
    "run": "2026-12-20T10:57:00+00:00",
-   "fetched": "2026-12-20T17:27+00:00",
+   "fetched": "2026-12-20T18:13+00:00",
    "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
   },
   {
@@ -29036,7 +29036,7 @@
    "id": "cloud_cover_mid/high",
    "status": "ok",
    "run": null,
-   "fetched": "2026-12-20T17:27+00:00",
+   "fetched": "2026-12-20T18:14+00:00",
    "url": "https://open-meteo.com/en/docs"
   }
  ],
@@ -31321,8 +31321,8 @@
        ]
       }
      },
-     "was": 1.0,
-     "trend": 0.3
+     "was": 1.1,
+     "trend": 0.2
     }
    },
    "regime": null,
@@ -33209,8 +33209,8 @@
        ]
       }
      },
-     "was": 1.1,
-     "trend": 0.3
+     "was": 1.0,
+     "trend": 0.4
     },
     "ascutney": {
      "rating": 1.21,
@@ -38168,7 +38168,7 @@
       {
        "k": "Wind 1 pm",
        "v": "S 61g159",
-       "sub": "later S 47g142 \u00b7 blown out",
+       "sub": "later S 47g142 \u00b7 too cross",
        "q": 0.0
       },
       {
@@ -38631,7 +38631,7 @@
       {
        "k": "Wind 1 pm",
        "v": "S 65g189",
-       "sub": "later S 55g346 \u00b7 blown out",
+       "sub": "later S 55g346 \u00b7 cross-SSW",
        "q": 0.0
       },
       {
@@ -42287,5 +42287,5 @@
    "rain_p": 0.0
   }
  ],
- "trend_ref": "2026-12-19T19:56+00:00"
+ "trend_ref": "2026-12-19T21:48+00:00"
 }
