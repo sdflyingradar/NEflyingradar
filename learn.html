@@ -57,7 +57,7 @@ th { color:var(--muted); font-weight:500; white-space:nowrap; }
   <h1>What the flights <span>teach</span></h1>
 </div>
 <p class="intro">Every day we have pilots' tracks for, the radar as it would have looked that day (rebuilt from HRRR history, hour by hour), next to what was flown.
-Red dots are the flights' highest point each hour; the blue columns are the radar's top of lift (what pilots should reach); the map shows each flight's path. <small>HRRR history is built from the first hours of each run, so it is a bit sharper than a real morning forecast. No pilot names, gliders or positions are shown.</small></p>
+Dots are the flights' highest point each hour within 10 km of launch (the site area); the blue columns are the radar's top of lift (what pilots should reach); the map shows each flight's path. <small>HRRR history is built from the first hours of each run, so it is a bit sharper than a real morning forecast. No pilot names, gliders or positions are shown.</small></p>
 
 <section class="sum" id="sum"></section>
 <h2>What we learn</h2>
@@ -67,7 +67,7 @@ Red dots are the flights' highest point each hour; the blue columns are the rada
 <div class="bar" id="filters"></div>
 <div class="key">
   <span><i style="background:#2f6f9a"></i>radar top of lift (darker = better hour)</span>
-  <span><i style="background:var(--red);border-radius:50%"></i>flights' highest point each hour</span>
+  <span><i style="background:var(--red);border-radius:50%"></i>flights' highest point each hour, within 10 km of launch</span>
   <span><i style="background:none;border-top:2px dashed #888;height:0;width:14px"></i>the site's heights for a 3, 4 and 5</span>
   <span>arrows: wind by height (points downwind), mph</span>
 </div>
@@ -83,7 +83,7 @@ const RCOL = (r) => r >= 4 ? "#2e8b57" : r >= 3 ? "#7cb342" : r >= 2 ? "#e0a000"
 const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const dname = (d) => d == null ? "" : DIRS[Math.round(d / 22.5) % 16];
 const bestFl = (d) => d.flights[0] || {};
-const maxAlt = (d) => Math.max(0, ...d.flights.map((f) => f.max_alt_ft || 0));
+const maxAlt = (d) => Math.max(0, ...d.flights.map((f) => f.area_max_ft || 0));      // the best climb within 10 km of launch (the site area)
 const isXC = (d) => (bestFl(d).max_dist_km || 0) >= 40;
 const fmtDate = (s) => new Date(s + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 const med = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? (b.length % 2 ? b[(b.length - 1) / 2] : (b[b.length / 2 - 1] + b[b.length / 2]) / 2) : null; };
@@ -113,8 +113,8 @@ function summary() {
   const p2 = DAYS.map((d) => ({ x: d.rating, y: bestFl(d).max_dist_km || 0, c: SITE_COL[d.site], t: `${d.name} ${d.date}: rated ${d.rating.toFixed(1)}, ${Math.round(bestFl(d).max_dist_km || 0)} km` }));
   const ymax = Math.ceil(Math.max(...p1.map((p) => p.y), ...p1.map((p) => p.x)) / 1000) * 1000;
   $("#sum").innerHTML = `
-    <figure><figcaption><b>Radar's top of lift vs. how high pilots got</b><span>Each dot is one flying day. Above the line: pilots climbed higher than the radar said.</span></figcaption>
-      ${scatter({ pts: p1, xr: [2000, ymax], yr: [2000, ymax], xl: "radar top of lift (ft)", yl: "highest point flown (ft)", diag: true })}${siteKey()}</figure>
+    <figure><figcaption><b>Radar's top of lift vs. how high pilots got near the site</b><span>Each dot is one flying day: the best climb within 10 km of launch. Above the line: higher than the radar said.</span></figcaption>
+      ${scatter({ pts: p1, xr: [2000, ymax], yr: [2000, ymax], xl: "radar top of lift (ft)", yl: "best climb near the site (ft)", diag: true })}${siteKey()}</figure>
     <figure><figcaption><b>Radar rating vs. distance flown</b><span>Right and high is a good call; XC days rated low are the misses to learn from.</span></figcaption>
       ${scatter({ pts: p2, xr: [1, 5], yr: [0, Math.ceil(Math.max(...p2.map((p) => p.y)) / 50) * 50], xl: "radar rating", yl: "best distance from launch (km)", hline: 40, hlab: "XC (40 km)" })}${siteKey()}</figure>`;
 }
@@ -123,7 +123,7 @@ function lessons() {
   const off = DAYS.filter((d) => d.top_ft && maxAlt(d)).map((d) => maxAlt(d) - d.top_ft);
   const mae = off.reduce((a, b) => a + Math.abs(b), 0) / off.length;
   L.push(Math.abs(med(off)) < 400
-    ? `<b>The radar's heights are what pilots reach.</b> Raw HRRR runs about 1,600 ft under pilots' best climbs at every site (Greylock 2,000, Cannon 1,400), on weak and strong days alike, so the radar adds each site's gap. Now the best climb of the day lands a median ${med(off) >= 0 ? "+" : ""}${Math.round(med(off) / 100) * 100} ft from the radar's top, typically within ±${Math.round(mae / 100) * 100} ft.`
+    ? `<b>The radar's heights are what pilots reach.</b> Within 10 km of launch, raw HRRR runs about 1,000 ft under pilots' best climb (Brace 500 ft, Mt. Tom and Greylock 1,200 ft), on weak and strong days alike, so the radar adds each site's gap. Now the best climb near the site lands a median ${med(off) >= 0 ? "+" : ""}${Math.round(med(off) / 100) * 100} ft from the radar's top, typically within ±${Math.round(mae / 100) * 100} ft.`
     : `<b>Pilots climb above the radar's top of lift.</b> The best climb of the day was a median ${med(off) >= 0 ? "+" : ""}${(Math.round(med(off) / 100) * 100).toLocaleString()} ft over the radar's top.`);
   L.push(`<b>XC days rate higher than local days.</b> XC days (${xc.length}) have a median rating of ${med(xc.map((d) => d.rating)).toFixed(1)}; local flights (${loc.length}) ${med(loc.map((d) => d.rating)).toFixed(1)}. ${xc.filter((d) => d.rating >= 3).length} of ${xc.length} XC days are rated 3 or more.`);
   const w = xc.filter((d) => d.tags.includes("windy"));
@@ -134,7 +134,7 @@ function lessons() {
     const o = DAYS.filter((d) => d.site === s && d.top_ft && maxAlt(d)).map((d) => maxAlt(d) - d.top_ft);
     return o.length ? `${DAYS.find((d) => d.site === s).name} ${med(o) >= 0 ? "+" : ""}${(Math.round(med(o) / 100) * 100).toLocaleString()} ft (${o.length})` : null;
   }).filter(Boolean);
-  L.push(`<b>Best climb vs. the radar's top, by site</b> (median, days): ${sites.join(" · ")}.`);
+  L.push(`<b>Best climb near the site vs. the radar's top, by site</b> (median, days): ${sites.join(" · ")}.`);
   $("#lessons").innerHTML = L.map((x) => `<li>${x}</li>`).join("");
 }
 
@@ -187,7 +187,7 @@ function skygram(d) {
     const c = sp >= 25 ? "#b3261e" : sp >= 15 ? "#e07b00" : "#46525e", cx = X(x.h) + cw / 2 + 9, cy = Y(z), r = (dir + 180) % 360;
     o.push(`<g transform="translate(${cx} ${cy}) rotate(${r})"><line x1="0" y1="6" x2="0" y2="-6" stroke="${c}" stroke-width="1.6"/><path d="M0 -8 L-3.2 -3 L3.2 -3 Z" fill="${c}"/></g><text x="${cx + 6}" y="${cy + 3.5}" font-size="9" fill="${c}">${sp}</text>`); }));
   // flights: highest point each hour
-  d.flights.forEach((f, k) => { const pts = Object.entries(f.hourly_max_ft || {}).map(([hh, v]) => [+hh + 0.5, v]).filter(([t]) => t > h0 && t < h1);
+  d.flights.forEach((f, k) => { const pts = Object.entries(f.area_hourly_ft || f.hourly_max_ft || {}).map(([hh, v]) => [+hh + 0.5, v]).filter(([t]) => t > h0 && t < h1);
     const fc = FCOL[k % FCOL.length];
     if (pts.length > 1) o.push(`<polyline points="${pts.map(([t, v]) => `${X(t)},${Y(v)}`).join(" ")}" fill="none" stroke="${fc}" stroke-width="1.6" opacity=".85"/>`);
     pts.forEach(([t, v]) => o.push(`<circle cx="${X(t)}" cy="${Y(v)}" r="${k ? 3.4 : 4.2}" fill="${fc}" stroke="#fff" stroke-width="1"><title>${Math.floor(t)}:00 hour: ${ft(v)}</title></circle>`));
@@ -201,7 +201,7 @@ function skygram(d) {
 function dayCard(d) {
   const tags = d.tags.map((t) => `<span class="tag ${t === "windy" ? "windy" : ""}">${esc(t)}</span>`).join("");
   const xc = isXC(d) ? `<span class="tag xc">XC ${Math.round(bestFl(d).max_dist_km)} km</span>` : "";
-  const fl = d.flights.map((f, i) => `<tr><td><i style="display:inline-block;width:10px;height:3px;background:${FCOL[i % FCOL.length]};vertical-align:3px;margin-right:5px"></i>${f.max_dist_km != null ? Math.round(f.max_dist_km) + " km" : "–"}</td><td>${ft(f.max_alt_ft)}</td><td>${f.takeoff || "–"}${f.landing ? "–" + f.landing : ""}</td><td>${f.best_climb_ms ? f.best_climb_ms + " m/s" : "–"}</td></tr>`).join("");
+  const fl = d.flights.map((f, i) => `<tr><td><i style="display:inline-block;width:10px;height:3px;background:${FCOL[i % FCOL.length]};vertical-align:3px;margin-right:5px"></i>${f.max_dist_km != null ? Math.round(f.max_dist_km) + " km" : "–"}</td><td>${ft(f.area_max_ft)}</td><td>${ft(f.max_alt_ft)}</td><td>${f.takeoff || "–"}${f.landing ? "–" + f.landing : ""}</td><td>${f.best_climb_ms ? f.best_climb_ms + " m/s" : "–"}</td></tr>`).join("");
   const why = d.adj.length ? `<ul class="why">${d.adj.map(([t, v]) => `<li>${esc(t)} <span style="color:var(--muted)">${v > 0 ? "+" : ""}${v}</span></li>`).join("")}</ul>` : `<span class="empty">nothing taken off</span>`;
   return `<article class="day"><div class="dh"><b>${esc(d.name)}</b><span class="when">${fmtDate(d.date)}</span>
       <span class="badge" style="background:${RCOL(d.rating)}">${d.rating.toFixed(1)}</span><span class="lbl">${esc(d.label)}</span>${xc}${tags}</div>
@@ -212,7 +212,7 @@ function dayCard(d) {
           <tr><th>Thermal strength</th><td>${d.wstar != null ? d.wstar + " m/s (w*)" : "–"}</td></tr>
           <tr><th>Site's 3 / 4 / 5</th><td>${ft(d.ok_ft)} / ${ft(d.xc_ft)} / ${ft(d.great_ft)}</td></tr></table></div>
         <div><h3>What changed the score</h3>${why}</div>
-        <div><h3>Flown (${d.flights.length})</h3>${flightMap(d)}<table><tr><th>Distance</th><th>Highest</th><th>In the air</th><th>Best climb</th></tr>${fl}</table></div>
+        <div><h3>Flown (${d.flights.length})</h3>${flightMap(d)}<table><tr><th>Distance</th><th>Highest near site</th><th>Highest</th><th>In the air</th><th>Best climb</th></tr>${fl}</table></div>
       </div></div></article>`;
 }
 function filters() {
