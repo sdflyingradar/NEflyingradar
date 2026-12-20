@@ -2577,7 +2577,8 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 caps.append((4.24, f"below {great_ft:,.0f} ft: 4 at most"))
             # a 5 also needs the wind blowing nicely into the launch for most of the window: light air from any
             # side, or a cross wind, is launchable but makes it a 4 at most (thermal sites; Torrey has its own rules)
-            if s.get("style") in ("thermal", "window") and D and rating >= 4.5:
+            # (NE: not used; light air on launch didn't stop the 100 km+ days at Ascutney and Greylock)
+            if s.get("style") in ("thermal", "window") and D and rating >= 4.5 and not WIND_SOFT:
                 into = sum(model_weight(k, D) * a.get("into", 0) for k, a in D.items()) / (sum(model_weight(k, D) for k in D) or 1)
                 if into < 0.5:
                     caps.append((4.24, "a 5 needs a breeze into launch: 4 at most"))
@@ -2727,7 +2728,9 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 if rating > cap_v:
                     r0 = rating; rating = cap_v; note_adj(cap_l, r0)
             # a 5 is a clean day: any deduction above (rain, cloud, gusts, wind, direction) makes it a 4 at most
-            if rating >= 4.5 and any(v < 0 for _, v in adj):
+            # (NE: small nicks don't count; on the IGC flight days the -0.3 "wind at the edge of the launch window"
+            # alone held 100-180 km days at 4. It takes half a point or more of deductions)
+            if rating >= 4.5 and (sum(-v for _, v in adj if v < 0) >= 0.5 if WIND_SOFT else any(v < 0 for _, v in adj)):
                 r0 = rating; rating = 4.24; note_adj("a 5 needs a clean day: 4 at most", r0)
             if ens_r:
                 shift = rating - median(ens_r)
