@@ -269,7 +269,21 @@ TUNE = {"cape": {"frac": 0.30}}
 
 
 def tune(rid):
-    return {**TUNE_DEFAULT, **TUNE.get(rid, {})}
+    return {**TUNE_DEFAULT, **TUNE.get(rid, {}), "flown_m": _flown_m(rid)}
+
+
+_FLOWN = {}
+def _flown_m(rid):
+    """The region's site's top_flown_ft (sites.json) in metres: pilots climb that much above the models' usable top
+    (IGC flight days), so the SkyGram shows the same heights as the site cards."""
+    if not _FLOWN:
+        try:
+            from pathlib import Path
+            for s in json.loads((Path(__file__).resolve().parents[2] / "sites.json").read_text())["sites"]:
+                _FLOWN[s["id"]] = (s.get("top_flown_ft") or 0) / 3.28084
+        except Exception:  # noqa: BLE001
+            _FLOWN["_"] = 0
+    return max([_FLOWN.get(s, 0) for s in REGION_SITES.get(rid, [])] or [0])
 
 
 # this morning's weather balloons: each region blends the closest one that flew today into today's mixing depth
@@ -397,6 +411,10 @@ def point_hour(h, i, elev_m, tn=None, snd=None):
     ctop = (base + min(2500.0, 300.0 + cape * 1.0)) if cu else None   # shallow cu, deeper with CAPE (m)
     if base is not None:
         usable = min(usable, base)
+    usable += tn.get("flown_m", 0)            # what pilots really reach (top_flown_ft), as on the site cards
+    if base is not None:                      # the model's cloud base runs low by about as much (pilots climb above it)
+        base += tn.get("flown_m", 0)
+        ctop = ctop + tn.get("flown_m", 0) if ctop is not None else None
     climb = max(0.0, 1.4 * wstar - 1.1 + tn["climb_off"])
     return {"climb_off": tn["climb_off"], "t": t2, "td": td, "wstar": wstar, "climb": climb, "top": usable, "base": base, "cu": cu, "ctop": ctop,
             "zi": zi, "elev": elev_m, "cape": at(h, "cape", i) or 0, "rain": max(0.0, at(h, "precipitation", i) or 0),

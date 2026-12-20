@@ -47,7 +47,7 @@
         11,
         17
       ],
-      "xc_top_ft": 3500,
+      "xc_top_ft": 5100,
       "xc_span_ft": 1000,
       "routes": [
         {
@@ -63,7 +63,7 @@
         {
           "from": 40,
           "to": 160,
-          "below_ft": 3500,
+          "below_ft": 5100,
           "why": "Westover Class D airspace (surface to 2,700 ft) east of the ridge"
         }
       ],
@@ -149,8 +149,9 @@
       "map": {
         "airspace_side": "E"
       },
-      "ok_ft": 2500,
-      "glass_off": true
+      "ok_ft": 4100,
+      "glass_off": true,
+      "top_flown_ft": 1600
     },
     {
       "id": "wellfleet",
@@ -308,7 +309,7 @@
         11,
         16
       ],
-      "xc_top_ft": 5400,
+      "xc_top_ft": 6800,
       "xc_span_ft": 800,
       "routes": [
         {
@@ -364,10 +365,11 @@
           "elev_ft": 1997
         }
       ],
-      "ok_ft": 5000,
+      "ok_ft": 6400,
       "map": {
         "area_span": 0.26
-      }
+      },
+      "top_flown_ft": 1400
     },
     {
       "tier": "main",
@@ -426,8 +428,8 @@
         11,
         17
       ],
-      "ok_ft": 3500,
-      "xc_top_ft": 4200,
+      "ok_ft": 5100,
+      "xc_top_ft": 5800,
       "xc_span_ft": 600,
       "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 230-310\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm.",
       "launches": [
@@ -490,7 +492,8 @@
       ],
       "map": {
         "area_span": 0.26
-      }
+      },
+      "top_flown_ft": 1600
     },
     {
       "tier": "main",
@@ -549,8 +552,8 @@
         11,
         17
       ],
-      "ok_ft": 2700,
-      "xc_top_ft": 4000,
+      "ok_ft": 4300,
+      "xc_top_ft": 5600,
       "xc_span_ft": 1000,
       "note": "Shawangunk ridge above Ellenville, NY. West-facing launch at about 1,360 ft; wind WSW through N (about 250-020\u00b0, from the site listing's dial). Wind speeds and the ideal range are estimates. Can be rough, more so in northerly wind.",
       "launches": [
@@ -613,7 +616,8 @@
       ],
       "map": {
         "area_span": 0.26
-      }
+      },
+      "top_flown_ft": 1600
     },
     {
       "tier": "main",
@@ -676,8 +680,8 @@
         11,
         16
       ],
-      "ok_ft": 4500,
-      "xc_top_ft": 4900,
+      "ok_ft": 6500,
+      "xc_top_ft": 6900,
       "xc_span_ft": 600,
       "note": "Summit of Mt. Greylock, MA (state reservation). Southeast-facing launch at about 3,455 ft; flown in south to northeast wind (about 020-200\u00b0, from the site listing). Wind speeds and the ideal range are estimates.",
       "launches": [
@@ -746,7 +750,8 @@
       ],
       "map": {
         "area_span": 0.26
-      }
+      },
+      "top_flown_ft": 2000
     },
     {
       "id": "ascutney",
@@ -794,8 +799,8 @@
         11,
         17
       ],
-      "ok_ft": 3500,
-      "xc_top_ft": 4000,
+      "ok_ft": 5100,
+      "xc_top_ft": 5600,
       "xc_span_ft": 1200,
       "routes": [
         {
@@ -906,7 +911,8 @@
       ],
       "map": {
         "area_span": 0.26
-      }
+      },
+      "top_flown_ft": 1600
     }
   ]
 }

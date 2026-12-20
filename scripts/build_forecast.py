@@ -1005,6 +1005,10 @@ def score_hour(site, hr, i, levels, elev_m):
     base = z0 + 125 * max(0.0, t2 - td) if td is not None else None
     if base is not None:
         usable = min(usable, base)
+    # NE: pilots climb well above the models' usable top (IGC flight days, best climb of the day vs HRRR: median
+    # +1,600 ft, the same on weak and strong days). "top_flown_ft" adds the site's gap, so the heights shown, and the
+    # site's 3/4/5 heights in sites.json, are what pilots really reach (may sit above the model's cloud base)
+    usable += site.get("top_flown_ft", 0) / FT
     corr = (site.get("_corr") or {}).get(hr["time"][i]) if hr.get("time") else None
     if corr:                                  # highest top along the site's corridor this hour
         usable, wstar = corr[0], corr[1]
@@ -2923,7 +2927,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 "p_fly": round(p_fly, 2), "p_xc": round(p_xc, 2),
                 "agree": factors[-1]["v"], "models": {k: round(v, 1) for k, v in det_r.items()},
                 "n_members": len(cell["ens"]), "lead": lead_name,
-                "top_ft": round(top * FT, -2) if top else None, "base_ft": round(base * FT, -2) if base else None,
+                "top_ft": round(top * FT, -2) if top else None, "base_ft": round(base * FT + s.get("top_flown_ft", 0), -2) if base else None,   # the model's base runs low by about as much as its top (pilots climb above it)
                 "wstar": round(wstar, 1) if wstar is not None else None,
                 "sink": SINK, "core": CORE,
                 "sunset": fmt_clock(lead["sunset"]) if lead else None,
