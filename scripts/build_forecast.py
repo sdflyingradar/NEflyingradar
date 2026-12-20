@@ -898,6 +898,10 @@ REASON_TEXT = {
     "offshore": "offshore (Santa Ana) aloft", "lid": "low lid", "weak": "weak thermals", "cross": "cross wind", "gusty": "gusty",
 }
 GUST_WARN_MPH, GUST_NOGO_MPH = 12, 18          # thermal sites: gusty from 12 mph, too windy from 18 mph
+# NE: the best XC days here are breezy post-frontal days (14g25 on launch, 15-20 mph aloft) that pilots fly 100 km+
+# (the IGC flight days). So wind and gusts don't take the score down at the inland sites: the day gets the "windy"
+# chip instead. Only a launch wind over WIND_HARD_MPH or wind at the top of lift over TOP_HARD_MPH is still a no-go.
+WIND_SOFT, WIND_HARD_MPH, TOP_HARD_MPH = True, 25, 35
 SINK = 1.1   # paraglider sink rate in a thermal turn, m/s (about 1.0-1.2)
 # soaring (dynamic lift) at the thermal sites: a fairly steady wind straight onto the slope holds pilots up without
 # thermals, so the hour is worth at least a decent site-flying day. Graded on the launch wind: nothing at 6 mph,
@@ -1099,6 +1103,8 @@ def score_hour(site, hr, i, levels, elev_m):
         elif site["kind"] == "ridge" and (lw_mph > hi or (lg_mph is not None and lg_mph > site.get("gust_mph", 25))):
             # Torrey: over 20 mph, or gusts over 25, is simply too windy
             qx("launch", 0.0); codes.append("windy"); launch = "too windy"
+        elif WIND_SOFT and lw_mph > hi and lw_mph <= WIND_HARD_MPH:
+            codes.append("windy" if lw_mph > hi + 5 else "strong"); launch = "breezy"     # a chip, no points off
         elif lw_mph > hi + 5:
             qx("launch", 0.0); codes.append("windy"); launch = "blown out"
         elif lw_mph > hi:
@@ -1116,6 +1122,8 @@ def score_hour(site, hr, i, levels, elev_m):
     gcat = 0
     if site["kind"] != "ridge" and lg_mph is not None:
         gcat = 2 if lg_mph > GUST_NOGO_MPH else 1 if lg_mph > GUST_WARN_MPH else 0
+        if WIND_SOFT and gcat:                    # NE: gusty is a chip, not points off
+            codes.append("gusty"); gcat = 0
         if gcat == 2:
             qx("gust", 0.0); codes.append("windy"); launch = "too windy"
         elif gcat == 1:
@@ -1675,7 +1683,10 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h, core_ok=True):
         "rating": rating, "local": local, "windy_share": windy_share, "ridge10": ridge10,
         # share of the window with wind at the top of lift from behind the launch (outside its directions and its
         # cross sectors) at 10 mph or more: "over the back aloft"
-        "otb_aloft_share": (sum(1 for _, sc in win if sc.get("tw") and sc["tw"][1] * 1.15078 >= 10 and not dir_ok(site, sc["tw"][0])
+        # (NE, WIND_SOFT: only when it is 45°+ outside the launch's directions; the top-of-lift wind on a strong
+        # post-frontal day often swings a little behind the launch while pilots go XC downwind)
+        "otb_aloft_share": (sum(1 for _, sc in win if sc.get("tw") and sc["tw"][1] * 1.15078 >= 10
+                                and not any(dir_ok(site, (sc["tw"][0] + o) % 360) for o in ((-45, -30, -15, 0, 15, 30, 45) if WIND_SOFT else (0,)))
                                 and not any(wrap_in(sc["tw"][0], c[0], c[1]) for c in site.get("cross", [])))
                             / len(win)) if win else 0.0,
         # share of the window with offshore wind at the site's "offshore_nogo" speed or more below its top_ft
@@ -2568,7 +2579,12 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                     caps.append((4.24, "a 5 needs a breeze into launch: 4 at most"))
             # gusts through most of the window (thermal sites): over 10 mph windy -0.5, over 12 gusty -1,
             # over 15 strong -1.5, over 18 too windy. A mean of 10+ with gusts 15+ is 2.5 at most (strong day).
-            if s.get("kind") != "ridge" and D:
+            soft_windy = False
+            if s.get("kind") != "ridge" and D and WIND_SOFT:
+                tw = sum(model_weight(k, D) for k in D) or 1
+                gf = lambda key: sum(model_weight(k, D) * a.get(key, 0) for k, a in D.items()) / tw
+                soft_windy = gf("gust18") >= 0.3 or gf("gust_med") > 12 or gf("strong") >= 0.3
+            elif s.get("kind") != "ridge" and D:
                 tw = sum(model_weight(k, D) for k in D) or 1
                 gf = lambda key: sum(model_weight(k, D) * a.get(key, 0) for k, a in D.items()) / tw
                 if gf("gust18") >= 0.5:
@@ -2594,7 +2610,12 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             # is too windy
             tws = [(a["top_wind"], model_weight(k, D)) for k, a in D.items() if a.get("top_wind") is not None]
             tw_mph = wmedian(tws) if tws else None
-            if s.get("kind") not in ("ridge", "convergence") and D:
+            if s.get("kind") not in ("ridge", "convergence") and D and WIND_SOFT:
+                if tw_mph is not None and tw_mph > TOP_HARD_MPH:
+                    caps.append((1.4, f"wind at top of lift over {TOP_HARD_MPH} mph: too windy"))
+                elif tw_mph is not None and tw_mph > 20:
+                    soft_windy = True
+            elif s.get("kind") not in ("ridge", "convergence") and D:
                 if tw_mph is not None and tw_mph > 25:
                     caps.append((1.4, "wind at top of lift over 25 mph: too windy"))
                 elif tw_mph is not None and tw_mph > 20:
@@ -2664,11 +2685,17 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 # the hours that rate the day, models blended: blown out or over the back most of them is a no-go;
                 # less than that costs their share of the score above 1 (a strong-on-launch hour half of it),
                 # as when each model's hour was zeroed before
-                bad = bw("blown_share") + bw("otb_share")
-                if bw("blown_share") >= 0.5:
+                if WIND_SOFT:                          # breezy hours aren't zeroed (score_hour); only over the back counts
+                    bad = bw("otb_share")
+                    if bw("blown_share") + bw("strong_share") >= 0.3:
+                        soft_windy = True
+                else:
+                    bad = bw("blown_share") + bw("otb_share")
+                sw = 0.0 if WIND_SOFT else 0.5 * bw("strong_share")
+                if not WIND_SOFT and bw("blown_share") >= 0.5:
                     caps.append((1.4, "blown out on launch: too windy"))
-                elif bw("otb_share") < 0.5 and (bad + 0.5 * bw("strong_share")) >= 0.05:
-                    part = min(1.0, bad + 0.5 * bw("strong_share"))
+                elif bw("otb_share") < 0.5 and (bad + sw) >= 0.05:
+                    part = min(1.0, bad + sw)
                     lab_ = ("over the back" if bw("otb_share") >= bw("blown_share") and bw("otb_share") >= 0.5 * bw("strong_share")
                             else "blown out" if bw("blown_share") >= 0.5 * bw("strong_share") else "strong on launch")
                     r0 = rating; rating = max(1.0, rating - (rating - 1.0) * part)
@@ -2743,7 +2770,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                     tags.append("soaring")
             # a warning only (no points): windy through most of the window, whatever the direction (not Torrey,
             # which needs the wind)
-            if not ridge and D and blend({k: a.get("breezy_share", 0.0) for k, a in D.items()}) >= 0.6:
+            if not ridge and D and (soft_windy or blend({k: a.get("breezy_share", 0.0) for k, a in D.items()}) >= 0.6):
                 tags.append("windy")
             if grad_warn:
                 tags.append(grad_warn)
