@@ -104,3 +104,8 @@ Town probe points are approximate.
 - Mt. Tom live wind from the club's Holfuy station (needs its station ID).
 - Tune scores against local pilots' reports and XCSkies / SkySight.
 - Possibly its own GitHub account for full separation (see above).
+
+## 12/19 additions
+- **Wind rules (NE):** `WIND_SOFT` in build_forecast.py. At the inland sites wind and gusts no longer take points off; the day gets the "windy" chip. Still a no-go: launch wind over 25 mph or wind at the top of lift over 35 mph. Over the back aloft only counts 45°+ outside the launch window. Brace window 210–310, Ascutney NW 280–360. Reason: the IGC flight days showed the best XC days (100 km+) are breezy post-frontal days that the old SD-style gust limits called "No go".
+- **Flight-day archive:** `scripts/backfill_hrrr.py fetch-days / build-days` rebuilt the 52 IGC flight dates since 2021-03-22 from Open-Meteo's HRRR history (marked "rebuilt" in the archive index). The raw HRRR cache is in the workspace (~/hrrr_hist), not in the repo.
+- **learn.html** ("What the flights teach", linked from the admin archive): each flight day, the radar hour by hour next to the flights. Data: data/learn.json, made in the workspace from the private flight files (no names, gliders or positions).
