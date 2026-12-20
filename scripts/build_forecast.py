@@ -907,6 +907,7 @@ SINK = 1.1   # paraglider sink rate in a thermal turn, m/s (about 1.0-1.2)
 # thermals, so the hour is worth at least a decent site-flying day. Graded on the launch wind: nothing at 6 mph,
 # full from 9 to 14 mph, nothing again at 18; less when the gusts run above the mean (4 mph over it), none at 8 over
 SOAR_R = 2.8
+SOAR_R_NE = 3.2          # NE: a good soaring hour (wind 9-14 mph straight in) is a site-fly day, a 3
 SOAR_MPH = (6.0, 9.0, 14.0, 18.0)
 SOAR_SPREAD = 4.0
 XC_MIN_CLIMB = 1.0   # XC needs at least this climb rate (m/s) in the core
@@ -1221,10 +1222,11 @@ def score_hour(site, hr, i, levels, elev_m):
         a0, a1, b1, b0 = SOAR_MPH
         soar_s = clamp((lw_mph - a0) / (a1 - a0)) if lw_mph < a1 else 1.0 if lw_mph <= b1 else clamp((b0 - lw_mph) / (b0 - b1))
         spread = (lg_mph - lw_mph) if lg_mph is not None else 0.0
-        if spread > SOAR_SPREAD:
-            soar_s *= clamp(1 - (spread - SOAR_SPREAD) / 4.0)
+        sp_ok = SOAR_SPREAD + (4.0 if WIND_SOFT else 0.0)   # NE: HRRR's gusts run high (Mt. Tom 2026-12-19, 12g19: a fine soaring day)
+        if spread > sp_ok:
+            soar_s *= clamp(1 - (spread - sp_ok) / 4.0)
         q_dyn = q / qp.get("lowlift", 1.0) if qp.get("lowlift", 1.0) > 1e-6 else q
-        soar_r = 1.0 + (SOAR_R - 1.0) * soar_s * clamp(q_dyn / 0.6)
+        soar_r = 1.0 + ((SOAR_R_NE if WIND_SOFT else SOAR_R) - 1.0) * soar_s * clamp(q_dyn / 0.6)
     glass = (on is True and lw_mph is not None and 5 <= lw_mph <= 13 and cape < 500
              and not bad_dir and (a_max is None or a_max <= site["aloft_max_kt"]))
     dbg = {"z0": round(z0 * FT), "t2": round(t2, 1), "td": round(td, 1) if td is not None else None,
