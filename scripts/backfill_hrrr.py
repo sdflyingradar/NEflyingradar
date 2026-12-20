@@ -63,7 +63,7 @@ def _fetch(tag, first, last, sites, out):
                                       for s in sites)
         url = BASE + "?" + urllib.parse.urlencode(q)
         try:
-            data = bf.http_json(url, tries=3, timeout=180)
+            data = bf.http_json(url, tries=2, timeout=600)   # the history API can be slow
             break
         except bf.Limited:
             raise
