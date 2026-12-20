@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>NE Flying Radar · What the flights teach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#eef3f7; --ink:#1f2b36; --muted:#5d6b78; --line:#d3dde6; --red:#d23a2a; --blue:#2f6f9a; --card:#fffdf9;
+  --body:"Work Sans","Helvetica Neue",Arial,sans-serif; color-scheme: light; }
+* { box-sizing:border-box; }
+body { background:var(--paper); color:var(--ink); font-family:var(--body); margin:0; }
+main { max-width:1180px; margin:0 auto; padding:24px max(14px, env(safe-area-inset-left)) 48px; display:grid; gap:22px; }
+main > * { min-width:0; }
+a { color:var(--blue); }
+h1 { font-size:clamp(1.6rem,4vw,2.3rem); font-weight:800; letter-spacing:-.02em; margin:0; }
+h1 span { color:var(--blue); }
+h2 { font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:4px 0 0; font-weight:700; }
+.intro { max-width:70ch; line-height:1.5; margin:0; color:var(--ink); }
+.intro small { color:var(--muted); }
+.back { font-size:.88rem; }
+.sum { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); }
+figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px 10px; display:grid; gap:6px; min-width:0; }
+figcaption b { font-size:1rem; } figcaption span { display:block; font-size:.8rem; color:var(--muted); margin-top:2px; }
+svg { width:100%; height:auto; display:block; }
+.lessons { margin:0; padding:0 0 0 1.1em; display:grid; gap:6px; line-height:1.45; max-width:80ch; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 11px; font:inherit; font-size:.85rem; cursor:pointer; color:var(--ink); }
+.chip[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+.days { display:grid; gap:14px; }
+.day { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:grid; gap:10px; }
+.dh { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+.dh b { font-size:1.02rem; }
+.dh .when { color:var(--muted); font-size:.86rem; }
+.badge { font-weight:800; color:#fff; border-radius:6px; padding:2px 8px; font-size:.95rem; }
+.lbl { font-weight:600; font-size:.9rem; }
+.tag { font-size:.74rem; border-radius:999px; padding:2px 8px; background:#e6edf3; color:var(--ink); }
+.tag.windy { background:#fde7c8; color:#8a4b00; }
+.tag.xc { background:#d9efe0; color:#1d6b3a; }
+.dbody { display:grid; gap:12px; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; }
+@media (max-width:760px) { .dbody { grid-template-columns:1fr; } }
+.side { display:grid; gap:10px; font-size:.86rem; }
+.side h3 { margin:0; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+table { border-collapse:collapse; width:100%; font-size:.84rem; }
+td, th { text-align:left; padding:3px 6px 3px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; white-space:nowrap; }
+.why { margin:0; padding-left:1.05em; color:var(--ink); }
+.why li { margin:1px 0; }
+.ax { stroke:var(--line); stroke-width:1; } .axl { font-size:11px; fill:var(--muted); }
+.thr { stroke-width:1.2; stroke-dasharray:5 4; } .thl { font-size:11px; font-weight:700; }
+.lab { font-size:11px; fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:3px; }
+.key { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.78rem; color:var(--muted); align-items:center; }
+.key i { display:inline-block; width:12px; height:12px; vertical-align:-2px; margin-right:5px; border-radius:2px; }
+.empty { color:var(--muted); }
+</style></head>
+<body><main>
+<a class="back" href="./">← Back to the radar</a>
+<div>
+  <h1>What the flights <span>teach</span></h1>
+</div>
+<p class="intro">Every day we have pilots' tracks for, the radar as it would have looked that day (rebuilt from HRRR history, hour by hour), next to what was flown.
+Red dots are the flights' highest point each hour; the blue columns are the radar's top of lift. <small>HRRR history is built from the first hours of each run, so it is a bit sharper than a real morning forecast. No pilot names, gliders or positions are shown.</small></p>
+
+<section class="sum" id="sum"></section>
+<h2>What we learn</h2>
+<ul class="lessons" id="lessons"></ul>
+
+<h2>Day by day</h2>
+<div class="bar" id="filters"></div>
+<div class="key">
+  <span><i style="background:#2f6f9a"></i>radar top of lift (darker = better hour)</span>
+  <span><i style="background:var(--red);border-radius:50%"></i>flights' highest point each hour</span>
+  <span><i style="background:none;border-top:2px dashed #888;height:0;width:14px"></i>the site's heights for a 3, 4 and 5</span>
+  <span>arrows: wind by height (points downwind), mph</span>
+</div>
+<div class="days" id="days"><div class="empty">Loading…</div></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ft = (v) => v == null ? "–" : Math.round(v).toLocaleString() + " ft";
+const SITE_COL = { mttom: "#d23a2a", brace: "#2f6f9a", ellenville: "#7b4fa0", greylock: "#2e8b57", ascutney: "#e08a00", cannon: "#5d6b78" };
+const RCOL = (r) => r >= 4 ? "#2e8b57" : r >= 3 ? "#7cb342" : r >= 2 ? "#e0a000" : "#d23a2a";
+const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const dname = (d) => d == null ? "" : DIRS[Math.round(d / 22.5) % 16];
+const bestFl = (d) => d.flights[0] || {};
+const maxAlt = (d) => Math.max(0, ...d.flights.map((f) => f.max_alt_ft || 0));
+const isXC = (d) => (bestFl(d).max_dist_km || 0) >= 40;
+const fmtDate = (s) => new Date(s + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+const med = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? (b.length % 2 ? b[(b.length - 1) / 2] : (b[b.length / 2 - 1] + b[b.length / 2]) / 2) : null; };
+
+let DAYS = [], F_SITE = "all", F_XC = false;
+
+/* ---------- summary charts ---------- */
+function scatter({ pts, xr, yr, xl, yl, w = 420, h = 300, diag = false, hline = null, hlab = "" }) {
+  const L = 48, R = 12, T = 12, B = 36, X = (v) => L + (v - xr[0]) / (xr[1] - xr[0]) * (w - L - R), Y = (v) => h - B - (v - yr[0]) / (yr[1] - yr[0]) * (h - T - B);
+  const o = [];
+  const ticks = (a, b, n) => { const s = (b - a) / n; return Array.from({ length: n + 1 }, (_, i) => a + i * s); };
+  ticks(...yr, 5).forEach((v) => o.push(`<line class="ax" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axl" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000) + "k" : v}</text>`));
+  ticks(...xr, 4).forEach((v) => o.push(`<text class="axl" x="${X(v)}" y="${h - B + 15}" text-anchor="middle">${v >= 1000 ? (v / 1000) + "k" : v}</text>`));
+  o.push(`<text class="axl" x="${(L + w - R) / 2}" y="${h - 4}" text-anchor="middle">${xl}</text><text class="axl" transform="translate(11 ${(T + h - B) / 2}) rotate(-90)" text-anchor="middle">${yl}</text>`);
+  if (diag) o.push(`<line x1="${X(Math.max(xr[0], yr[0]))}" y1="${Y(Math.max(xr[0], yr[0]))}" x2="${X(Math.min(xr[1], yr[1]))}" y2="${Y(Math.min(xr[1], yr[1]))}" stroke="#999" stroke-dasharray="4 4"/><text class="axl" x="${X(Math.min(xr[1], yr[1])) - 4}" y="${Y(Math.min(xr[1], yr[1])) + 14}" text-anchor="end">same height</text>`);
+  if (hline != null) o.push(`<line x1="${L}" x2="${w - R}" y1="${Y(hline)}" y2="${Y(hline)}" stroke="#999" stroke-dasharray="4 4"/><text class="axl" x="${w - R}" y="${Y(hline) - 5}" text-anchor="end">${hlab}</text>`);
+  pts.forEach((p) => o.push(`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="${p.c}" fill-opacity=".8" stroke="#fff" stroke-width="1.5"><title>${esc(p.t)}</title></circle>`));
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${o.join("")}</svg>`;
+}
+function siteKey() {
+  const ids = [...new Set(DAYS.map((d) => d.site))];
+  return `<div class="key">${ids.map((s) => `<span><i style="background:${SITE_COL[s]};border-radius:50%"></i>${esc(DAYS.find((d) => d.site === s).name)}</span>`).join("")}</div>`;
+}
+function summary() {
+  const a = DAYS.filter((d) => d.top_ft && maxAlt(d));
+  const p1 = a.map((d) => ({ x: d.top_ft, y: maxAlt(d), c: SITE_COL[d.site], t: `${d.name} ${d.date}: radar ${ft(d.top_ft)}, flown ${ft(maxAlt(d))}` }));
+  const p2 = DAYS.map((d) => ({ x: d.rating, y: bestFl(d).max_dist_km || 0, c: SITE_COL[d.site], t: `${d.name} ${d.date}: rated ${d.rating.toFixed(1)}, ${Math.round(bestFl(d).max_dist_km || 0)} km` }));
+  const ymax = Math.ceil(Math.max(...p1.map((p) => p.y), ...p1.map((p) => p.x)) / 1000) * 1000;
+  $("#sum").innerHTML = `
+    <figure><figcaption><b>Radar's top of lift vs. how high pilots got</b><span>Each dot is one flying day. Above the line: pilots climbed higher than the radar said.</span></figcaption>
+      ${scatter({ pts: p1, xr: [2000, ymax], yr: [2000, ymax], xl: "radar top of lift (ft)", yl: "highest point flown (ft)", diag: true })}${siteKey()}</figure>
+    <figure><figcaption><b>Radar rating vs. distance flown</b><span>Right and high is a good call; XC days rated low are the misses to learn from.</span></figcaption>
+      ${scatter({ pts: p2, xr: [1, 5], yr: [0, Math.ceil(Math.max(...p2.map((p) => p.y)) / 50) * 50], xl: "radar rating", yl: "best distance from launch (km)", hline: 40, hlab: "XC (40 km)" })}${siteKey()}</figure>`;
+}
+function lessons() {
+  const L = [], xc = DAYS.filter(isXC), loc = DAYS.filter((d) => !isXC(d));
+  const off = DAYS.filter((d) => d.top_ft && maxAlt(d)).map((d) => maxAlt(d) - d.top_ft);
+  L.push(`<b>Pilots climb above the radar's top of lift.</b> The best climb of the day was a median ${Math.round(med(off) / 100) * 100 >= 0 ? "+" : ""}${(Math.round(med(off) / 100) * 100).toLocaleString()} ft over the radar's top. That's why each site's 3, 4 and 5 are set from flights rather than from the raw HRRR top.`);
+  L.push(`<b>XC days rate higher than local days.</b> XC days (${xc.length}) have a median rating of ${med(xc.map((d) => d.rating)).toFixed(1)}; local flights (${loc.length}) ${med(loc.map((d) => d.rating)).toFixed(1)}. ${xc.filter((d) => d.rating >= 3).length} of ${xc.length} XC days are rated 3 or more.`);
+  const w = xc.filter((d) => d.tags.includes("windy"));
+  L.push(`<b>Big days are often windy days.</b> ${w.length} of ${xc.length} XC days carry the windy chip (post-frontal NW, gusts into the 20s), yet pilots flew far. Wind no longer takes points off at the inland sites; it shows as the chip.`);
+  const low = xc.filter((d) => d.rating < 3);
+  if (low.length) L.push(`<b>Still rated under 3 on an XC day:</b> ${low.map((d) => `${esc(d.name)} ${d.date} (${d.rating.toFixed(1)}: ${esc((d.adj[0] || [d.note])[0] || "")})`).join("; ")}.`);
+  const sites = [...new Set(DAYS.map((d) => d.site))].map((s) => {
+    const o = DAYS.filter((d) => d.site === s && d.top_ft && maxAlt(d)).map((d) => maxAlt(d) - d.top_ft);
+    return o.length ? `${DAYS.find((d) => d.site === s).name} ${med(o) >= 0 ? "+" : ""}${(Math.round(med(o) / 100) * 100).toLocaleString()} ft (${o.length})` : null;
+  }).filter(Boolean);
+  L.push(`<b>Climb over the radar's top, by site</b> (median, days): ${sites.join(" · ")}.`);
+  $("#lessons").innerHTML = L.map((x) => `<li>${x}</li>`).join("");
+}
+
+/* ---------- one day's SkyGram + flights ---------- */
+function skygram(d) {
+  const hs = d.hours; if (!hs.length) return "";
+  const w = 560, h = 330, L = 46, R = 10, T = 10, B = 46;
+  const ymin = Math.floor((d.launch_ft - 600) / 1000) * 1000;
+  const ymax = Math.max(8000, Math.ceil((Math.max(maxAlt(d), ...hs.map((x) => x.top), d.great_ft || 0) + 800) / 1000) * 1000);
+  const h0 = 8, h1 = 19, X = (v) => L + (v - h0) / (h1 - h0) * (w - L - R), Y = (v) => h - B - (v - ymin) / (ymax - ymin) * (h - T - B);
+  const cw = (w - L - R) / (h1 - h0) * 0.62, o = [];
+  for (let v = ymin; v <= ymax; v += 1000) o.push(`<line class="ax" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axl" x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${(v / 1000)}k</text>`);
+  for (let t = h0 + 1; t <= h1 - 1; t++) o.push(`<text class="axl" x="${X(t)}" y="${h - B + 14}" text-anchor="middle">${t > 12 ? t - 12 : t}${t >= 12 ? "p" : "a"}</text>`);
+  // the flights' time in the air
+  d.flights.forEach((f) => { const a = f.takeoff && +f.takeoff.slice(0, 2) + f.takeoff.slice(3, 5) / 60, b = f.landing && +f.landing.slice(0, 2) + f.landing.slice(3, 5) / 60;
+    if (a && b) o.push(`<rect x="${X(a)}" y="${T}" width="${Math.max(2, X(b) - X(a))}" height="${h - B - T}" fill="#d23a2a" opacity=".05"/>`); });
+  // columns: launch to top of lift, shade by hour quality
+  hs.forEach((x) => { const top = Math.max(x.top, d.launch_ft);
+    o.push(`<rect x="${X(x.h) - cw / 2}" y="${Y(top)}" width="${cw}" height="${Math.max(0, Y(d.launch_ft) - Y(top))}" rx="2" fill="#2f6f9a" fill-opacity="${(0.18 + 0.72 * x.q).toFixed(2)}"><title>${x.h}:00 top ${ft(x.top)}, w* ${x.w} m/s</title></rect>`);
+    if (x.base && x.base < ymax && x.base < x.top + 1500) o.push(`<line x1="${X(x.h) - cw / 2 - 2}" x2="${X(x.h) + cw / 2 + 2}" y1="${Y(x.base)}" y2="${Y(x.base)}" stroke="#7a8a99" stroke-width="2.5" stroke-linecap="round"><title>cloud base ${ft(x.base)}</title></line>`); });
+  // the site's heights for a 3 / 4 / 5
+  [[d.ok_ft, "3", "#e0a000"], [d.xc_ft, "4", "#7cb342"], [d.great_ft, "5", "#2e8b57"]].forEach(([v, l, c]) => { if (v && v < ymax)
+    o.push(`<line class="thr" x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}"/><text class="thl" x="${w - R - 2}" y="${Y(v) - 3}" text-anchor="end" fill="${c}">${l}</text>`); });
+  o.push(`<line x1="${L}" x2="${w - R}" y1="${Y(d.launch_ft)}" y2="${Y(d.launch_ft)}" stroke="#6f4e37" stroke-width="1.5"/><text class="lab" x="${L + 4}" y="${Y(d.launch_ft) + 13}">launch ${ft(d.launch_ft)}</text>`);
+  // wind arrows by height (every other level, points downwind)
+  hs.forEach((x) => x.prof.forEach(([z, dir, sp], i) => { if (i % 2 || z > ymax - 200) return;
+    const c = sp >= 25 ? "#b3261e" : sp >= 15 ? "#e07b00" : "#46525e", cx = X(x.h) + cw / 2 + 9, cy = Y(z), r = (dir + 180) % 360;
+    o.push(`<g transform="translate(${cx} ${cy}) rotate(${r})"><line x1="0" y1="6" x2="0" y2="-6" stroke="${c}" stroke-width="1.6"/><path d="M0 -8 L-3.2 -3 L3.2 -3 Z" fill="${c}"/></g><text x="${cx + 6}" y="${cy + 3.5}" font-size="9" fill="${c}">${sp}</text>`); }));
+  // flights: highest point each hour
+  d.flights.forEach((f, k) => { const pts = Object.entries(f.hourly_max_ft || {}).map(([hh, v]) => [+hh + 0.5, v]).filter(([t]) => t > h0 && t < h1);
+    if (pts.length > 1) o.push(`<polyline points="${pts.map(([t, v]) => `${X(t)},${Y(v)}`).join(" ")}" fill="none" stroke="#d23a2a" stroke-width="1.6" opacity="${k ? .45 : .9}"/>`);
+    pts.forEach(([t, v]) => o.push(`<circle cx="${X(t)}" cy="${Y(v)}" r="${k ? 3 : 4.2}" fill="#d23a2a" opacity="${k ? .5 : 1}" stroke="#fff" stroke-width="1"><title>${Math.floor(t)}:00 hour: ${ft(v)}</title></circle>`));
+    if (!pts.length && f.max_alt_ft) o.push(`<line x1="${L}" x2="${w - R}" y1="${Y(f.max_alt_ft)}" y2="${Y(f.max_alt_ft)}" stroke="#d23a2a" stroke-dasharray="2 3"/><text class="lab" x="${L + 4}" y="${Y(f.max_alt_ft) - 4}" fill="#d23a2a">flown ${ft(f.max_alt_ft)}</text>`); });
+  // launch wind under the chart
+  hs.forEach((x) => { const [dr, sp, g] = x.lw; const c = g >= 20 || sp >= 15 ? "#b3261e" : g >= 13 ? "#e07b00" : "#46525e";
+    o.push(`<text x="${X(x.h)}" y="${h - B + 28}" font-size="9.5" text-anchor="middle" fill="${c}">${dname(dr)}</text><text x="${X(x.h)}" y="${h - B + 39}" font-size="9.5" text-anchor="middle" fill="${c}">${sp}g${g}</text>`); });
+  o.push(`<text class="axl" x="${L - 5}" y="${h - B + 28}" text-anchor="end">launch</text><text class="axl" x="${L - 5}" y="${h - B + 39}" text-anchor="end">mph</text>`);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Radar top of lift by hour with the flights">${o.join("")}</svg>`;
+}
+function dayCard(d) {
+  const tags = d.tags.map((t) => `<span class="tag ${t === "windy" ? "windy" : ""}">${esc(t)}</span>`).join("");
+  const xc = isXC(d) ? `<span class="tag xc">XC ${Math.round(bestFl(d).max_dist_km)} km</span>` : "";
+  const fl = d.flights.map((f) => `<tr><td>${f.max_dist_km != null ? Math.round(f.max_dist_km) + " km" : "–"}</td><td>${ft(f.max_alt_ft)}</td><td>${f.takeoff || "–"}${f.landing ? "–" + f.landing : ""}</td><td>${f.best_climb_ms ? f.best_climb_ms + " m/s" : "–"}</td></tr>`).join("");
+  const why = d.adj.length ? `<ul class="why">${d.adj.map(([t, v]) => `<li>${esc(t)} <span style="color:var(--muted)">${v > 0 ? "+" : ""}${v}</span></li>`).join("")}</ul>` : `<span class="empty">nothing taken off</span>`;
+  return `<article class="day"><div class="dh"><b>${esc(d.name)}</b><span class="when">${fmtDate(d.date)}</span>
+      <span class="badge" style="background:${RCOL(d.rating)}">${d.rating.toFixed(1)}</span><span class="lbl">${esc(d.label)}</span>${xc}${tags}</div>
+    <div class="dbody"><div>${skygram(d)}</div>
+      <div class="side">
+        <div><h3>Radar that day</h3><table>
+          <tr><th>Top of lift</th><td>${ft(d.top_ft)}</td></tr><tr><th>Cloud base</th><td>${ft(d.base_ft)}</td></tr>
+          <tr><th>Thermal strength</th><td>${d.wstar != null ? d.wstar + " m/s (w*)" : "–"}</td></tr>
+          <tr><th>Site's 3 / 4 / 5</th><td>${ft(d.ok_ft)} / ${ft(d.xc_ft)} / ${ft(d.great_ft)}</td></tr></table></div>
+        <div><h3>What changed the score</h3>${why}</div>
+        <div><h3>Flown (${d.flights.length})</h3><table><tr><th>Distance</th><th>Highest</th><th>In the air</th><th>Best climb</th></tr>${fl}</table></div>
+      </div></div></article>`;
+}
+function filters() {
+  const ids = [...new Set(DAYS.map((d) => d.site))];
+  $("#filters").innerHTML = [`<button class="chip" data-s="all" aria-pressed="${F_SITE === "all"}">All sites</button>`,
+    ...ids.map((s) => `<button class="chip" data-s="${s}" aria-pressed="${F_SITE === s}">${esc(DAYS.find((d) => d.site === s).name)}</button>`),
+    `<button class="chip" data-xc="1" aria-pressed="${F_XC}">XC days only</button>`].join("");
+  $("#filters").querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.dataset.xc) F_XC = !F_XC; else F_SITE = b.dataset.s; filters(); list(); });
+}
+function list() {
+  const a = DAYS.filter((d) => (F_SITE === "all" || d.site === F_SITE) && (!F_XC || isXC(d)));
+  $("#days").innerHTML = a.length ? a.map(dayCard).join("") : '<div class="empty">No days for this filter.</div>';
+}
+fetch(`data/learn.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => {
+  DAYS = j.days; summary(); lessons(); filters(); list();
+}).catch(() => { $("#days").innerHTML = '<div class="empty">Could not load the flight days.</div>'; });
+</script>
+</body></html>
