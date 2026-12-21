@@ -1533,6 +1533,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
   (c.tags || []).filter((t) => t === "rain later").forEach(() => out.push(`<span class="rx" title="rain is expected after the flying window (no points off)">${ico("rain")}rain later</span>`));
   (c.tags || []).filter((t) => /^offshore gradient/.test(t)).forEach((t) => out.push(`<span class="rx" title="${esc(t)}: offshore flow, not reaching the site (no points off)">${ico("warn")}offshore gradient</span>`));
   (c.tags || []).filter((t) => /^models split/.test(t)).forEach((t) => out.push(`<span class="rx" title="${esc(t)} (no points off)">${ico("warn")}models disagree</span>`));
+  (c.tags || []).filter((t) => t === "strong wind").forEach(() => out.push(`<span class="rx" title="strong wind, under the limits: small wing and experienced pilots (no points off)">${ico("windy")}strong wind: small wing</span>`));
   (c.tags || []).filter((t) => t === "soaring").forEach(() => out.push(`<span class="rx">${ico("soar")}soaring</span>`));
   (c.tags || []).filter((t) => /^glass-off$|switch|no launch window/.test(t))
     .forEach((t) => out.push(`<span class="rx">${t === "glass-off" ? SIG.glass : ico("Switch day")}${esc(t)}</span>`));
