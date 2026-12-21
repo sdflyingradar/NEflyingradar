@@ -1,26 +1,8 @@
 name: Update forecast
 
 on:
-  # GitHub's timer runs in UTC and does not know daylight saving, so every Eastern slot is listed twice
-  # (UTC-5 winter, UTC-4 summer); the "Which run?" step turns the cron's UTC time into Eastern time with today's
-  # offset and runs only if that is a slot, so the other half of each pair skips (it can start late: that changes nothing).
-  # Eastern slots: full 5:50 am and 5 pm; light (HRRR / RRFS, global models reused) 7:30, 9, 11:30 am, 2 and 8 pm
-  # (no 11 pm or 2 am runs: nobody reads them, and the 5:50 full run follows; Open-Meteo budget).
-  schedule:
-    - cron: "50 10 * * *"   # 5:50 am full Eastern, winter (UTC-5)
-    - cron: "50 9 * * *"   # 5:50 am full Eastern, summer (UTC-4)
-    - cron: "0 22 * * *"   # 5 pm full Eastern, winter (UTC-5)
-    - cron: "0 21 * * *"   # 5 pm full Eastern, summer (UTC-4)
-    - cron: "30 12 * * *"   # 7:30 am Eastern, winter (UTC-5)
-    - cron: "30 11 * * *"   # 7:30 am Eastern, summer (UTC-4)
-    - cron: "0 14 * * *"   # 9 am Eastern, winter (UTC-5)
-    - cron: "0 13 * * *"   # 9 am Eastern, summer (UTC-4)
-    - cron: "30 16 * * *"   # 11:30 am Eastern, winter (UTC-5)
-    - cron: "30 15 * * *"   # 11:30 am Eastern, summer (UTC-4)
-    - cron: "0 19 * * *"   # 2 pm Eastern, winter (UTC-5)
-    - cron: "0 18 * * *"   # 2 pm Eastern, summer (UTC-4)
-    - cron: "0 1 * * *"   # 8 pm Eastern, winter (UTC-5)
-    - cron: "0 0 * * *"   # 8 pm Eastern, summer (UTC-4)
+  # no GitHub schedule: it ran hours late or not at all (12/20-21). The watchdog (watchdog.yml, three times an
+  # hour) starts each slot's run: 5:50 am and 5 pm Eastern full, 7:30, 9, 11:30 am, 2 and 8 pm light.
   workflow_dispatch:
     inputs:
       light:

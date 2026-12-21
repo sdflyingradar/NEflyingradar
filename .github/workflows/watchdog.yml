@@ -1,0 +1,70 @@
+name: Watchdog
+
+# GitHub's scheduler runs scheduled jobs hours late or drops them (12/20-21: the 8 pm run started at 2 am, the
+# morning runs never came). This checks three times an hour whether the forecast got its last slot's update and,
+# if not and nothing is running, starts that run itself (full or light as the slot says). The forecast workflow has
+# no schedule of its own any more, so a late start can't fetch a slot twice.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            data/forecast.json
+          sparse-checkout-cone-mode: false
+      - name: Start a missing run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, datetime as d
+          from zoneinfo import ZoneInfo
+          now = d.datetime.now(d.timezone.utc)
+          ET, UTC = ZoneInfo("America/New_York"), d.timezone.utc
+          # the radar's slots, Eastern time all year: 5:50 am and 5 pm full (global models too), the others light
+          # (HRRR + RRFS; global models and ensembles from the last full run)
+          SLOTS = [(5, 50), (7, 30), (9, 0), (11, 30), (14, 0), (17, 0), (20, 0)]
+          LIGHT = {(7, 30), (9, 0), (11, 30), (14, 0), (20, 0)}
+          try:
+              g = json.load(open("data/forecast.json"))["generated"].replace("Z", "+00:00")
+              have = d.datetime.fromisoformat(g)
+          except Exception:
+              have = d.datetime(2000, 1, 1, tzinfo=UTC)
+          cands = []
+          for back in (0, 1):
+              day = (now.astimezone(ET) - d.timedelta(days=back)).date()
+              for h, m in SLOTS:
+                  t = d.datetime(day.year, day.month, day.day, h, m, tzinfo=ET).astimezone(UTC)
+                  if t <= now - d.timedelta(minutes=1):
+                      cands.append((t, (h, m)))
+          last, hm = max(cands)
+          print(f"last slot {last.astimezone(ET):%H:%M} Eastern ({last:%H:%M}Z), forecast from {have:%Y-%m-%d %H:%M}Z")
+          if have >= last - d.timedelta(minutes=10):
+              raise SystemExit(0)
+          # a run queued or running for over 90 min is stuck (GitHub sometimes never starts one): ignore it
+          cutoff = (now - d.timedelta(minutes=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+          busy = subprocess.run(["gh", "run", "list", "-w", "forecast.yml", "-L", "5", "--json", "status,createdAt", "-q",
+                                 f'[.[] | select(.status != "completed" and .createdAt > "{cutoff}")] | length'],
+                                capture_output=True, text=True).stdout.strip()
+          if busy not in ("", "0"):
+              print(f"missing, but a run is already going ({busy})")
+              raise SystemExit(0)
+          # a missed light slot runs light, unless the last full slot (5:50 am / 5 pm) was missed too: then full
+          full = max(t for t, s in cands if s not in LIGHT)
+          light = hm in LIGHT and have >= full - d.timedelta(minutes=10)
+          args = ["gh", "workflow", "run", "forecast.yml", "-f", f"light={'true' if light else 'false'}"]
+          print("missing: starting it", args)
+          subprocess.run(args, check=True)
+          PY
