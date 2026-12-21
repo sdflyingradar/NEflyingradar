@@ -1043,6 +1043,15 @@ def score_hour(site, hr, i, levels, elev_m):
         lg_mph = lw_mph * max(gust_f, vt.get("gust", 1.3))
     a_max, a_spd, a_dir = layer_wind(pts, launch_m + 150, max(launch_m + 600, usable_show))
     tw_spd, tw_dir = interp_wind(pts, max(usable_show, launch_m + 150))
+    # local pilots' rule at some sites: wind at a set height (Mt. Tom: 3,000 ft) and how much it picks up above it
+    ac = site.get("aloft_check")
+    w_chk = w_up = None
+    if ac:
+        w_chk = interp_wind(pts, ac["ft"] / FT)[0]
+        ups = [interp_wind(pts, z / FT)[0] for z in ac.get("above_ft", [])]
+        ups = [u for u in ups if u is not None]
+        w_chk = w_chk * 1.15078 if w_chk is not None else None
+        w_up = max(ups) * 1.15078 if ups else None
     # offshore through the flying layer (site rule "offshore_nogo"): strongest wind from the offshore sector
     # between launch and top_ft (or the top of lift if higher), in mph. Catches a Santa Ana above a low top.
     onog = site.get("offshore_nogo")
@@ -1105,7 +1114,11 @@ def score_hour(site, hr, i, levels, elev_m):
                 codes.append("toocross"); launch = "too cross"
             else:
                 codes.append("otb"); launch = "over the back"
-        elif site["kind"] == "ridge" and (lw_mph > hi or (lg_mph is not None and lg_mph > site.get("gust_mph", 25))):
+        elif (site["kind"] == "ridge" and site.get("mini_mph") and hi < lw_mph <= site["mini_mph"]
+              and (lg_mph is None or lg_mph <= site.get("gust_mph", 25))):
+            # Wellfleet (local pilots): 17-20 mph is mini-wing soaring, still flown
+            qx("launch", 0.6); codes.append("strong"); launch = "mini wing"
+        elif site["kind"] == "ridge" and (lw_mph > (site.get("mini_mph") or hi) or (lg_mph is not None and lg_mph > site.get("gust_mph", 25))):
             # Torrey: over 20 mph, or gusts over 25, is simply too windy
             qx("launch", 0.0); codes.append("windy"); launch = "too windy"
         elif WIND_SOFT and lw_mph > hi and lw_mph <= WIND_HARD_MPH:
@@ -1252,6 +1265,7 @@ def score_hour(site, hr, i, levels, elev_m):
             "into": bool(on and lw_mph is not None and lw_mph >= max(3.0, lo)),   # blowing into the launch, not just light
             "off": (off_window(site, ld) if site_face(site) is not None and ld is not None
                     and lw_mph is not None and not light and (site["kind"] != "ridge" or lw_mph > 4) else None),
+            "w_chk": w_chk, "w_up": w_up,
             "lw": lw_mph, "ld": ld, "lg": lg_mph, "a_max": a_max, "tw": (tw_dir, tw_spd) if tw_spd is not None else None, "a_spd": a_spd, "a_dir": a_dir,
             "pr": pr, "cape": cape, "codes": codes + (["venturi"] if venturi else []), "pts": pts_h,
             "offshore": off_mph}
@@ -1726,6 +1740,8 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h, core_ok=True):
         "strong": sum(1 for s in blk if (s.get("lw") or 0) >= 10 and (s.get("lg") or 0) >= 15) / len(blk),
         "top_wind": (lambda v: sorted(v)[len(v) // 2] if v else None)([s["tw"][1] * 1.15078 for s in blk if s.get("tw")]),
         "gust18": sum(1 for s in blk if s.get("gcat", 0) >= 2) / len(blk),
+        "w_chk": (lambda v: median(v) if v else None)([s["w_chk"] for s in blk if s.get("w_chk") is not None]),
+        "w_up": (lambda v: median(v) if v else None)([s["w_up"] for s in blk if s.get("w_up") is not None]),
         # shares of the window over the back, blown out, strong on launch (the day's launch-wind rules)
         "otb_share": rk_wind.get("otb", 0.0), "blown_share": rk_wind.get("windy", 0.0), "strong_share": rk_wind.get("strong", 0.0),
         "rating_full": rating_full if rating_full is not None else rating,   # with the wind in: picks the models
@@ -2617,6 +2633,14 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             # is too windy
             tws = [(a["top_wind"], model_weight(k, D)) for k, a in D.items() if a.get("top_wind") is not None]
             tw_mph = wmedian(tws) if tws else None
+            ac = s.get("aloft_check")
+            if ac and D:                                # local pilots' rule (sites.json aloft_check)
+                wc = blend({k: a.get("w_chk") for k, a in D.items() if a.get("w_chk") is not None})
+                wu = blend({k: a.get("w_up") for k, a in D.items() if a.get("w_up") is not None})
+                if wc is not None and wc > ac["mph"]:
+                    caps.append((2.0, f"wind at {ac['ft']:,} ft over {ac['mph']} mph: 2 at most"))
+                elif wc is not None and wu is not None and wu > max(ac.get("up_mph", 30), wc + 15):
+                    soft_windy = True; note_adj(f"wind picks up sharply above {ac['ft']:,} ft", rating)
             if s.get("kind") not in ("ridge", "convergence") and D and WIND_SOFT:
                 if tw_mph is not None and tw_mph > TOP_HARD_MPH:
                     caps.append((1.4, f"wind at top of lift over {TOP_HARD_MPH} mph: too windy"))

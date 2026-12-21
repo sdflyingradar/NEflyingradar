@@ -13,18 +13,18 @@
       "launch_ft": 1150,
       "lz_ft": 200,
       "dir": [
-        270,
-        340
+        247,
+        330
       ],
       "cross": [
         [
-          255,
-          270,
-          "cross-WSW"
+          235,
+          247,
+          "cross-SW"
         ],
         [
-          340,
-          355,
+          330,
+          345,
           "cross-N"
         ]
       ],
@@ -67,7 +67,7 @@
           "why": "Westover Class D airspace (surface to 2,700 ft) east of the ridge"
         }
       ],
-      "note": "Cliff launches: Launch 1 WNW (ideal 290-310\u00b0, OK 270-330\u00b0), Launch 2 WSW (ideal 270-280\u00b0), launch 1,150 ft. Ridge and thermals with XC potential; gusty when the upper-level winds are higher (3,000-6,000 ft). PG wind 6-8 mph minimum, 10 ideal, 15 maximum, +5 gusting. Katabatic east wind possible at the end of the day.",
+      "note": "Cliff launches: Launch 1 WNW (ideal 290-320\u00b0, OK 270-330\u00b0), Launch 2 WSW (247-280\u00b0); local pilots fly WSW to NW, 6-15 mph on launch, and want the wind at 3,000 ft under 20 mph without a big jump at 6,000-8,000 ft (nearest winds-aloft station: Windsor Locks, CT). launch 1,150 ft. Ridge and thermals with XC potential; gusty when the upper-level winds are higher (3,000-6,000 ft). PG wind 6-8 mph minimum, 10 ideal, 15 maximum, +5 gusting. Katabatic east wind possible at the end of the day.",
       "experimental": true,
       "launches": [
         {
@@ -76,11 +76,11 @@
           "lon": -72.647993,
           "dir": [
             270,
-            340
+            330
           ],
           "ideal": [
             290,
-            330
+            320
           ]
         },
         {
@@ -88,11 +88,11 @@
           "lat": 42.242403,
           "lon": -72.648304,
           "dir": [
-            270,
+            247,
             280
           ],
           "ideal": [
-            270,
+            255,
             280
           ]
         }
@@ -151,7 +151,16 @@
       },
       "ok_ft": 3700,
       "glass_off": true,
-      "top_flown_ft": 1200
+      "top_flown_ft": 1200,
+      "aloft_check": {
+        "ft": 3000,
+        "mph": 20,
+        "above_ft": [
+          6000,
+          8000
+        ],
+        "up_mph": 30
+      }
     },
     {
       "id": "wellfleet",
@@ -165,18 +174,18 @@
       "launch_ft": 70,
       "lz_ft": 0,
       "dir": [
-        50,
-        110
+        40,
+        100
       ],
       "cross": [
         [
-          35,
-          50,
+          25,
+          40,
           "cross-N"
         ],
         [
-          110,
-          125,
+          100,
+          115,
           "cross-SE"
         ]
       ],
@@ -185,11 +194,11 @@
         340
       ],
       "wind_mph": [
-        8,
-        15
+        10,
+        16
       ],
       "min_mph": 8,
-      "gust_mph": 18,
+      "gust_mph": 23,
       "aloft_max_kt": 30,
       "aloft_bad": [
         200,
@@ -218,7 +227,7 @@
           "why": "the ocean"
         }
       ],
-      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; ENE wind (ideal 70-90\u00b0, OK 50-110\u00b0). PG 8 mph minimum, 10 ideal, 15 maximum, +3 gusting. Tides are not modeled.",
+      "note": "Coastal ridge soaring from a ~70 ft east-northeast-facing cliff launch; NE to E wind. Local pilots: 10-16 mph on a full-size wing, 17-20 mph on a mini. No XC. Tides are not modeled.",
       "experimental": true,
       "launches": [
         {
@@ -226,11 +235,11 @@
           "lat": 41.934225,
           "lon": -69.979792,
           "dir": [
-            50,
-            110
+            40,
+            100
           ],
           "ideal": [
-            70,
+            50,
             90
           ]
         }
@@ -261,7 +270,8 @@
           "lat": 41.89819,
           "lon": -69.96705
         }
-      ]
+      ],
+      "mini_mph": 20
     },
     {
       "id": "cannon",
@@ -431,7 +441,7 @@
       "ok_ft": 4000,
       "xc_top_ft": 4700,
       "xc_span_ft": 600,
-      "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 230-310\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm.",
+      "note": "Mt. Brace Outdoor Club site (Taconic State Park, NY). West-facing launch at 2,300 ft, about 1,600 ft over the valley; wind WNW-WSW (ideal 250-290\u00b0, OK 210-310\u00b0; flown XC days came in from 207-231\u00b0), 8-10 mph ideal, 0-15 possible. Thermally most active 11 am-4 pm.",
       "launches": [
         {
           "name": "Brace launch",
@@ -813,7 +823,7 @@
         }
       ],
       "experimental": true,
-      "note": "VHPA site, a lone 3,144 ft mountain above the Connecticut River valley (VT). NW paraglider launch at 2,140 ft (wind 280-350\u00b0, PG 2-12 mph, 7 ideal) and a south launch at 2,675 ft (ideal 170-195\u00b0, PG 5-12 mph, 8 ideal). Stronger days (over 10 mph) are not good days here; spring (April-May) can be strongly unstable.",
+      "note": "VHPA site, a lone 3,144 ft mountain above the Connecticut River valley (VT). NW paraglider launch at 2,140 ft (wind 280-360\u00b0, PG 2-12 mph, 7 ideal) and a south launch at 2,675 ft (ideal 170-195\u00b0, PG 5-12 mph, 8 ideal). Stronger days (over 10 mph) are not good days here; spring (April-May) can be strongly unstable.",
       "launches": [
         {
           "name": "NW launch",
