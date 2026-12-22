@@ -991,6 +991,7 @@ html body details.day:not(#story) > summary.hd .sum { justify-content: center; }
 <script src="scripts/region/panel.js?v=202612181833"></script>
 <script src="scripts/region/panel2.js?v=202612181833"></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
+<script src="scripts/ui/stats.js?v=202612211907" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -1053,6 +1054,7 @@ html body details.day:not(#story) > summary.hd .sum { justify-content: center; }
   <footer>
     <span id="foot"></span>
     <button type="button" id="archBtn" hidden title="Every past day as the radar forecast it that day">Archive</button>
+    <a id="statsLink" class="btnlink" href="https://neflyingradar.goatcounter.com" target="_blank" rel="noopener" hidden>Visitor stats</a>
     <button id="wdog" type="button" class="btnlink" hidden aria-label="Watchdog status">🐶<i></i><span></span></button>
   </footer>
 </div>
@@ -1898,7 +1900,7 @@ try {
   if (q != null) localStorage.setItem("neRadarAdmin", q === "0" ? "0" : "1");   // own key: the SD radar shares this address
   ADMIN = localStorage.getItem("neRadarAdmin") === "1";
 } catch (e) { /* no storage: no button */ }
-if (ADMIN) { $("#archBtn").hidden = false; const sl = $("#scoreLink"); if (sl) sl.hidden = false; }   // the archive and the scoring sheet are for the owner only
+if (ADMIN) { $("#archBtn").hidden = false; const gl = $("#statsLink"); if (gl) gl.hidden = false; const sl = $("#scoreLink"); if (sl) sl.hidden = false; }   // the archive and the scoring sheet are for the owner only
 
 let lastGen = null;
 function load() {
