@@ -1308,3 +1308,192 @@ run_date,target,lead_d,site,model,rating,top_ft,wstar,wind_dir,wind_mph,gust_mph
 2026-12-25,2026-12-31,6,ascutney,GFS,1.3,2900.0,1.0,283,26,53,286,29,0.0,toocross aloft gusty,GFS
 2026-12-25,2026-12-31,6,ascutney,ECMWF,1.6,3300.0,1.1,278,35,81,280,40,0.0,toocross aloft gusty,ECMWF
 2026-12-25,2026-12-31,6,ascutney,ICON,1.5,3200.0,0.9,300,16,42,302,17,0.0,otb toocross aloft,ICON
+2026-12-26,2026-12-26,0,mttom,HRRR,1.6,2600.0,1.0,211,11,20,254,20,0.0,toocross aloft gusty,HRRR
+2026-12-26,2026-12-26,0,mttom,RRFS,1.6,2700.0,0.9,215,14,26,241,18,0.0,toocross aloft gusty,RRFS
+2026-12-26,2026-12-26,0,mttom,GFS,1.9,2900.0,1.3,224,14,33,251,24,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,mttom,ECMWF,1.7,2800.0,0.9,230,13,30,249,22,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,mttom,ICON,1.6,2500.0,1.0,215,17,40,250,24,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,wellfleet,HRRR,1.0,800.0,0.9,248,13,22,250,22,0.0,otb drift,HRRR
+2026-12-26,2026-12-26,0,wellfleet,RRFS,1.0,800.0,0.9,234,15,23,233,23,0.0,otb drift,RRFS
+2026-12-26,2026-12-26,0,wellfleet,GFS,1.0,1000.0,0.9,229,19,26,231,26,0.0,otb drift,ECMWF
+2026-12-26,2026-12-26,0,wellfleet,ECMWF,1.0,400.0,1.0,229,19,26,229,21,0.0,otb drift,ECMWF
+2026-12-26,2026-12-26,0,wellfleet,ICON,1.0,800.0,1.1,229,19,26,231,22,0.0,otb drift,ECMWF
+2026-12-26,2026-12-26,0,cannon,HRRR,1.3,4400.0,0.5,264,35,101,269,42,0.0,otb toocross aloft,HRRR
+2026-12-26,2026-12-26,0,cannon,RRFS,1.0,3900.0,0.6,251,38,93,258,44,0.0,otb aloft gusty,RRFS
+2026-12-26,2026-12-26,0,cannon,GFS,1.0,3600.0,0.9,253,37,99,261,45,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,cannon,ECMWF,1.0,3000.0,1.1,258,39,104,262,46,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,cannon,ICON,1.0,3400.0,0.7,256,36,95,262,45,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,brace,HRRR,1.3,2600.0,0.4,236,16,36,250,20,0.0,windy aloft gusty,HRRR
+2026-12-26,2026-12-26,0,brace,RRFS,1.3,2600.0,1.0,225,17,30,238,20,0.0,windy aloft gusty,RRFS
+2026-12-26,2026-12-26,0,brace,GFS,1.0,2200.0,0.9,237,22,51,248,26,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,brace,ECMWF,1.0,2300.0,0.8,244,23,53,248,26,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,brace,ICON,1.2,2300.0,1.0,229,19,45,248,26,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,ellenville,HRRR,1.8,3400.0,1.0,240,11,27,264,27,0.0,aloft gusty cross,HRRR
+2026-12-26,2026-12-26,0,ellenville,RRFS,1.9,3200.0,1.1,235,12,26,247,20,0.0,aloft gusty cross,RRFS
+2026-12-26,2026-12-26,0,ellenville,GFS,2.0,3200.0,1.3,249,11,26,256,22,0.0,gusty cross aloft,ECMWF
+2026-12-26,2026-12-26,0,ellenville,ECMWF,2.0,3000.0,1.4,251,11,27,256,22,0.0,gusty cross aloft,ECMWF
+2026-12-26,2026-12-26,0,ellenville,ICON,1.8,3000.0,1.2,238,10,26,257,23,0.0,aloft gusty cross,ECMWF
+2026-12-26,2026-12-26,0,greylock,HRRR,1.2,3800.0,0.5,257,25,67,263,28,0.0,otb aloft gusty,HRRR
+2026-12-26,2026-12-26,0,greylock,RRFS,1.0,3400.0,0.7,254,28,72,261,31,0.0,otb aloft gusty,RRFS
+2026-12-26,2026-12-26,0,greylock,GFS,1.3,3500.0,1.1,254,26,71,259,28,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,greylock,ECMWF,1.0,3400.0,1.1,252,23,64,258,26,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,greylock,ICON,1.2,3500.0,1.0,258,28,78,262,30,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-26,0,ascutney,HRRR,1.3,2700.0,0.6,238,18,38,250,24,0.0,otb toocross aloft,HRRR
+2026-12-26,2026-12-26,0,ascutney,RRFS,1.3,2600.0,0.8,239,18,42,247,22,0.0,otb aloft gusty,RRFS
+2026-12-26,2026-12-26,0,ascutney,GFS,1.5,2900.0,1.0,237,17,43,242,22,0.0,otb toocross aloft,ECMWF
+2026-12-26,2026-12-26,0,ascutney,ECMWF,1.4,2600.0,1.2,234,17,44,240,21,0.0,otb toocross aloft,ECMWF
+2026-12-26,2026-12-26,0,ascutney,ICON,1.5,2900.0,1.0,235,19,48,243,26,0.0,otb toocross aloft,ECMWF
+2026-12-26,2026-12-27,1,mttom,HRRR,1.4,2200.0,0.6,184,6,13,185,11,0.0,toocross gusty weak,HRRR
+2026-12-26,2026-12-27,1,mttom,RRFS,1.4,2100.0,0.7,157,3,4,175,6,0.0,lid otb,RRFS
+2026-12-26,2026-12-27,1,mttom,GFS,1.4,2100.0,0.6,181,4,16,214,10,0.0,toocross gusty weak,ECMWF
+2026-12-26,2026-12-27,1,mttom,ECMWF,1.3,1900.0,0.8,186,4,18,203,8,0.0,toocross gusty weak,ECMWF
+2026-12-26,2026-12-27,1,mttom,ICON,1.3,2000.0,0.4,170,4,18,192,10,0.0,toocross gusty weak,ECMWF
+2026-12-26,2026-12-27,1,wellfleet,HRRR,1.3,500.0,0.7,216,4,11,210,8,0.0,otb light drift,HRRR
+2026-12-26,2026-12-27,1,wellfleet,RRFS,1.4,400.0,0.7,209,4,8,202,6,0.0,light drift,RRFS
+2026-12-26,2026-12-27,1,wellfleet,GFS,1.3,200.0,0.5,188,5,9,203,10,0.0,otb light drift,ECMWF
+2026-12-26,2026-12-27,1,wellfleet,ECMWF,1.3,100.0,0.7,188,5,9,203,10,0.0,otb light drift,ECMWF
+2026-12-26,2026-12-27,1,wellfleet,ICON,1.3,300.0,0.6,188,5,9,203,10,0.0,otb light drift,ECMWF
+2026-12-26,2026-12-27,1,cannon,HRRR,1.3,4400.0,0.4,279,12,27,273,14,0.0,otb toocross gusty,HRRR
+2026-12-26,2026-12-27,1,cannon,RRFS,1.0,3800.0,0.3,311,15,47,304,17,0.0,toocross aloft gusty,RRFS
+2026-12-26,2026-12-27,1,cannon,GFS,1.0,3400.0,0.5,245,7,21,248,9,0.0,otb gusty lid,ECMWF
+2026-12-26,2026-12-27,1,cannon,ECMWF,1.0,3000.0,1.1,258,7,23,252,9,0.0,otb toocross gusty,ECMWF
+2026-12-26,2026-12-27,1,cannon,ICON,1.0,3000.0,0.4,242,5,16,247,8,0.0,otb toocross gusty,ECMWF
+2026-12-26,2026-12-27,1,brace,HRRR,1.3,2800.0,0.7,179,10,20,190,13,0.0,otb gusty lid,HRRR
+2026-12-26,2026-12-27,1,brace,RRFS,1.2,2500.0,0.6,157,7,19,173,11,0.0,otb gusty lid,RRFS
+2026-12-26,2026-12-27,1,brace,GFS,1.0,1800.0,0.5,205,10,45,198,14,0.0,toocross gusty lid,ECMWF
+2026-12-26,2026-12-27,1,brace,ECMWF,1.0,1600.0,0.6,197,11,49,197,14,0.0,otb toocross gusty,ECMWF
+2026-12-26,2026-12-27,1,brace,ICON,1.0,1800.0,0.3,178,10,42,197,14,0.0,otb gusty lid,ECMWF
+2026-12-26,2026-12-27,1,ellenville,HRRR,1.6,3200.0,0.7,109,2,3,196,13,0.0,weak drift,HRRR
+2026-12-26,2026-12-27,1,ellenville,RRFS,1.5,2700.0,0.6,118,6,14,143,14,0.0,otb gusty weak,RRFS
+2026-12-26,2026-12-27,1,ellenville,GFS,1.4,2200.0,0.4,179,3,12,188,6,0.0,weak drift showers,ECMWF
+2026-12-26,2026-12-27,1,ellenville,ECMWF,1.4,2300.0,0.6,170,4,15,181,8,0.0,otb gusty weak,ECMWF
+2026-12-26,2026-12-27,1,ellenville,ICON,1.4,2200.0,0.3,147,4,14,164,7,0.0,otb gusty weak,ECMWF
+2026-12-26,2026-12-27,1,greylock,HRRR,1.3,4100.0,0.8,204,13,36,212,15,0.0,gusty cross weak,HRRR
+2026-12-26,2026-12-27,1,greylock,RRFS,2.4,3200.0,0.6,187,6,6,197,8,0.0,gusty lid otb,RRFS
+2026-12-26,2026-12-27,1,greylock,GFS,1.0,3300.0,0.6,219,8,8,224,11,0.0,otb toocross cross,ECMWF
+2026-12-26,2026-12-27,1,greylock,ECMWF,1.0,3200.0,0.7,218,8,8,223,11,0.0,toocross cross lid,ECMWF
+2026-12-26,2026-12-27,1,greylock,ICON,2.9,3200.0,0.5,195,14,14,206,14,0.0,gusty cross lid,ECMWF
+2026-12-26,2026-12-27,1,ascutney,HRRR,1.3,2600.0,0.5,255,6,16,255,8,0.0,weak,HRRR
+2026-12-26,2026-12-27,1,ascutney,RRFS,1.2,2300.0,0.7,334,5,12,344,6,0.0,lid gusty,RRFS
+2026-12-26,2026-12-27,1,ascutney,GFS,1.0,2100.0,0.5,273,2,11,264,4,0.0,lid cross,ECMWF
+2026-12-26,2026-12-27,1,ascutney,ECMWF,1.0,2100.0,0.7,255,3,12,262,4,0.0,toocross lid otb,ECMWF
+2026-12-26,2026-12-27,1,ascutney,ICON,1.2,2200.0,0.5,206,2,8,257,3,0.0,otb lid drift,ECMWF
+2026-12-26,2026-12-28,2,mttom,RRFS,1.3,1900.0,0.2,59,35,84,65,45,0.67,rain otb aloft,RRFS
+2026-12-26,2026-12-28,2,mttom,GFS,1.3,2000.0,0.3,43,39,82,43,56,1.0,rain otb aloft,ECMWF
+2026-12-26,2026-12-28,2,mttom,ECMWF,1.3,1800.0,0.3,34,37,77,39,51,1.0,rain otb toocross,ECMWF
+2026-12-26,2026-12-28,2,mttom,ICON,1.4,2000.0,0.4,36,49,102,44,65,1.0,rain otb aloft,ECMWF
+2026-12-26,2026-12-28,2,wellfleet,RRFS,1.0,200.0,0.4,79,34,54,81,52,0.57,rain windy aloft,RRFS
+2026-12-26,2026-12-28,2,wellfleet,GFS,1.0,300.0,0.2,55,45,62,65,66,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,wellfleet,ECMWF,1.0,100.0,0.2,55,45,62,66,54,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,wellfleet,ICON,1.0,100.0,0.3,55,45,62,77,58,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,cannon,RRFS,1.0,3900.0,0.4,110,42,134,113,44,0.0,toocross aloft gusty,RRFS
+2026-12-26,2026-12-28,2,cannon,GFS,1.0,3400.0,0.4,91,26,60,94,34,0.33,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-28,2,cannon,ECMWF,1.0,2600.0,0.4,91,34,77,94,37,1.0,rain toocross aloft,ECMWF
+2026-12-26,2026-12-28,2,cannon,ICON,1.0,3000.0,0.6,95,29,67,95,36,1.0,rain toocross aloft,ECMWF
+2026-12-26,2026-12-28,2,brace,RRFS,1.2,2400.0,0.6,61,39,99,65,44,1.0,rain otb aloft,RRFS
+2026-12-26,2026-12-28,2,brace,GFS,1.0,1800.0,0.4,46,55,125,53,59,1.0,rain otb toocross,ECMWF
+2026-12-26,2026-12-28,2,brace,ECMWF,1.0,1600.0,0.3,46,55,126,52,57,1.0,rain otb toocross,ECMWF
+2026-12-26,2026-12-28,2,brace,ICON,1.0,2000.0,0.5,49,58,132,56,67,1.0,rain otb toocross,ECMWF
+2026-12-26,2026-12-28,2,ellenville,RRFS,1.4,2500.0,0.4,34,29,69,43,50,1.0,rain toocross aloft,RRFS
+2026-12-26,2026-12-28,2,ellenville,GFS,1.4,2200.0,0.4,50,28,59,34,43,1.0,rain aloft gusty,ECMWF
+2026-12-26,2026-12-28,2,ellenville,ECMWF,1.4,2200.0,0.3,30,31,64,32,43,1.0,rain aloft gusty,ECMWF
+2026-12-26,2026-12-28,2,ellenville,ICON,1.4,2500.0,0.5,25,44,90,35,58,1.0,rain aloft gusty,ECMWF
+2026-12-26,2026-12-28,2,greylock,RRFS,1.0,3300.0,0.5,78,50,121,81,54,1.0,rain windy aloft,RRFS
+2026-12-26,2026-12-28,2,greylock,GFS,1.0,3000.0,0.4,71,52,151,74,54,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,greylock,ECMWF,1.0,3000.0,0.4,69,48,140,73,52,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,greylock,ICON,1.0,3100.0,0.4,68,67,196,73,62,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-28,2,ascutney,RRFS,1.2,2200.0,0.4,64,29,61,69,33,0.67,toocross aloft gusty,RRFS
+2026-12-26,2026-12-28,2,ascutney,GFS,1.0,2100.0,0.3,51,28,65,56,35,1.0,rain toocross aloft,ECMWF
+2026-12-26,2026-12-28,2,ascutney,ECMWF,1.0,2000.0,0.4,51,28,64,55,34,1.0,rain toocross aloft,ECMWF
+2026-12-26,2026-12-28,2,ascutney,ICON,1.0,2000.0,0.3,45,31,71,57,39,1.0,rain toocross aloft,ECMWF
+2026-12-26,2026-12-29,3,mttom,RRFS,1.8,3100.0,1.1,313,24,56,313,38,0.0,windy aloft gusty,RRFS
+2026-12-26,2026-12-29,3,mttom,GFS,2.0,3000.0,1.3,285,21,47,290,26,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,mttom,ECMWF,1.6,2400.0,1.0,295,22,49,299,33,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,mttom,ICON,1.8,3000.0,1.1,302,19,43,305,27,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,wellfleet,RRFS,1.0,1000.0,0.8,262,26,40,262,43,0.0,otb aloft drift,RRFS
+2026-12-26,2026-12-29,3,wellfleet,GFS,1.0,1200.0,1.0,252,30,42,242,34,0.0,otb aloft drift,ECMWF
+2026-12-26,2026-12-29,3,wellfleet,ECMWF,1.0,1100.0,1.3,252,30,42,254,34,0.0,otb aloft drift,ECMWF
+2026-12-26,2026-12-29,3,wellfleet,ICON,1.0,1300.0,1.2,252,30,42,254,26,0.0,otb drift,ECMWF
+2026-12-26,2026-12-29,3,cannon,RRFS,1.0,3900.0,0.4,328,33,70,327,32,1.0,rain windy aloft,RRFS
+2026-12-26,2026-12-29,3,cannon,GFS,1.0,3500.0,1.0,344,25,57,341,23,0.33,toocross windy aloft,ECMWF
+2026-12-26,2026-12-29,3,cannon,ECMWF,1.0,2700.0,0.4,347,26,60,347,26,1.0,rain windy aloft,ECMWF
+2026-12-26,2026-12-29,3,cannon,ICON,1.0,3500.0,0.8,343,24,56,346,27,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,brace,RRFS,1.4,2900.0,0.9,312,36,64,313,38,0.0,toocross aloft gusty,RRFS
+2026-12-26,2026-12-29,3,brace,GFS,2.7,2600.0,1.1,304,30,73,301,22,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,brace,ECMWF,1.4,2400.0,1.2,305,32,78,310,34,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,brace,ICON,1.3,2600.0,0.7,305,30,74,310,29,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,ellenville,RRFS,1.7,3200.0,0.7,310,24,47,315,37,0.0,windy aloft gusty,RRFS
+2026-12-26,2026-12-29,3,ellenville,GFS,1.9,3200.0,1.1,310,16,35,315,26,0.0,aloft gusty strong,ECMWF
+2026-12-26,2026-12-29,3,ellenville,ECMWF,1.7,2800.0,1.0,298,21,46,308,31,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,ellenville,ICON,1.8,3100.0,1.0,312,19,43,316,27,0.0,gusty,ECMWF
+2026-12-26,2026-12-29,3,greylock,RRFS,1.2,3700.0,0.7,309,42,95,310,44,0.0,otb aloft gusty,RRFS
+2026-12-26,2026-12-29,3,greylock,GFS,1.3,3600.0,1.1,305,23,58,315,30,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,greylock,ECMWF,1.0,3200.0,0.9,315,33,83,319,35,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,greylock,ICON,1.2,3500.0,0.7,307,32,81,314,34,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,ascutney,RRFS,1.0,2600.0,0.6,319,40,100,320,43,0.0,otb aloft gusty,RRFS
+2026-12-26,2026-12-29,3,ascutney,GFS,1.0,2700.0,0.8,306,21,49,315,22,0.0,otb toocross aloft,ECMWF
+2026-12-26,2026-12-29,3,ascutney,ECMWF,1.0,2300.0,0.9,320,34,79,325,35,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-29,3,ascutney,ICON,1.2,2700.0,0.7,309,30,70,310,29,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-30,4,mttom,GFS,2.2,3600.0,1.2,295,26,62,303,41,0.0,toocross aloft gusty,GFS
+2026-12-26,2026-12-30,4,mttom,ECMWF,1.8,2600.0,1.2,310,22,66,316,38,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-30,4,mttom,ICON,1.9,3600.0,0.9,321,12,34,327,24,0.0,gusty cross showers,ICON
+2026-12-26,2026-12-30,4,wellfleet,GFS,1.0,1900.0,1.5,271,17,30,275,32,0.0,otb drift,GFS
+2026-12-26,2026-12-30,4,wellfleet,ECMWF,1.0,1500.0,1.3,288,26,36,289,29,0.0,otb drift,ECMWF
+2026-12-26,2026-12-30,4,wellfleet,ICON,1.0,1000.0,1.0,282,14,25,283,20,0.29,otb drift,ICON
+2026-12-26,2026-12-30,4,cannon,GFS,1.0,3600.0,1.1,300,17,35,303,19,1.0,toocross aloft gusty,GFS
+2026-12-26,2026-12-30,4,cannon,ECMWF,1.0,3000.0,0.8,326,36,75,328,40,0.0,aloft gusty cross,ECMWF
+2026-12-26,2026-12-30,4,cannon,ICON,1.0,3500.0,0.7,335,18,89,336,19,1.0,windy aloft gusty,ICON
+2026-12-26,2026-12-30,4,brace,GFS,1.7,3300.0,1.1,303,18,36,301,20,0.33,windy aloft gusty,GFS
+2026-12-26,2026-12-30,4,brace,ECMWF,1.0,2200.0,1.2,317,25,83,322,30,0.0,aloft gusty cross,ECMWF
+2026-12-26,2026-12-30,4,brace,ICON,1.3,2500.0,0.9,330,26,65,330,30,0.0,toocross aloft gusty,ICON
+2026-12-26,2026-12-30,4,ellenville,GFS,2.0,3100.0,1.2,304,22,57,307,40,0.0,windy aloft gusty,GFS
+2026-12-26,2026-12-30,4,ellenville,ECMWF,1.9,2900.0,1.3,301,20,51,317,31,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-30,4,ellenville,ICON,1.7,3300.0,0.9,320,19,47,328,29,0.0,windy aloft gusty,ICON
+2026-12-26,2026-12-30,4,greylock,GFS,1.0,3200.0,1.2,299,35,62,303,37,1.0,otb aloft gusty,GFS
+2026-12-26,2026-12-30,4,greylock,ECMWF,1.0,3200.0,0.9,321,33,80,326,38,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-30,4,greylock,ICON,1.3,3800.0,0.9,319,25,70,323,27,1.0,otb aloft gusty,ICON
+2026-12-26,2026-12-30,4,ascutney,GFS,3.2,2800.0,0.8,289,14,20,293,15,0.0,gusty lid strong,GFS
+2026-12-26,2026-12-30,4,ascutney,ECMWF,1.4,2500.0,1.1,306,24,64,312,29,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-30,4,ascutney,ICON,1.3,2800.0,0.7,316,17,51,321,21,1.0,windy aloft gusty,ICON
+2026-12-26,2026-12-31,5,mttom,GFS,1.7,3000.0,0.9,290,25,66,298,37,0.0,windy aloft gusty,GFS
+2026-12-26,2026-12-31,5,mttom,ECMWF,1.6,2200.0,1.1,298,11,56,301,21,0.0,windy aloft gusty,ECMWF
+2026-12-26,2026-12-31,5,mttom,ICON,2.0,3100.0,1.4,290,11,32,302,24,0.0,gusty aloft,ICON
+2026-12-26,2026-12-31,5,wellfleet,GFS,1.0,1200.0,1.1,277,16,29,280,30,0.0,otb drift,GFS
+2026-12-26,2026-12-31,5,wellfleet,ECMWF,1.0,400.0,1.0,266,13,30,270,15,0.0,otb drift,ECMWF
+2026-12-26,2026-12-31,5,wellfleet,ICON,1.0,1000.0,1.2,276,9,18,289,13,0.0,otb drift,ICON
+2026-12-26,2026-12-31,5,cannon,GFS,1.0,3700.0,0.7,300,33,85,302,41,0.0,toocross aloft gusty,GFS
+2026-12-26,2026-12-31,5,cannon,ECMWF,1.0,2900.0,1.0,289,30,195,289,37,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-31,5,cannon,ICON,1.0,3700.0,0.8,286,29,202,288,38,0.0,toocross aloft gusty,ICON
+2026-12-26,2026-12-31,5,brace,GFS,1.3,2400.0,1.1,292,8,17,295,12,0.0,aloft gusty lid,GFS
+2026-12-26,2026-12-31,5,brace,ECMWF,1.0,1700.0,0.9,312,14,70,308,16,0.0,toocross windy gusty,ECMWF
+2026-12-26,2026-12-31,5,brace,ICON,1.3,2700.0,1.0,307,10,35,314,15,0.0,windy aloft gusty,ICON
+2026-12-26,2026-12-31,5,ellenville,GFS,1.7,3100.0,0.8,299,15,36,301,31,0.0,aloft gusty,GFS
+2026-12-26,2026-12-31,5,ellenville,ECMWF,1.8,3000.0,1.0,306,7,47,308,13,0.0,windy gusty blown,ECMWF
+2026-12-26,2026-12-31,5,ellenville,ICON,1.8,3200.0,1.2,289,9,24,313,15,0.0,gusty,ICON
+2026-12-26,2026-12-31,5,greylock,GFS,1.2,3600.0,0.7,293,34,67,298,37,0.0,otb aloft gusty,GFS
+2026-12-26,2026-12-31,5,greylock,ECMWF,1.0,3300.0,1.1,287,20,93,288,24,0.0,otb aloft gusty,ECMWF
+2026-12-26,2026-12-31,5,greylock,ICON,1.2,3600.0,0.7,297,30,77,292,31,0.0,otb aloft gusty,ICON
+2026-12-26,2026-12-31,5,ascutney,GFS,1.2,2800.0,0.8,289,24,59,292,30,0.0,toocross aloft gusty,GFS
+2026-12-26,2026-12-31,5,ascutney,ECMWF,1.0,2500.0,0.8,286,27,103,287,29,0.0,toocross aloft gusty,ECMWF
+2026-12-26,2026-12-31,5,ascutney,ICON,1.3,2900.0,0.9,285,25,59,286,27,0.0,toocross aloft gusty,ICON
+2026-12-26,2027-01-01,6,mttom,GFS,2.4,3400.0,1.2,290,9,20,284,14,0.0,gusty,GFS
+2026-12-26,2027-01-01,6,mttom,ECMWF,2.0,3000.0,1.3,328,7,19,320,12,0.0,gusty cross,ECMWF
+2026-12-26,2027-01-01,6,mttom,ICON,2.3,3500.0,1.6,317,11,32,320,20,0.0,gusty,ICON
+2026-12-26,2027-01-01,6,wellfleet,GFS,1.1,800.0,0.8,253,6,13,267,12,0.0,otb drift,GFS
+2026-12-26,2027-01-01,6,wellfleet,ECMWF,1.0,500.0,1.0,303,7,14,300,7,0.0,otb drift,ECMWF
+2026-12-26,2027-01-01,6,wellfleet,ICON,1.0,1600.0,1.3,330,9,16,332,12,0.0,otb drift,ICON
+2026-12-26,2027-01-01,6,cannon,GFS,1.0,3900.0,0.8,306,13,13,303,16,0.0,toocross aloft gusty,GFS
+2026-12-26,2027-01-01,6,cannon,ECMWF,1.0,3000.0,0.5,5,11,44,1,12,0.0,windy gusty lid,ECMWF
+2026-12-26,2027-01-01,6,cannon,ICON,1.0,3900.0,0.8,314,15,57,312,17,0.0,toocross gusty cross,ICON
+2026-12-26,2027-01-01,6,brace,GFS,1.2,2300.0,1.0,280,4,6,280,6,0.0,lid,GFS
+2026-12-26,2027-01-01,6,brace,ECMWF,1.0,2200.0,0.7,324,16,42,325,17,0.0,toocross gusty cross,ECMWF
+2026-12-26,2027-01-01,6,brace,ICON,1.7,3100.0,1.3,323,14,37,320,19,0.0,aloft gusty cross,ICON
+2026-12-26,2027-01-01,6,ellenville,GFS,2.7,3100.0,1.1,282,9,19,287,16,0.0,gusty,GFS
+2026-12-26,2027-01-01,6,ellenville,ECMWF,1.9,3400.0,1.2,315,14,32,323,20,0.0,gusty,ECMWF
+2026-12-26,2027-01-01,6,ellenville,ICON,2.5,4000.0,1.5,313,11,30,324,20,0.0,gusty,ICON
+2026-12-26,2027-01-01,6,greylock,GFS,1.3,3700.0,0.8,286,14,21,287,16,0.0,otb aloft gusty,GFS
+2026-12-26,2027-01-01,6,greylock,ECMWF,1.0,3400.0,0.6,328,9,27,335,10,0.0,otb gusty lid,ECMWF
+2026-12-26,2027-01-01,6,greylock,ICON,1.5,4300.0,0.9,304,22,58,303,24,0.0,otb aloft gusty,ICON
+2026-12-26,2027-01-01,6,ascutney,GFS,1.2,2400.0,0.8,311,4,5,298,7,0.0,lid,GFS
+2026-12-26,2027-01-01,6,ascutney,ECMWF,1.0,2100.0,0.6,4,12,35,4,14,0.0,gusty cross lid,ECMWF
+2026-12-26,2027-01-01,6,ascutney,ICON,1.7,3500.0,1.1,311,11,28,311,12,0.0,gusty,ICON
