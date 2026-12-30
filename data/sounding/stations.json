@@ -12,18 +12,18 @@
   "name": "Gray ME",
   "lat": 43.89,
   "lon": -70.26,
-  "obs": "2026-12-29T12:00Z",
+  "obs": "2026-12-30T12:00Z",
   "file": "stations/GYX_latest.txt",
-  "levels": 5462,
+  "levels": 116,
   "v": 2
  },
  "OKX": {
   "name": "Upton NY",
   "lat": 40.87,
   "lon": -72.86,
-  "obs": "2026-12-29T12:00Z",
+  "obs": "2026-12-30T12:00Z",
   "file": "stations/OKX_latest.txt",
-  "levels": 5042,
+  "levels": 130,
   "v": 2
  }
 }
