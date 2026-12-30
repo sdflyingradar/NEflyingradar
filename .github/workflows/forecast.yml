@@ -87,13 +87,18 @@ jobs:
         with:
           path: cache
           key: om-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Visitor stats (rides along; GitHub drops many of the stats workflow's own runs)
+        continue-on-error: true
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 scripts/stats/fetch_stats.py
       - name: Commit data
         if: steps.mode.outputs.go == '1'
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
           git add data/forecast.json 2>/dev/null || true
-          for f in data/history data/trend.json data/archive data/modellog data/dayscore.json data/region data/pressure.json data/pressure_obs.json; do
+          for f in data/history data/trend.json data/archive data/modellog data/dayscore.json data/region data/pressure.json data/pressure_obs.json data/stats.json; do
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet && exit 0
