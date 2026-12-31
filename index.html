@@ -1818,9 +1818,11 @@ async function archPage() {
                     f.duration_min && `${Math.round(f.duration_min / 6) / 10} h`].filter(Boolean).join(", ");
       return `${s ? siteName(s) : f.site}${f.pilot ? ` (${f.pilot})` : ""}${bits ? ": " + bits : ""}`;
     });
-    return (r.rebuilt ? '<p class="arch-rb">Rebuilt from HRRR history</p>' : "") + CARD(d, "a" + ARCH_N++);
+    return (r.rebuilt ? `<p class="arch-rb">${r.date.slice(0, 4)} · rebuilt from HRRR history</p>` : "") + CARD(d, "a" + ARCH_N++);
   }).join("");
   $("#archList").insertAdjacentHTML("beforeend", html);
+  // on a wide screen the radar shows every day open (a closed day collapses to a thin line there): same for the archive
+  if (!ONE_DAY()) $("#archList").querySelectorAll("details.day:not([open])").forEach((d) => { d.open = true; });
   if (ARCH_DATES.length)
     $("#archList").insertAdjacentHTML("afterend", `<button type="button" id="archMore" class="arch-more">Show ${Math.min(ARCH_PAGE, ARCH_DATES.length)} older days</button>`),
     $("#archMore").addEventListener("click", archPage);
